@@ -1175,7 +1175,8 @@ def mergeDebianChangelogs(ppaChangelogContents         : list[str],
       sys.exit(1)
 
 
-   resultingChangelogContents.append('\n')
+   if entries > 0:
+      resultingChangelogContents.append('\n')
    if firstFooter is not None:
       resultingChangelogContents.append(firstFooter)
 
@@ -1189,9 +1190,11 @@ def mergeDebianChangelogs(ppaChangelogContents         : list[str],
 
    for line in distributorChangelogContents:
       resultingChangelogContents.append(line)
+   resultingChangelogContents[0] = ppaChangelogContents[0]
 
-   #for line in resultingChangelogContents:
-      #sys.stdout.write(line)
+   # for line in resultingChangelogContents:
+   #    sys.stdout.write(line)
+   # sys.exit(2)
 
    return resultingChangelogContents
 
