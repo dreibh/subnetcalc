@@ -16,7 +16,7 @@
 #
 # Contact: dreibh@simula.no
 
-name: Fedora Linux CI Tests
+name: Ubuntu Linux CI Tests
 
 on:
   push:
@@ -36,11 +36,15 @@ jobs:
     strategy:
       matrix:
         include:
-          # ====== Fedora Linux =============================================
-          - label: "Fedora 43 with Clang"
-            image: fedora:43
-            cc: clang
-            cxx: clang++
+          # ====== Ubuntu Linux =============================================
+          - label: "Ubuntu 26.04 (Resolute Raccoon) with GCC"
+            image: ubuntu:26.04
+            cc: gcc
+            cxx: g++
+          - label: "Ubuntu 24.04 (Noble Numbat) with GCC"
+            image: ubuntu:24.04
+            cc: gcc
+            cxx: g++
 
     # ###### Build commands #################################################
     name: ${{ matrix.label }}
@@ -48,8 +52,7 @@ jobs:
     container:
       image: ${{ matrix.image }}
     steps:
-      # NOTE: actions/checkout@v6 does not work for old Ubuntu 18.04!
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Build
         shell: bash
         run: |
@@ -66,28 +69,32 @@ jobs:
     strategy:
       matrix:
         include:
-          # ====== Fedora Linux =============================================
-          - label: "Fedora 43 with Clang/PPC64"
-            arch: ppc64le
-            distro: fedora43
-            cc: clang
-            cxx: clang++
-          # ====== Fedora Linux =============================================
-          - label: "Fedora 43 with Clang/ARMv8"
+          # ====== Ubuntu Linux =============================================
+          - label: "Ubuntu 26.04 (Resolute Raccoon) with Clang/ARMv8"
             arch: aarch64
-            distro: fedora43
+            distro: ubuntu26.04
             cc: clang
             cxx: clang++
+          - label: "Ubuntu 26.04 (Resolute Raccoon) with GCC/S390x"
+            arch: s390x
+            distro: ubuntu26.04
+            cc: gcc
+            cxx: g++
+          - label: "Ubuntu 26.04 (Resolute Raccoon) with GCC/RISC-V"
+            arch: riscv64
+            distro: ubuntu26.04
+            cc: gcc
+            cxx: g++
 
     # ###### Build commands #################################################
     name: ${{ matrix.label }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       # NOTE: dreibh/run-on-arch-action provides the upstream
       #       uraimo/run-on-arch-action action, with additional dockerfiles
       #       needed for the builds here!
-      - uses: dreibh/run-on-arch-action@dreibh/tests
+      - uses: dreibh/run-on-arch-action@latest
         name: Build
         id: build
         with:
@@ -103,19 +110,14 @@ jobs:
   # #### Build Packages                                                  ####
   # #########################################################################
   Package:
-    name: Fedora Packaging
+    name: Ubuntu Packaging
     runs-on: ubuntu-latest
-    container:
-      # The GitHub runner issue with Mock seems to be fixed now:
-      # => https://github.com/rpm-software-management/mock/issues/1487
-      image: fedora:43
-      options: --privileged --cap-add=SYS_ADMIN
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Packaging
         shell: bash
         run: |
-          CC=clang CXX=clang++ ARCH= ci/ci-setup   package
-          CC=clang CXX=clang++ ARCH= ci/ci-install package
-          CC=clang CXX=clang++ ARCH= ci/ci-build   package
-          ci/ci-test
+          sudo CC=gcc CXX=g++ OS=ubuntu DIST=resolute ARCH= ci/ci-setup   package
+          sudo CC=gcc CXX=g++ OS=ubuntu DIST=resolute ARCH= ci/ci-install package
+          sudo CC=gcc CXX=g++ OS=ubuntu DIST=resolute ARCH= ci/ci-build   package
+          sudo ci/ci-test
