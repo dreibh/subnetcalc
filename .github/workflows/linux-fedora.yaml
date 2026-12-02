@@ -16,7 +16,7 @@
 #
 # Contact: dreibh@simula.no
 
-name: Debian Linux CI Tests
+name: Fedora Linux CI Tests
 
 on:
   push:
@@ -36,24 +36,21 @@ jobs:
     strategy:
       matrix:
         include:
-          # ====== Debian Linux =============================================
-          - label: "Debian 13 (Trixie) with GCC"
-            image: debian:trixie
-            cc: gcc
-            cxx: g++
-          - label: "Debian 12 (Bookworm) with GCC"
-            image: debian:bookworm
-            cc: gcc
-            cxx: g++
+          # ====== Fedora Linux =============================================
+          - label: "Fedora 45 with Clang"
+            image: fedora:45
+            cc: clang
+            cxx: clang++
 
     # ###### Build commands #################################################
     name: ${{ matrix.label }}
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     container:
       image: ${{ matrix.image }}
     steps:
-      # NOTE: actions/checkout@v6 does not work for old Ubuntu 18.04!
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Build
         shell: bash
         run: |
@@ -70,27 +67,30 @@ jobs:
     strategy:
       matrix:
         include:
-          # ====== Debian Linux =============================================
-          - label: "Debian 13 (Trixie) with GCC/i386"
-            arch: i386
-            distro: trixie
-            cc: gcc
-            cxx: g++
-          - label: "Debian 13 (Trixie) with Clang/ARMv7"
-            arch: arm32v7
-            distro: trixie
+          # ====== Fedora Linux =============================================
+          - label: "Fedora 45 with Clang/PPC64"
+            arch: ppc64le
+            distro: fedora43
+            cc: clang
+            cxx: clang++
+          # ====== Fedora Linux =============================================
+          - label: "Fedora 45 with Clang/ARMv8"
+            arch: aarch64
+            distro: fedora43
             cc: clang
             cxx: clang++
 
     # ###### Build commands #################################################
     name: ${{ matrix.label }}
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       # NOTE: dreibh/run-on-arch-action provides the upstream
       #       uraimo/run-on-arch-action action, with additional dockerfiles
       #       needed for the builds here!
-      - uses: dreibh/run-on-arch-action@dreibh/tests
+      - uses: dreibh/run-on-arch-action@master
         name: Build
         id: build
         with:
@@ -106,17 +106,21 @@ jobs:
   # #### Build Packages                                                  ####
   # #########################################################################
   Package:
-    name: Debian Packaging
+    name: Fedora Packaging
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     container:
-      image: debian:unstable
-      options: --privileged
+      # The GitHub runner issue with Mock seems to be fixed now:
+      # => https://github.com/rpm-software-management/mock/issues/1487
+      image: fedora:45
+      options: --privileged --cap-add=SYS_ADMIN
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Packaging
         shell: bash
         run: |
-          CC=gcc CXX=g++ OS=debian DIST=unstable ARCH= ci/ci-setup   package
-          CC=gcc CXX=g++ OS=debian DIST=unstable ARCH= ci/ci-install package
-          CC=gcc CXX=g++ OS=debian DIST=unstable ARCH= ci/ci-build   package
-          # ci/ci-test   <- Not running on Ubuntu!
+          CC=clang CXX=clang++ ARCH= ci/ci-setup   package
+          CC=clang CXX=clang++ ARCH= ci/ci-install package
+          CC=clang CXX=clang++ ARCH= ci/ci-build   package
+          ci/ci-test
