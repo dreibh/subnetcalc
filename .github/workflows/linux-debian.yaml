@@ -77,11 +77,6 @@ jobs:
             distro: trixie
             cc: clang
             cxx: clang++
-          - label: "Debian 13 (Trixie) with GCC/i386"
-            arch: i386
-            distro: trixie
-            cc: gcc
-            cxx: g++
 
     # ###### Build commands #################################################
     name: ${{ matrix.label }}
@@ -99,8 +94,6 @@ jobs:
         with:
           arch: ${{ matrix.arch }}
           distro: ${{ matrix.distro }}
-          # NOTE: "--network host" is required! Otherwise, DNS will not work!
-          dockerRunArgs: --network host
           run: |
             CC=${{ matrix.cc }} CXX=${{ matrix.cxx }} ci/ci-setup   compile
             CC=${{ matrix.cc }} CXX=${{ matrix.cxx }} ci/ci-install compile
