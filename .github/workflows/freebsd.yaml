@@ -48,6 +48,8 @@ jobs:
 
     # ###### Build commands #################################################
     name: ${{ matrix.label }}
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -86,6 +88,8 @@ jobs:
 
     # ###### Build commands #################################################
     name: ${{ matrix.label }}
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

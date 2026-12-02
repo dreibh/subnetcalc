@@ -44,6 +44,8 @@ jobs:
 
     # ###### Build commands #################################################
     name: ${{ matrix.label }}
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     container:
       image: ${{ matrix.image }}
@@ -80,6 +82,8 @@ jobs:
 
     # ###### Build commands #################################################
     name: ${{ matrix.label }}
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -103,6 +107,8 @@ jobs:
   # #########################################################################
   Package:
     name: Fedora Packaging
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     container:
       # The GitHub runner issue with Mock seems to be fixed now:
