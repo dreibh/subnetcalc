@@ -1,6 +1,5 @@
 Source: subnetcalc
 Section: net
-Priority: optional
 Maintainer: Thomas Dreibholz <thomas.dreibholz@gmail.com>
 Homepage: https://www.nntb.no/~dreibh/subnetcalc/
 Vcs-Git: https://github.com/dreibh/subnetcalc.git
@@ -10,7 +9,6 @@ Build-Depends: cmake,
                gettext,
                libmaxminddb-dev
 Standards-Version: 4.7.4
-Rules-Requires-Root: no
 
 Package: subnetcalc
 Architecture: any

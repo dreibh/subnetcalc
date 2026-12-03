@@ -1,3 +1,4 @@
-version=4
-opts=pgpsigurlmangle=s/$/.asc/ \
-https://www.nntb.no/~dreibh/subnetcalc/index.html    download/subnetcalc-(.*)\.tar\.xz
+Version: 5
+Source: https://www.nntb.no/~dreibh/subnetcalc/index.html
+Matching-Pattern: download/subnetcalc-(.*)\.tar\.xz
+Pgp-Sig-Url-Mangle: s/$/.asc/
