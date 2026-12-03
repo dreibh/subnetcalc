@@ -72,11 +72,6 @@ jobs:
       matrix:
         include:
           # ====== Debian Linux =============================================
-          - label: "Debian 13 (Trixie) with GCC/i386"
-            arch: i386
-            distro: trixie
-            cc: gcc
-            cxx: g++
           - label: "Debian 13 (Trixie) with Clang/ARMv7"
             arch: arm32v7
             distro: trixie
