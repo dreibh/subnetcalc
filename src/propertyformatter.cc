@@ -154,47 +154,41 @@ void PropertyFormatter::print(std::ostream& os) const
    }
 
    for(const auto& entry : Entries) {
-      if(!entry.hasSeparator) {
-         if(IsRtl) {
-            const size_t totalIndentWidth = entry.level * computeDisplayWidth(Indent);
-            if(totalIndentWidth > 0) {
-               // Space + RLM binds the RTL mark to cell 0, forcing RTL paragraph direction:
-               os << ' ' << utf8Rlm;
-               for(size_t i = 1; i < totalIndentWidth; ++i) {
-                  os << ' ';
-               }
-            }
-            else {
-               os << utf8Rlm;
-            }
+      const std::string_view prefix = (entry.level < Prefixes.size()) ?
+         std::string_view(Prefixes[entry.level]) : std::string_view{};
 
-            if(entry.level < Prefixes.size()) {
-               os << Prefixes[entry.level];
+      if(IsRtl) {
+         const size_t totalIndentWidth = entry.level * computeDisplayWidth(Indent);
+         if(totalIndentWidth > 0) {
+            // Space + RLM binds the RTL mark to cell 0, forcing RTL paragraph direction:
+            os << ' ' << utf8Rlm;
+            for(size_t i = 1; i < totalIndentWidth; ++i) {
+               os << ' ';
             }
+            os << prefix;
+         }
+         else if(!prefix.empty() && (prefix.front() == ' ')) {
+            // Bind RLM to the leading space of Prefixes[0] when level == 0:
+            os << ' ' << utf8Rlm << prefix.substr(1);
          }
          else {
-            for(size_t i = 0; i < entry.level; ++i) {
-               os << Indent;
-            }
-            if(entry.level < Prefixes.size()) {
-               os << Prefixes[entry.level];
-            }
+            os << utf8Rlm << prefix;
          }
+      }
+      else {
+         for(size_t i = 0; i < entry.level; ++i) {
+            os << Indent;
+         }
+         os << prefix;
+      }
 
+      if(!entry.hasSeparator) {
          os << entry.key;
          if(IsRtl) {
             os << utf8Rlm;
          }
          os << '\n';
          continue;
-      }
-
-      for(size_t i = 0; i < entry.level; ++i) {
-         os << Indent;
-      }
-
-      if(entry.level < Prefixes.size()) {
-         os << Prefixes[entry.level];
       }
 
       const SectionLevelKey slKey{entry.section, entry.level};

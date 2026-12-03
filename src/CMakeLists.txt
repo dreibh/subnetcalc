@@ -47,9 +47,7 @@ ADD_LIBRARY(libpropertyformatter STATIC
             displaywidth.cc
             propertyformatter.cc)
 TARGET_INCLUDE_DIRECTORIES(libpropertyformatter
-                           PRIVATE ${Intl_INCLUDE_DIRS})
-TARGET_LINK_LIBRARIES(libpropertyformatter PRIVATE
-                      ${Intl_LIBRARIES})
+                           PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 
 
 #############################################################################
@@ -61,7 +59,8 @@ ADD_EXECUTABLE(subnetcalc
    tools.cc
 )
 TARGET_INCLUDE_DIRECTORIES(subnetcalc
-                           PRIVATE ${Intl_INCLUDE_DIRS}
+                           PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}
+                                   ${Intl_INCLUDE_DIRS}
                                    ${LIBIBERTY_INCLUDE_DIR}
                                    ${MAXMINDDB_INCLUDE_DIR}
                                    ${LIBIDN2_INCLUDE_DIR}

@@ -72,11 +72,6 @@ jobs:
       matrix:
         include:
           # ====== Debian Linux =============================================
-          - label: "Debian 13 (Trixie) with GCC/i386"
-            arch: i386
-            distro: trixie
-            cc: gcc
-            cxx: g++
           - label: "Debian 13 (Trixie) with Clang/ARMv7"
             arch: arm32v7
             distro: trixie
@@ -93,7 +88,7 @@ jobs:
       # NOTE: dreibh/run-on-arch-action provides the upstream
       #       uraimo/run-on-arch-action action, with additional dockerfiles
       #       needed for the builds here!
-      - uses: dreibh/run-on-arch-action@latest
+      - uses: dreibh/run-on-arch-action@master
         name: Build
         id: build
         with:
