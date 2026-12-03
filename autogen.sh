@@ -80,7 +80,7 @@ done
 
 UNAME="$(uname)"
 case "${UNAME}" in
-   Linux|SunOS|GNU)
+   Linux|SunOS|GNU|CYGWIN*|MINGW*|MSYS*|Windows_NT)
       installPrefix="/usr"
       ;;
    NetBSD)
