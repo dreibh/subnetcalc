@@ -1,5 +1,5 @@
 Name: subnetcalc
-Version: 2.7.7
+Version: 3.0.0~rc0
 Release: 1
 Summary: IPv4/IPv6 Subnet Calculator
 Group: Applications/Internet
