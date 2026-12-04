@@ -10,7 +10,7 @@
 // ==========================================================================
 //
 // SubNetCalc - IPv4/IPv6 Subnet Calculator
-// Copyright (C) 2024-2026 by Thomas Dreibholz
+// Copyright (C) 2009-2026 by Thomas Dreibholz
 //
 // This program is free software: you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -34,45 +34,96 @@
 #include <config.h>
 #endif
 
-#include <cstdarg>
+#include <cassert>
+#include <cstdint>
+#include <cstring>
+#include <format>
 #include <iosfwd>
 #include <string>
+#include <string_view>
 
+#if !defined(_WIN32)
 #include <arpa/inet.h>
 #include <netinet/in.h>
 #include <sys/types.h>
 #include <sys/socket.h>
+#else
+#include <winsock2.h>
+#include <ws2tcpip.h>
+#include <iphlpapi.h>
+#pragma comment(lib, "ws2_32.lib")
+#pragma comment(lib, "iphlpapi.lib")
 
-
-unsigned long long getMicroTime();
-
-
-bool safestrcpy(char* dest, const char* src, const size_t size);
-bool safestrcat(char* dest, const char* src, const size_t size);
+using in_addr_t = uint32_t;
+#ifndef IN_LOOPBACKNET
+#define IN_LOOPBACKNET 127
+#endif
+#endif
 
 
 union sockaddr_union {
-   struct sockaddr          sa;
-   struct sockaddr_in       in;
-   struct sockaddr_in6      in6;
+   struct sockaddr     sa;
+   struct sockaddr_in  in;
+   struct sockaddr_in6 in6;
 };
+
+sockaddr_union operator&(const sockaddr_union& address1,
+                         const sockaddr_union& address2);
+sockaddr_union operator|(const sockaddr_union& address1,
+                         const sockaddr_union& address2);
+sockaddr_union operator~(const sockaddr_union& address1);
+sockaddr_union operator+(const sockaddr_union& address1, uint32_t n);
+sockaddr_union operator-(const sockaddr_union& address1, uint32_t n);
+bool operator==(const sockaddr_union& address1,
+                const sockaddr_union& address2);
+
+inline bool isIPv4(const sockaddr_union& address) {
+   return (address.sa.sa_family == AF_INET);
+}
+
+inline in_addr_t getIPv4Address(const sockaddr_union& address) {
+   assert(address.sa.sa_family == AF_INET);
+   return address.in.sin_addr.s_addr;
+}
+
+inline in6_addr getIPv6Address(const sockaddr_union& address) {
+   assert(address.sa.sa_family == AF_INET6);
+   return address.in6.sin6_addr;
+}
+
+inline bool isMulticast(const sockaddr_union& address) {
+   if(isIPv4(address)) {
+      return IN_CLASSD(ntohl(getIPv4Address(address)));
+   }
+   else {
+      const in6_addr ipv6address = getIPv6Address(address);
+      return IN6_IS_ADDR_MULTICAST(&ipv6address);
+   }
+}
+
 
 bool checkIPv6();
 bool hasTranslationPrefix(const sockaddr_in6* address);
 size_t getSocklen(const struct sockaddr* address);
-bool address2string(const struct sockaddr* address,
-                    char*                  buffer,
-                    const size_t           length,
-                    const bool             port,
-                    const bool             hideScope = false);
-bool string2address(const char*           string,
-                    union sockaddr_union* address,
-                    const bool            readPort = true);
 
-void printAddress(std::ostream&          os,
-                  const struct sockaddr* address,
-                  const bool             port      = true,
-                  const bool             hideScope = false);
-std::string format(const char* fmt, ...);
+std::string address2string(const sockaddr_union& address,
+                           bool                  port      = false,
+                           bool                  hideScope = true);
+std::string mask2string(const sockaddr_union& mask);
+
+bool string2address(std::string_view      string,
+                    union sockaddr_union* address,
+                    bool                  readPort      = true,
+                    int                   addressFamily = AF_UNSPEC);
+
+
+template<>
+struct std::formatter<sockaddr_union> : std::formatter<std::string_view> {
+   auto format(const sockaddr_union& address,
+               std::format_context&  context) const {
+      return std::formatter<std::string_view>::format(
+                address2string(address, false, true), context);
+   }
+};
 
 #endif

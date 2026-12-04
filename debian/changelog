@@ -1,4 +1,4 @@
-subnetcalc (2.7.7~rc0-1ubuntu1) trixie; urgency=medium
+subnetcalc (2.7.7-1ubuntu1) trixie; urgency=medium
 
   * New upstream release.
   * debian/control: Removed Priority and Rules-Requires-Root

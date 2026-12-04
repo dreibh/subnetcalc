@@ -1,30 +1,416 @@
 #!/usr/bin/env bash
+# ==========================================================================
+#             ____        _     _   _      _    ____      _
+#            / ___| _   _| |__ | \ | | ___| |_ / ___|__ _| | ___
+#            \___ \| | | | '_ \|  \| |/ _ \ __| |   / _` | |/ __|
+#             ___) | |_| | |_) | |\  |  __/ |_| |__| (_| | | (__
+#            |____/ \__,_|_.__/|_| \_|\___|\__|\____\__,_|_|\___|
+#
+#                    ---  IPv4/IPv6 Subnet Calculator  ---
+#                   https://www.nntb.no/~dreibh/subnetcalc/
+# ==========================================================================
+#
+# SubNetCalc - IPv4/IPv6 Subnet Calculator
+# Copyright (C) 2009-2027 by Thomas Dreibholz
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+# Contact: thomas.dreibholz@gmail.com
 
 set -eu
 
-
 TEST=
-# valgrind
+# TEST="valgrind --error-exitcode=1"
 
-make -j2
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+BUILD_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
 
-$TEST ./subnetcalc 10.1.1.1 32
-$TEST ./subnetcalc 10.1.1.1 24
-$TEST ./subnetcalc 10.1.1.1 31
-$TEST ./subnetcalc 10.1.1.1 255.255.255.255
+cmake --build "${BUILD_DIR}"
 
-$TEST ./subnetcalc fd01:1122:3344:affe:0102:03ff:fe04:0506 ffff:ffff:ffff:ffff::
-$TEST ./subnetcalc fd01:1122:3344:affe:0102:03ff:fe04:0506 56
-$TEST ./subnetcalc fd01:1122:3344:affe:0102:03ff:fe04:0506 ffff:ffff:ffff::
-$TEST ./subnetcalc fd01:1122:3344:affe:0102:03ff:fe04:0506 64
+# Point to build tree locale catalogs if present
+if [ -d "${BUILD_DIR}/locale" ]; then
+   export TEXTDOMAINDIR="${BUILD_DIR}/locale"
+elif [ -d "${BUILD_DIR}/src/locale" ]; then
+   export TEXTDOMAINDIR="${BUILD_DIR}/src/locale"
+fi
 
-$TEST ./subnetcalc fd01:1122:3344:affe:0102:03ff:fe04:0506 64 -uniquelocalhq
-$TEST ./subnetcalc fd01:1122:3344:affe:0102:03ff:fe04:0506 64 -uniquelocal
 
-$TEST ./subnetcalc ff02::1:ff11:2233 104
-$TEST ./subnetcalc ff3e:0::123:4 128
+# ###### ANSI Color Definitions #############################################
+COLOR_BLOCK="\033[1;34m"   # Bold Blue for section headers
+COLOR_CMD="\033[1;32m"     # Bold Green for tested command lines
+COLOR_RESET="\033[0m"
 
-$TEST ./subnetcalc 64:ff9b::1.2.3.4 96 -n
-$TEST ./subnetcalc 64:ff9b:1:2:3:4:5.6.7.8 96 -n
 
-$TEST ./subnetcalc www.heise.de 24
+# ###### Print block header with 2 preceding newlines ######################
+print_block() {
+   echo ""
+   echo ""
+   echo -e "${COLOR_BLOCK}============================================================================="
+   echo -e " $1"
+   echo -e "=============================================================================${COLOR_RESET}"
+}
+
+
+# ###### Helper to run a test and print command line #######################
+run_test() {
+   echo ""
+   echo -e "${COLOR_CMD}${TEST:+$TEST }./subnetcalc $*${COLOR_RESET}"
+   $TEST ./subnetcalc "$@"
+}
+
+
+# ###### Helper for expected failures (invalid inputs) ######################
+test_expect_failure() {
+   echo ""
+   echo -e "${COLOR_CMD}${TEST:+$TEST }./subnetcalc $*${COLOR_RESET}"
+   if $TEST ./subnetcalc "$@" >/dev/null 2>&1 ; then
+      echo "FAIL: Expected failure for args: $*" >&2
+      exit 1
+   else
+      echo "PASS (Expected failure): $*"
+   fi
+}
+
+
+print_block "1. Help and Version Information Flags"
+run_test -v
+run_test --version
+run_test -h
+run_test --help
+
+
+print_block "2. IPv4 Input Formatting Syntaxes"
+# Address + Prefix as separate args
+run_test 10.1.1.1 24
+# Address + Netmask as separate args
+run_test 10.1.1.1 255.255.255.0
+run_test 10.1.1.1 255.240.0.0
+# Address/Prefix slash notation
+run_test 10.1.1.1/24
+# Address/Netmask slash notation
+run_test 10.1.1.1/255.255.255.0
+run_test 10.1.1.1/255.255.0.0
+# Default prefix (implicit /32)
+run_test 10.1.1.1
+# Shorthand 3-part IPv4 notation (10.1.1 -> 10.1.0.1)
+run_test 10.1.1 24
+# Shorthand 2-part IPv4 notation (10.1 -> 10.0.0.1)
+run_test 10.1 16
+
+
+print_block "3. IPv4 Address Classes, Special Ranges, and Edge Cases"
+# Class A (Private)
+run_test 10.0.0.1 8
+# Class B (Private & Link-Local APIPA)
+run_test 172.16.0.1 12
+run_test 169.254.10.20 16
+# Class C (Private)
+run_test 192.168.1.1 24
+# Shared Address Space / CGNAT (RFC 6598)
+run_test 100.64.1.1 10
+# Documentation Subnets (TEST-NET-1, 2, 3)
+run_test 192.0.2.1 24
+run_test 198.51.100.1 24
+run_test 203.0.113.1 24
+# Class E / Reserved Address Space
+run_test 240.0.0.1 4
+# Network & Broadcast Address Identification
+run_test 10.1.1.0 24
+run_test 10.1.1.255 24
+# Limited Broadcast & Default Route
+run_test 255.255.255.255 32
+run_test 0.0.0.0 0
+# Loopback Address & Network
+run_test 127.0.0.1 8
+run_test 127.0.0.2 24
+# Point-to-Point Links (/31 and /32)
+run_test 10.1.1.1 31
+run_test 10.1.1.1 32
+
+
+print_block "4. IPv4 Multicast (Class D)"
+# Link-local Multicast (224.0.0.0/24)
+run_test 224.0.0.1 24
+# Source-Specific Multicast (232.0.0.0/8)
+run_test 232.1.2.3 8
+# Organization-Local Multicast (239.192.0.0/14)
+run_test 239.192.1.1 14
+# Site-Local Multicast (239.252.0.0/14)
+run_test 239.252.1.1 14
+# Global Scope Multicast
+run_test 225.1.1.1 8
+
+
+print_block "5. IPv6 Input Formatting Syntaxes"
+# Address + Prefix
+run_test fd01:1122:3344:affe:0102:03ff:fe04:0506 64
+# Address + Netmask
+run_test fd01:1122:3344:affe:0102:03ff:fe04:0506 ffff:ffff:ffff:ffff::
+run_test fd01:1122:3344:affe:0102:03ff:fe04:0506 ffff:ffff:ffff::
+# Slash Notation Address/Prefix
+run_test fd01:1122:3344:affe:0102:03ff:fe04:0506/64
+# Slash Notation Address/Netmask
+run_test fd01:1122:3344:affe:0102:03ff:fe04:0506/ffff:ffff:ffff:ffff::
+# Default prefix (implicit /128)
+run_test fd01:1122:3344:affe:0102:03ff:fe04:0506
+
+
+print_block "6. IPv6 Special Address Types"
+# Loopback & Unspecified
+run_test ::1 128
+run_test :: 0
+# IPv4-Compatible IPv6 Address (Deprecated)
+run_test ::192.0.2.1 128
+# IPv4-Mapped IPv6 Address
+run_test ::ffff:192.0.2.1 128
+# IPv4-Embedded / NAT64 Address (Well-Known Prefix)
+run_test 64:ff9b::1.2.3.4 96 -n
+run_test 64:ff9b:1:2:3:4:5.6.7.8 96 -n
+# 6to4 Address Space
+run_test 2002:0a01:0101::1 48
+# Documentation Address (RFC 3849)
+run_test 2001:db8::1 64
+# Link-Local Unicast with EUI-64 MAC Extraction
+run_test fe80::0211:22ff:fe33:4455 64
+# Link-Local Unicast without EUI-64 (Non-MAC Interface ID)
+run_test fe80::1 64
+# Site-Local Unicast (Deprecated)
+run_test fec0::1 64
+# Unique Local Unicast (ULA) - Locally Chosen (fd00::/8)
+run_test fd01:1122:3344:affe:0102:03ff:fe04:0506 56
+# Unique Local Unicast (ULA) - Global Instance Assigned (fc00::/8)
+run_test fc00:1122:3344:affe::1 64
+
+
+print_block "7. IPv6 Multicast Scopes, Flags & Solicited Node"
+# Node-Local Multicast Scope
+run_test ff01::1 128
+# Link-Local Multicast Scope
+run_test ff02::2 128
+# Site-Local Multicast Scope
+run_test ff05::1 128
+# Organization-Local Multicast Scope
+run_test ff08::1 128
+# Global Multicast Scope
+run_test ff0e::1 128
+# Transient (Temporarily-allocated) Multicast Flag (0x1)
+run_test ff12::1 128
+# Solicited-Node Multicast Address
+run_test ff02::1:ff11:2233 104
+# Source-Specific Multicast (SSM)
+run_test ff3e:0::123:4 128
+
+
+print_block "8. CLI Lookup & Formatting Options"
+# Disable colour mode (-c / --nocolour / --nocolor)
+run_test 10.1.1.1 24 -c
+run_test 10.1.1.1 24 --nocolour
+run_test 10.1.1.1 24 --nocolor
+# Disable reverse DNS lookup (-n / --noreverselookup)
+run_test 8.8.8.8 32 -n
+run_test 8.8.8.8 32 --noreverselookup
+# Disable GeoIP lookup (-g / --nogeoiplookup)
+run_test 8.8.8.8 32 -g
+run_test 8.8.8.8 32 --nogeoiplookup
+# Combined short flags
+run_test 2001:4860:4860::8888 128 -c -n -g
+run_test 2001:4860:4860::8888 128 -cng
+
+
+print_block "9. Unique Local Generation Flags"
+# Standard entropy (/dev/urandom)
+run_test fd01:1122:3344:affe:0102:03ff:fe04:0506 64 -u
+run_test fd01:1122:3344:affe:0102:03ff:fe04:0506 64 --uniquelocal
+# High-quality entropy (/dev/random)
+run_test fd01:1122:3344:affe:0102:03ff:fe04:0506 64 -U
+run_test fd01:1122:3344:affe:0102:03ff:fe04:0506 64 --uniquelocalhq
+# ULA Generation with Slash Notation Input
+run_test fd01:1122:3344:affe::1/64 -u
+
+
+print_block "10. Domain Name Resolution & Internationalized Domain Names (IDN)"
+# Standard ASCII Domain Names
+run_test www.heise.de 24
+run_test www.heise.de/24
+run_test google.com 32
+
+# German IDN (www.bücher.de -> www.xn--bcher-kva.de, www.münchen.de -> www.xn--mnchen-3ya.de)
+run_test www.bücher.de 24
+run_test www.münchen.de/24
+
+# Norwegian IDN (www.snø.no -> www.xn--sn-lka.no, www.blå.no -> www.xn--bl-yia.no)
+run_test www.snø.no 24
+run_test www.blå.no/24
+
+# Swedish IDN (räksmörgås.se -> xn--rksmrgs-5wao1o.se)
+run_test räksmörgås.se 24
+run_test www.göteborg.se/24
+
+# Russian IDN (президент.рф -> xn--d1abbgf6aiiy.xn--p1ai)
+run_test президент.рф 24
+
+# Chinese IDN (人民网.cn -> xn--55q780b.cn)
+run_test 人民网.cn/24 -n
+
+# Japanese IDN (日本語.jp -> xn--wgv71a119a.jp)
+run_test 日本語.jp 24
+
+# Georgian IDN (ჰოროსკოპი.გე -> xn--todblabgkj5k.xn--node)
+run_test ჰოროსკოპი.გე 24
+
+# Arabic IDN (دبي.امارات -> xn--mgb3a8c.xn--mgbaam7a8h)
+run_test دبي.امارات 24
+
+# Hebrew IDN (איגוד-האינטרנט.ישראל -> xn-----oldchp8b8acjc3eb.xn--4dbrk0ce)
+run_test איגוד-האינטרנט.ישראל 24
+
+
+print_block "11. Forced Address Family Resolution (-4 / --ipv4 and -6 / --ipv6)"
+# Hosts with dual A and AAAA records (www.nntb.no and www.heise.de)
+
+# Default resolution (attempts IPv6 first when both are available)
+run_test www.nntb.no
+run_test www.heise.de
+
+# Force IPv4 (-4 / --ipv4)
+run_test www.nntb.no 24 -4
+run_test www.nntb.no/24 --ipv4
+run_test www.heise.de 24 -4
+run_test www.heise.de/24 --ipv4
+
+# Force IPv6 (-6 / --ipv6)
+run_test www.nntb.no 64 -6
+run_test www.nntb.no/64 --ipv6
+run_test www.heise.de 64 -6
+run_test www.heise.de/64 --ipv6
+
+# Combining address family flags with lookup suppression (-n, -g, -c)
+run_test www.nntb.no 24 -4 -n -g
+run_test www.nntb.no 64 -6 -n -g
+run_test www.heise.de 24 -4 -c -n
+run_test www.heise.de 64 -6 -c -n
+
+
+print_block "12. Non-Multiple-of-4/8 Prefix Lengths & Bit Boundaries"
+# IPv4: Non-nibble / non-byte boundaries (checking binary split & host math)
+# /1 (128.0.0.0 netmask)
+run_test 10.1.2.3 1
+# /3 (224.0.0.0 netmask)
+run_test 10.1.2.3 3
+# /7 (254.0.0.0 netmask)
+run_test 10.1.2.3 7
+# /9 (255.128.0.0 netmask)
+run_test 10.1.2.3/9
+# /13 (255.248.0.0 netmask)
+run_test 172.16.50.1 13
+# /15 (255.254.0.0 netmask)
+run_test 172.16.50.1/15
+# /17 (255.255.128.0 netmask)
+run_test 192.168.10.5 17
+# /19 (255.255.224.0 netmask)
+run_test 192.168.10.5 19
+# /21 (255.255.248.0 netmask)
+run_test 192.168.10.5/21
+# /23 (255.255.254.0 netmask)
+run_test 192.168.1.1 23
+# /25 (255.255.255.128 netmask)
+run_test 192.168.1.130 25
+# /26 (255.255.255.192 netmask)
+run_test 192.168.1.75/26
+# /27 (255.255.255.224 netmask)
+run_test 192.168.1.200 27
+# /29 (255.255.255.248 netmask)
+run_test 192.168.1.5 29
+# /30 (255.255.255.252 netmask - classic point-to-point)
+run_test 10.0.0.1 30
+
+# IPv6: Non-nibble / non-byte boundaries (checking bitwise split within hex digits)
+# /1 (Single leading bit)
+run_test 2001:db8:abcd:1234::1 1
+# /3 (Global Unicast range 2000::/3)
+run_test 2001:db8:abcd:1234::1 3
+# /7 (ULA range fc00::/7)
+run_test fd00:abcd:1234:5678::1 7
+# /37 (Splits 3rd hex digit of second block)
+run_test 2001:db8:abcd:1234::1/37
+# /43 (Splits 3rd word non-nibble)
+run_test 2001:db8:abcd:1234::1 43
+# /45 (Splits 4th nibble of 3rd word)
+run_test 2001:db8:abcd:1234::1 45
+# /53 (Splits 2nd nibble of 4th word)
+run_test 2001:db8:abcd:1234::1/53
+# /57 (Splits 3rd nibble of 4th word)
+run_test 2001:db8:abcd:1234::1 57
+# /61 (Splits 4th nibble of 4th word)
+run_test 2001:db8:abcd:1234::1 61
+# /65 (First bit into the Interface ID)
+run_test 2001:db8:abcd:1234:8000::1 65
+# /73 (Crosses halfway into 5th word)
+run_test 2001:db8:abcd:1234:5678::1/73
+# /91 (Non-aligned in 6th word)
+run_test 2001:db8:abcd:1234:5678:9abc::1 91
+# /111 (Non-aligned in 7th word)
+run_test 2001:db8:abcd:1234:5678:9abc:def0:1 111
+# /123 (Non-aligned in 8th word)
+run_test 2001:db8:abcd:1234:5678:9abc:def0:1/123
+# /125 (Subnet with 8 addresses)
+run_test 2001:db8:abcd:1234:5678:9abc:def0:1 125
+# /127 (RFC 6164 point-to-point inter-router links)
+run_test 2001:db8:abcd:1234:5678:9abc:def0:1 127
+
+
+print_block "13. Error Handling & Invalid Inputs"
+# No CLI arguments provided
+test_expect_failure
+# Too many CLI arguments provided
+test_expect_failure 10.1.1.1 24 255.255.255.0
+# Invalid IPv4 addresses (out of range octets, extra octets, consecutive dots)
+test_expect_failure 256.1.1.1 24
+test_expect_failure 10.1.1.1.1 24
+test_expect_failure 10.1..1 24
+test_expect_failure 10.1.1.1. 24
+test_expect_failure .10.1.1.1 24
+# Invalid IPv4 prefix (> 32)
+test_expect_failure 10.1.1.1 33
+# Non-numeric prefix character
+test_expect_failure 10.1.1.1 24a
+# Negative prefix length
+test_expect_failure 10.1.1.1 -5
+# Invalid IPv4 netmask (non-contiguous)
+test_expect_failure 10.1.1.1 255.0.255.0
+test_expect_failure 10.1.1.1 255.255.255.256
+# Invalid IPv6 hex string
+test_expect_failure fd00::ghjk 64
+test_expect_failure fd00:::1 64
+# Invalid IPv6 prefix (> 128)
+test_expect_failure fd00::1 129
+# Address family mismatch (IPv4 address with IPv6 netmask)
+test_expect_failure 10.1.1.1 ffff:ffff:ffff::
+# Prefix mismatch with forced address family
+test_expect_failure www.heise.de 64 -4
+test_expect_failure www.nntb.no 64 -4
+test_expect_failure www.heise.de 255.255.255.0 -6
+test_expect_failure www.nntb.no 255.255.255.0 -6
+# IPv6 ULA flag specified for an IPv4 address
+test_expect_failure 10.1.1.1 24 -u
+# Invalid slash syntax formatting
+test_expect_failure 10.1.1.1/24/32
+# Non-existent hostname resolution
+test_expect_failure invalid.domain.test 24
+# Unknown CLI option
+test_expect_failure 10.1.1.1 24 --invalid-flag
+
+
+echo ""
+echo "All tests completed successfully!"

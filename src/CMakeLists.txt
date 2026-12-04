@@ -10,7 +10,7 @@
 # ==========================================================================
 #
 # SubNetCalc - IPv4/IPv6 Subnet Calculator
-# Copyright (C) 2024-2026 by Thomas Dreibholz
+# Copyright (C) 2009-2027 by Thomas Dreibholz
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -40,14 +40,60 @@ INCLUDE_DIRECTORIES(${CMAKE_CURRENT_BINARY_DIR})
 
 
 #############################################################################
+#### LIBRARIES                                                           ####
+#############################################################################
+
+ADD_LIBRARY(libpropertyformatter STATIC
+            displaywidth.cc
+            propertyformatter.cc)
+TARGET_INCLUDE_DIRECTORIES(libpropertyformatter
+                           PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+
+
+#############################################################################
 #### PROGRAMS                                                            ####
 #############################################################################
 
-ADD_EXECUTABLE(subnetcalc subnetcalc.cc tools.cc)
-TARGET_INCLUDE_DIRECTORIES(subnetcalc PRIVATE ${Intl_INCLUDE_DIRS} ${LIBIBERTY_INCLUDE_DIR} ${MAXMINDDB_INCLUDE_DIR} ${LIBIDN2_INCLUDE_DIR})
-TARGET_LINK_LIBRARIES(subnetcalc ${Intl_LIBRARIES} ${LIBIBERTY_LIBRARY} ${LIBIDN2_LIBRARY} ${MAXMINDDB_LIBRARY} ${SOCKET_LIBRARY} ${NSL_LIBRARY})
+ADD_EXECUTABLE(subnetcalc
+   subnetcalc.cc
+   tools.cc
+)
+TARGET_INCLUDE_DIRECTORIES(subnetcalc
+                           PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}
+                                   ${Intl_INCLUDE_DIRS}
+                                   ${LIBIBERTY_INCLUDE_DIR}
+                                   ${MAXMINDDB_INCLUDE_DIR}
+                                   ${LIBIDN2_INCLUDE_DIR}
+                                   ${GETOPT_INCLUDE_DIR})
+TARGET_LINK_LIBRARIES(subnetcalc
+                      PRIVATE libpropertyformatter
+                              ${Intl_LIBRARIES}
+                              ${LIBIBERTY_LIBRARY}
+                              ${LIBIDN2_LIBRARY}
+                              ${MAXMINDDB_LIBRARY}
+                              ${SOCKET_LIBRARY}
+                              ${NSL_LIBRARY}
+                              ${GETOPT_LIBRARY})
+IF (WIN32)
+   TARGET_LINK_LIBRARIES(subnetcalc PRIVATE ws2_32 dnsapi iphlpapi)
+ENDIF()
+IF (MSVC)
+   TARGET_LINK_OPTIONS(subnetcalc PRIVATE
+      $<$<CONFIG:Debug>:/NODEFAULTLIB:MSVCRT>
+      $<$<NOT:$<CONFIG:Debug>>:/NODEFAULTLIB:MSVCRTD>
+   )
+ENDIF()
 INSTALL(TARGETS     subnetcalc   RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 INSTALL(FILES       subnetcalc.1 DESTINATION         ${CMAKE_INSTALL_MANDIR}/man1)
 INSTALL(FILES       subnetcalc.bash-completion
         DESTINATION ${CMAKE_INSTALL_DATADIR}/bash-completion/completions
         RENAME      subnetcalc)
+
+
+#############################################################################
+#### TESTING                                                             ####
+#############################################################################
+
+IF (BUILD_TESTING)
+   ADD_SUBDIRECTORY(tests)
+ENDIF()

@@ -10,7 +10,7 @@
 # ==========================================================================
 #
 # SubNetCalc - IPv4/IPv6 Subnet Calculator
-# Copyright (C) 2024-2026 by Thomas Dreibholz
+# Copyright (C) 2009-2027 by Thomas Dreibholz
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -27,17 +27,23 @@
 #
 # Contact: thomas.dreibholz@gmail.com
 
-CMAKE_MINIMUM_REQUIRED(VERSION 3.10)
-PROJECT(subnetcalc LANGUAGES C CXX)
-
+CMAKE_MINIMUM_REQUIRED(VERSION 3.12)
 SET(BUILD_MAJOR "2")
 SET(BUILD_MINOR "7")
-SET(BUILD_PATCH "7~rc0")
+SET(BUILD_PATCH "7")
 SET(BUILD_VERSION ${BUILD_MAJOR}.${BUILD_MINOR}.${BUILD_PATCH})
+STRING(REGEX MATCH "^[0-9]+(\\.[0-9]+)?(\\.[0-9]+)?(\\.[0-9]+)?" CMAKE_COMPAT_VERSION "${BUILD_MAJOR}.${BUILD_MINOR}.${BUILD_PATCH}")
+PROJECT(subnetcalc
+        VERSION      "${CMAKE_COMPAT_VERSION}"
+        LANGUAGES    C CXX
+        HOMEPAGE_URL "https://www.nntb.no/~dreibh/subnetcalc")
+SET(PROJECT_SOURCE_URL     "https://github.com/dreibh/subnetcalc")
+SET(PROJECT_BUGTRACKER_URL "https://github.com/dreibh/subnetcalc/issues")
+SET(PROJECT_COPYRIGHT      "Copyright (C) 2009-2027 by Thomas Dreibholz")
 
-SET(CMAKE_CXX_STANDARD          17)
-SET(CMAKE_CXX_STANDARD_REQUIRED ON)
-SET(CMAKE_CXX_EXTENSIONS        OFF)
+set(CMAKE_CXX_STANDARD          20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS        OFF)
 
 
 #############################################################################
@@ -45,12 +51,21 @@ SET(CMAKE_CXX_EXTENSIONS        OFF)
 #############################################################################
 
 INCLUDE(CheckCCompilerFlag)
-INCLUDE(CheckCXXSourceCompiles)
+INCLUDE(CheckCSourceCompiles)
 INCLUDE(CheckCSourceRuns)
 INCLUDE(CheckIncludeFile)
 INCLUDE(CheckStructHasMember)
+INCLUDE(CheckSymbolExists)
+INCLUDE(CheckTypeSize)
 INCLUDE(FindPackageHandleStandardArgs)
 INCLUDE(GNUInstallDirs)
+
+
+#############################################################################
+#### TESTING                                                             ####
+#############################################################################
+
+INCLUDE(CTest)
 
 
 #############################################################################
@@ -68,7 +83,10 @@ LIST(APPEND CPACK_SOURCE_IGNORE_FILES "/(CMakeFiles|CMakeScripts|_CPack_Packages
 LIST(APPEND CPACK_SOURCE_IGNORE_FILES "/package-version\\\\.h$")
 LIST(APPEND CPACK_SOURCE_IGNORE_FILES "/packaging\\\\.conf$")
 LIST(APPEND CPACK_SOURCE_IGNORE_FILES "^${PROJECT_SOURCE_DIR}/(po.*/|src.*/|)Makefile$")
-LIST(APPEND CPACK_SOURCE_IGNORE_FILES "^${PROJECT_SOURCE_DIR}/(po.*|src.*|[^/]*)\\\\.cmake$")
+LIST(APPEND CPACK_SOURCE_IGNORE_FILES "/(cmake_install|CTestTestfile)\\\\.cmake$")
+LIST(APPEND CPACK_SOURCE_IGNORE_FILES "^${PROJECT_SOURCE_DIR}/[^/]*\\\\.cmake$")
+LIST(APPEND CPACK_SOURCE_IGNORE_FILES "^${PROJECT_SOURCE_DIR}/DartConfiguration\\\\.tcl$")
+LIST(APPEND CPACK_SOURCE_IGNORE_FILES "^${PROJECT_SOURCE_DIR}/Testing/")
 INCLUDE(CPack)
 
 ADD_CUSTOM_TARGET(dist COMMAND ${CMAKE_MAKE_PROGRAM} clean package_source)
@@ -80,12 +98,12 @@ ADD_CUSTOM_TARGET(dist COMMAND ${CMAKE_MAKE_PROGRAM} clean package_source)
 
 IF(NOT TARGET uninstall)
    CONFIGURE_FILE(
-      "${CMAKE_CURRENT_SOURCE_DIR}/cmake_uninstall.cmake.in"
-      "${CMAKE_CURRENT_BINARY_DIR}/cmake_uninstall.cmake"
-      IMMEDIATE @ONLY)
+      "${CMAKE_CURRENT_SOURCE_DIR}/cmake/cmake-uninstall.cmake.in"
+      "${CMAKE_CURRENT_BINARY_DIR}/cmake-uninstall.cmake"
+      @ONLY)
 
    ADD_CUSTOM_TARGET(uninstall
-      COMMAND ${CMAKE_COMMAND} -P ${CMAKE_CURRENT_BINARY_DIR}/cmake_uninstall.cmake)
+      COMMAND ${CMAKE_COMMAND} -P ${CMAKE_CURRENT_BINARY_DIR}/cmake-uninstall.cmake)
 ENDIF()
 
 
@@ -111,37 +129,10 @@ ELSEIF (CMAKE_SYSTEM_NAME MATCHES "GNU")
    MESSAGE(STATUS "${CMAKE_SYSTEM_NAME} supported")
 ELSEIF (CMAKE_SYSTEM_NAME MATCHES "Darwin")
    MESSAGE(STATUS "${CMAKE_SYSTEM_NAME} supported")
+ELSEIF (CMAKE_SYSTEM_NAME MATCHES "Windows")
+   MESSAGE(STATUS "${CMAKE_SYSTEM_NAME} supported")
 ELSE()
    MESSAGE(FATAL_ERROR "${CMAKE_SYSTEM_NAME} not supported (yet?)")
-ENDIF()
-
-
-#############################################################################
-#### CHECK STRUCT MEMBERS                                                ####
-#############################################################################
-
-CHECK_STRUCT_HAS_MEMBER("struct sockaddr" "sa_len" "sys/types.h;sys/socket.h" HAVE_SA_LEN)
-IF (HAVE_SA_LEN)
-   MESSAGE(STATUS "HAVE_SA_LEN")
-   ADD_DEFINITIONS(-DHAVE_SA_LEN)
-ENDIF()
-
-CHECK_STRUCT_HAS_MEMBER("struct sockaddr_in" "sin_len" "sys/types.h;netinet/in.h" HAVE_SIN_LEN)
-IF (HAVE_SIN_LEN)
-   MESSAGE(STATUS "HAVE_SIN_LEN")
-   ADD_DEFINITIONS(-DHAVE_SIN_LEN)
-ENDIF()
-
-CHECK_STRUCT_HAS_MEMBER("struct sockaddr_in6" "sin6_len" "sys/types.h;netinet/in.h" HAVE_SIN6_LEN)
-IF (HAVE_SIN6_LEN)
-   MESSAGE(STATUS "HAVE_SIN6_LEN")
-   ADD_DEFINITIONS(-DHAVE_SIN6_LEN)
-ENDIF()
-
-CHECK_STRUCT_HAS_MEMBER("struct sockaddr_storage" "ss_len" "sys/types.h;sys/socket.h" HAVE_SS_LEN)
-IF (HAVE_SS_LEN)
-   MESSAGE(STATUS "HAVE_SS_LEN")
-   ADD_DEFINITIONS(-DHAVE_SS_LEN)
 ENDIF()
 
 
@@ -151,6 +142,26 @@ ENDIF()
 
 OPTION(WITH_I18N  "Build with Internationalization (i18n) support" ON)
 OPTION(WITH_GEOIP "Build with GeoIP support"                       ON)
+
+
+#############################################################################
+#### CHECKS                                                              ####
+#############################################################################
+
+CHECK_TYPE_SIZE("__int128" HAVE_INT128)
+
+# ====== Structure members ==================================================
+CHECK_STRUCT_HAS_MEMBER("struct sockaddr_in" "sin_len" "sys/types.h;netinet/in.h" HAVE_SIN_LEN)
+IF (HAVE_SIN_LEN)
+    MESSAGE(STATUS "HAVE_SIN_LEN")
+    ADD_DEFINITIONS(-DHAVE_SIN_LEN)
+ENDIF()
+
+CHECK_STRUCT_HAS_MEMBER("struct sockaddr_in6" "sin6_len" "sys/types.h;netinet/in.h" HAVE_SIN6_LEN)
+IF (HAVE_SIN6_LEN)
+    MESSAGE(STATUS "HAVE_SIN6_LEN")
+    ADD_DEFINITIONS(-DHAVE_SIN6_LEN)
+ENDIF()
 
 
 #############################################################################
@@ -190,6 +201,22 @@ IF (CMAKE_SYSTEM_NAME MATCHES "NetBSD")
    ENDIF()
 ENDIF()
 
+# ====== Windows: libgetopt =================================================
+IF (WIN32)
+   FIND_PATH(GETOPT_INCLUDE_DIR NAMES getopt.h)
+   FIND_LIBRARY(GETOPT_LIBRARY NAMES getopt)
+   IF ((GETOPT_LIBRARY) AND (GETOPT_INCLUDE_DIR))
+      ADD_DEFINITIONS(-DHAVE_LIBGETOPT)
+      MESSAGE(STATUS "Getopt library found:")
+      MESSAGE(STATUS " GETOPT_LIBRARY:     ${GETOPT_LIBRARY}")
+      MESSAGE(STATUS " GETOPT_INCLUDE_DIR: ${GETOPT_INCLUDE_DIR}")
+   ELSE()
+      MESSAGE(FATAL_ERROR
+              "Cannot find Getopt library! Try:\n"
+              " * Windows: vcpkg install getopt:x64-windows")
+   ENDIF()
+ENDIF()
+
 # ====== IDN2 necessary to support IDN if not provided by libc ==============
 IF (NOT HAVE_NI_IDN)
    # There is no IDN support directly in getaddrinfo() and getnameinfo()
@@ -208,7 +235,8 @@ IF (NOT HAVE_NI_IDN)
               " * NetBSD:  sudo pkgin -y install libidn2\n"
               " * OpenBSD: sudo pkg_add libidn2\n"
               " * Solaris: sudo pkg install libidn2\n"
-              " * Apple:   brew install libidn2\n")
+              " * Apple:   brew install libidn2\n"
+              " * Windows: vcpkg install libidn2:x64-windows\n")
    ENDIF()
 ENDIF()
 
@@ -234,6 +262,7 @@ IF (WITH_GEOIP)
               " * OpenBSD:       sudo pkg_add libmaxminddb\n"
               " * Solaris:       (needs PPA or installation from sources!)\n"
               " * Apple:         brew install libmaxminddb\n"
+              " * Windows:       vcpkg install libmaxminddb:x64-windows\n"
               "If GeoIP support is not required, it can be disabled by setting WITH_GEOIP=OFF (add -DWITH_GEOIP=OFF to CMake options)!")
    ENDIF()
 ENDIF()
@@ -261,7 +290,8 @@ IF (WITH_I18N)
             " * NetBSD:        sudo pkgin -y install gettext\n"
             " * OpenBSD:       sudo pkg_add gettext-runtime gettext-tools\n"
             " * Solaris:       sudo pkg install gnu-gettext\n"
-            " * Apple:         brew install gettext")
+            " * Apple:         brew install gettext"
+            " * Windows:       vcpkg install gettext[core,tools]:x64-windows\n")
    ENDIF()
 
    FIND_PROGRAM(XGETTEXT xgettext HINTS /usr/pkg/bin /usr/gnu/bin /opt/homebrew/opt/gettext/bin /usr/local/opt/gettext/bin)
@@ -306,7 +336,8 @@ IF (WITH_I18N)
               " * NetBSD:        sudo pkgin -y install gettext\n"
               " * OpenBSD:       sudo pkg_add gettext-runtime gettext-tools\n"
               " * Solaris:       sudo pkg install gnu-gettext\n"
-              " * Apple:         brew install gettext")
+              " * Apple:         brew install gettext\n"
+              " * Windows:       vcpkg install gettext[core,tools]:x64-windows\n")
    ENDIF()
 
    ADD_DEFINITIONS(-DENABLE_NLS)

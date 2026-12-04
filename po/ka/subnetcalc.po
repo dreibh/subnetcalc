@@ -5,311 +5,463 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: \"subnetcalc\" \"2.6.5\"\n"
+"Project-Id-Version: \"subnetcalc\" \"2.7.6\"\n"
 "Report-Msgid-Bugs-To: \"https://github.com/dreibh/subnetcalc/issues\"\n"
-"POT-Creation-Date: 2026-06-08 14:56+0200\n"
-"PO-Revision-Date: 2026-02-26 08:50+0100\n"
+"POT-Creation-Date: 2026-11-24 18:15+0100\n"
+"PO-Revision-Date: 2026-11-24 18:15+0100\n"
 "Last-Translator: Ekaterine Papava <papava.e@gtu.ge>\n"
-"Language-Team: Georgian <(nothing)>\n"
+"Language-Team: Georgian <none>\n"
 "Language: ka\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Poedit 3.8\n"
 
-#: src/subnetcalc.cc:164
+#. TRANSLATORS: Error message when attempting to generate a unique local
+#. address without specifying an IPv6 target address.
+#: src/subnetcalc.cc:309
 msgid "ERROR: An IPv6 address must be given to generate a unique local address!"
 msgstr "შეცდომა: უნიკალური ლოკალური მისამართის გენერაციისთვის IPv6 მისამართი უნდა გადმოგვცეთ!"
 
-#: src/subnetcalc.cc:173
-#, c-format
-msgid "Generating Unique Local IPv6 address (using %s) ..."
-msgstr "მიმდინარეობს უნიკალური ლოკალური IPv6 მისამართის გენერაცია (გამოიყენება %s) ..."
+#. TRANSLATORS: Status message when generating unique local address:
+#. {0} = random number generator device path (e.g. /dev/urandom)
+#: src/subnetcalc.cc:320 src/subnetcalc.cc:340
+#, no-c-format
+msgid "Generating Unique Local IPv6 address (using {0}) ..."
+msgstr "მიმდინარეობს უნიკალური ლოკალური IPv6 მისამართის გენერაცია (გამოიყენება {0}) ..."
 
-#: src/subnetcalc.cc:176
-#, c-format
-msgid "ERROR: Unable to read from %s!"
-msgstr "შეცდომა: %s-იდან წაკითხვა შეუძლებელია!"
+#. TRANSLATORS: Error message when reading from random device fails:
+#. {0} = random device file path
+#: src/subnetcalc.cc:325
+#, no-c-format
+msgid "ERROR: Unable to read from {0}!"
+msgstr "შეცდომა: {0}-იდან წაკითხვა შეუძლებელია!"
 
-#: src/subnetcalc.cc:181
-#, c-format
-msgid "ERROR: Unable to open %s!"
-msgstr "შეცდომა: %s-ის გახსნა შეუძლებელია!"
+#. TRANSLATORS: Error message when opening random device fails:
+#. {0} = random device file path
+#: src/subnetcalc.cc:332
+#, no-c-format
+msgid "ERROR: Unable to open {0}!"
+msgstr "შეცდომა: {0}-ის გახსნა შეუძლებელია!"
 
-#: src/subnetcalc.cc:463 src/subnetcalc.cc:471 src/subnetcalc.cc:484
-#: src/subnetcalc.cc:497 src/subnetcalc.cc:507
-#, c-format
-msgid "%-32s"
-msgstr "%-32s"
+#. TRANSLATORS: Text direction: LTR (Left-to-Right) or RTL (Right-to-Left)
+#: src/subnetcalc.cc:500 src/subnetcalc.cc:1389
+msgid "LTR"
+msgstr "LTR"
 
-#: src/subnetcalc.cc:463
-msgid "Global ID"
-msgstr "გლობალური ID"
-
-#: src/subnetcalc.cc:471
-msgid "Subnet ID"
-msgstr "ქვექსელის ID"
-
-#: src/subnetcalc.cc:484
-msgid "Interface ID"
-msgstr "ინტერფეისის ID"
-
-#: src/subnetcalc.cc:497
-msgid "MAC Address"
-msgstr "MAC მისამართი"
-
-#: src/subnetcalc.cc:507
-msgid "Solicited Node Multicast Address"
-msgstr "მოთხოვნილი კვანძის ჯგუფური მისამართი"
-
-#: src/subnetcalc.cc:524 src/subnetcalc.cc:1016 src/subnetcalc.cc:1019
-#: src/subnetcalc.cc:1020 src/subnetcalc.cc:1022 src/subnetcalc.cc:1025
-#: src/subnetcalc.cc:1034 src/subnetcalc.cc:1039 src/subnetcalc.cc:1042
-#: src/subnetcalc.cc:1059 src/subnetcalc.cc:1061
-#, c-format
-msgid "%-14s"
-msgstr "%-14s"
-
-#: src/subnetcalc.cc:524
-msgid "Properties"
-msgstr "თვისებები"
-
-#: src/subnetcalc.cc:527
-#, c-format
-msgid "%s is a MULTICAST address"
-msgstr "%s ჯგუფური მისამართია"
-
-#: src/subnetcalc.cc:534
-#, c-format
-msgid "%s is the BROADCAST address of %s/%u"
-msgstr "%s წარმოადგენს %s/%u-ის ტრანსლაციის მისამართს"
-
-#: src/subnetcalc.cc:540
-#, c-format
-msgid "%s is a NETWORK address"
-msgstr "%s ქსელური მისამართია"
-
-#: src/subnetcalc.cc:545
-#, c-format
-msgid "%s is a HOST address in %s/%u"
-msgstr "%s წარმოადგენს ჰოსტის მისამართს %s/%u-ში"
-
-#: src/subnetcalc.cc:558
-msgid "Class A"
-msgstr "კლასი A"
-
-#: src/subnetcalc.cc:560 src/subnetcalc.cc:634
-msgid "Loopback address"
-msgstr "მარყუჟი მისამართი"
-
-#: src/subnetcalc.cc:563
-msgid "In loopback network"
-msgstr "მარყუჟის ქსელში"
-
-#: src/subnetcalc.cc:566 src/subnetcalc.cc:572 src/subnetcalc.cc:581
-msgid "Private"
-msgstr "პირადი"
-
-#: src/subnetcalc.cc:570
-msgid "Class B"
-msgstr "კლასი B"
-
-#: src/subnetcalc.cc:575
-msgid "Link-local address"
-msgstr "ლოკალური კავშირის მისამართი"
-
-#: src/subnetcalc.cc:579
-msgid "Class C"
-msgstr "კლასი C"
-
-#: src/subnetcalc.cc:585
-msgid "Class D (Multicast)"
-msgstr "კლასი D (ტრანსლაცია)"
-
-#: src/subnetcalc.cc:587 src/subnetcalc.cc:653
-msgid "Scope: "
-msgstr "ფარგლები: "
-
-#: src/subnetcalc.cc:589 src/subnetcalc.cc:658
-msgid "link-local"
-msgstr "ლოკალური-კავშირი"
-
-#: src/subnetcalc.cc:592 src/subnetcalc.cc:664
-msgid "organization-local"
-msgstr "ორგანიზაციის-ლოკალური"
-
-#: src/subnetcalc.cc:595 src/subnetcalc.cc:661
-msgid "site-local"
-msgstr "საიტის-ლოკალური"
-
-#: src/subnetcalc.cc:598 src/subnetcalc.cc:667
-msgid "global"
-msgstr "გლობალური"
-
-#: src/subnetcalc.cc:609 src/subnetcalc.cc:688
-#, c-format
-msgid "Corresponding multicast MAC address: %s"
-msgstr "შესაბამისი ჯგუფური MAC მისამართი: %s"
-
-#: src/subnetcalc.cc:614 src/subnetcalc.cc:694
-msgid "Source-specific multicast"
-msgstr "წყაროს სპეციფიკური ჯგუფური მისამართი"
-
-#: src/subnetcalc.cc:618
-msgid "Invalid (not in class A, B, C or D)"
-msgstr "არასწორი (არაა კლასებში A, B, C, ან D)"
-
-#: src/subnetcalc.cc:637
-msgid "Unspecified address"
-msgstr "მიუთითებელი მისამართი"
-
-#: src/subnetcalc.cc:640
-msgid "IPv4-compatible IPv6 address"
-msgstr "IPv4-თან თავსებადი IPv6 მისამართი"
-
-#: src/subnetcalc.cc:643
-msgid "IPv4-mapped IPv6 address"
-msgstr "IPv4-ში ასახული IPv6 მისამართი"
-
-#: src/subnetcalc.cc:646
-msgid "IPv4-embedded IPv6 address"
-msgstr "IPv4-ში ჩაშენებული IPv6 მისამართი"
-
-#: src/subnetcalc.cc:652
-msgid "Multicast Properties"
-msgstr "ჯგუფური ქსელის თვისებები"
-
-#: src/subnetcalc.cc:655
-msgid "node-local"
-msgstr "კვანძის-ლოკალური"
-
-#: src/subnetcalc.cc:670
-msgid "unknown"
-msgstr "უცნობი"
-
-#: src/subnetcalc.cc:677
-msgid "Temporarily-allocated address"
-msgstr "დროებითი გამოყოფილი მისამართი"
-
-#: src/subnetcalc.cc:706
-msgid "Address is solicited node multicast address for"
-msgstr "მისამართი მოთხოვნილი კვანძის ჯგუფური მისამართია მოწყობილობისთვის"
-
-#: src/subnetcalc.cc:713
-msgid "Link-Local Unicast Properties:"
-msgstr "ლოკალური ერთმხრივი გადაცემის თვისებები:"
-
-#: src/subnetcalc.cc:719
-msgid "Site-Local Unicast Properties:"
-msgstr "საიტის ლოკალური ერთმხრივი გადაცემის თვისებები:"
-
-#: src/subnetcalc.cc:725
-msgid "Unique Local Unicast Properties:"
-msgstr "უნიკალური ლოკალური ერთმხრივი გადაცემის თვისებები:"
-
-#: src/subnetcalc.cc:727
-msgid "Locally chosen"
-msgstr "ლოკალურად არჩეული"
-
-#: src/subnetcalc.cc:730
-msgid "Assigned by global instance"
-msgstr "მინიჭებულია გლობალური გაშვებული ასლის მიერ"
-
-#: src/subnetcalc.cc:737
-msgid "Global Unicast Properties:"
-msgstr "გლობალური ერთმხრივი გადაცემის თვისებები:"
-
-#: src/subnetcalc.cc:747
-msgid "6-to-4 Address"
-msgstr "6-დან-4-ში მისამართი"
-
-#: src/subnetcalc.cc:811
-msgid "Usage:"
-msgstr "გამოყენება:"
-
-#: src/subnetcalc.cc:912 src/subnetcalc.cc:926
-#, c-format
-msgid "ERROR: Invalid address %s!"
-msgstr "შეცდომა: არასწორი მისამართი %s!"
-
-#: src/subnetcalc.cc:917 src/subnetcalc.cc:934 src/subnetcalc.cc:958
-#, c-format
-msgid "ERROR: Invalid netmask %s!"
-msgstr "შეცდომა: არასწორი ქსელის ნიღაბი %s!"
-
-#: src/subnetcalc.cc:964
-#, c-format
-msgid "ERROR: Incompatible netmask %s!"
-msgstr "შეცდომა: შეუთავსებელი ქსელური ნიღაბი %s!"
-
-#: src/subnetcalc.cc:1016
+#. TRANSLATORS: Output field label for the input IP address
+#: src/subnetcalc.cc:507 src/subnetcalc.cc:512
 msgid "Address"
 msgstr "მისამართი"
 
-#: src/subnetcalc.cc:1020
+#. TRANSLATORS: Output field label for the expanded IPv6 address
+#: src/subnetcalc.cc:514
+msgid "Exp. Address"
+msgstr "გაშლილი მისამართი"
+
+#. TRANSLATORS: Output field label for the network IP address
+#: src/subnetcalc.cc:519
 msgid "Network"
 msgstr "ქსელი"
 
-#: src/subnetcalc.cc:1022
+#. TRANSLATORS: Output field label for the subnet mask
+#: src/subnetcalc.cc:521
 msgid "Netmask"
 msgstr "ქსელის ნიღაბი"
 
-#: src/subnetcalc.cc:1025
-msgid "Broadcast"
-msgstr "ტრანსლაცია"
-
-#: src/subnetcalc.cc:1030
+#. TRANSLATORS: Explanation when broadcast address is not applicable
+#: src/subnetcalc.cc:526
 msgid "not needed on Point-to-Point links"
 msgstr "არაა საჭირო ორწერტილიან კავშირებზე"
 
-#: src/subnetcalc.cc:1034
+#. TRANSLATORS: Output field label for the broadcast address
+#: src/subnetcalc.cc:528
+msgid "Broadcast"
+msgstr "ტრანსლაცია"
+
+#. TRANSLATORS: Output field label for the wildcard mask (inverted netmask)
+#: src/subnetcalc.cc:532
 msgid "Wildcard Mask"
 msgstr "ვაილდკარდის ნიღაბი"
 
-#: src/subnetcalc.cc:1039
+#. TRANSLATORS: Output field label for the hexadecimal representation of the IPv4 address
+#: src/subnetcalc.cc:536
 msgid "Hex. Address"
 msgstr "თექვსმ. მისამართი"
 
-#: src/subnetcalc.cc:1042
+#. TRANSLATORS: Output field label for the number of host bits in the subnet
+#: src/subnetcalc.cc:540
 msgid "Host Bits"
 msgstr "ჰოსტის ბიტები"
 
-#: src/subnetcalc.cc:1059
+#. TRANSLATORS: Output field label for the maximum number of usable hosts
+#: src/subnetcalc.cc:544
 msgid "Max. Hosts"
 msgstr "მაქს. ჰოსტები"
 
-#: src/subnetcalc.cc:1061
+#. TRANSLATORS: Output field label for the usable host address range
+#: src/subnetcalc.cc:546
 msgid "Host Range"
 msgstr "ჰოსტის შუალედი"
 
-#: src/subnetcalc.cc:1086 src/subnetcalc.cc:1109 src/subnetcalc.cc:1134
-#: src/subnetcalc.cc:1141
-msgid "Unknown"
+#. TRANSLATORS: Output field label for IP address properties
+#: src/subnetcalc.cc:551
+msgid "Properties"
+msgstr "თვისებები"
+
+#. TRANSLATORS: IPv4 network class designation
+#: src/subnetcalc.cc:561
+msgid "Class A"
+msgstr "კლასი A"
+
+#. TRANSLATORS: IPv4 network class designation
+#: src/subnetcalc.cc:565
+msgid "Class B"
+msgstr "კლასი B"
+
+#. TRANSLATORS: IPv4 network class designation
+#: src/subnetcalc.cc:569
+msgid "Class C"
+msgstr "კლასი C"
+
+#. TRANSLATORS: IPv4 network class designation
+#: src/subnetcalc.cc:573
+msgid "Class D (Multicast)"
+msgstr "კლასი D (ჯგუფური)"
+
+#. TRANSLATORS: IPv4 network class designation
+#: src/subnetcalc.cc:577
+msgid "Class E (Reserved)"
+msgstr "კლასი E (დაჯავშნილი)"
+
+#. TRANSLATORS: IPv4 address property
+#. TRANSLATORS: IPv6 address property
+#: src/subnetcalc.cc:584 src/subnetcalc.cc:674
+msgid "Loopback address"
+msgstr "მარყუჟი მისამართი"
+
+#. TRANSLATORS: IPv4 address property
+#: src/subnetcalc.cc:588
+msgid "In loopback network"
+msgstr "მარყუჟის ქსელში"
+
+#. TRANSLATORS: IPv4 address property
+#: src/subnetcalc.cc:592
+msgid "Private"
+msgstr "პირადი"
+
+#. TRANSLATORS: IPv4 address property
+#: src/subnetcalc.cc:596
+msgid "Shared address space for CGN"
+msgstr "საზიარო სამისამართო სივრცე CGN-ისთვის"
+
+#. TRANSLATORS: IPv4 address property
+#: src/subnetcalc.cc:600
+msgid "Link-local address"
+msgstr "ლოკალური კავშირის მისამართი"
+
+#. TRANSLATORS: IPv4 address property
+#: src/subnetcalc.cc:604
+msgid "Documentation"
+msgstr "დოკუმენტაცია"
+
+#. TRANSLATORS: IPv4 address property
+#. TRANSLATORS: IPv6 address property
+#: src/subnetcalc.cc:608 src/subnetcalc.cc:777
+msgid "Benchmarking"
+msgstr "წარმადობის ტესტირება"
+
+#. TRANSLATORS: IPv4 address property
+#. TRANSLATORS: IPv6 address property
+#: src/subnetcalc.cc:612 src/subnetcalc.cc:773
+msgid "IETF Protocol Assignments"
+msgstr "IETF პროტოკოლების მინიჭებები"
+
+#. TRANSLATORS: IPv4 address property (RFC 7335)
+#: src/subnetcalc.cc:616
+msgid "IPv4 Service Continuity Prefix"
+msgstr "IPv4 სერვისის უწყვეტობის პრეფიქსი"
+
+#. TRANSLATORS: IPv4 address property (RFC 7600)
+#: src/subnetcalc.cc:620
+msgid "IPv4 Dummy Address"
+msgstr "IPv4 ფიქტიური მისამართი"
+
+#. TRANSLATORS: IPv4 address property (RFC 7723)
+#: src/subnetcalc.cc:624
+msgid "Port Control Protocol Anycast"
+msgstr "პორტების მართვის პროტოკოლის Anycast"
+
+#. TRANSLATORS: IPv4 address property (RFC 8155)
+#: src/subnetcalc.cc:628
+msgid "TURN Anycast"
+msgstr "TURN Anycast"
+
+#. TRANSLATORS: IPv4 address property (RFC 7050 / RFC 8880)
+#: src/subnetcalc.cc:632
+msgid "NAT64/DNS64 Discovery"
+msgstr "NAT64/DNS64 აღმოჩენა"
+
+#. TRANSLATORS: IPv4 address property
+#: src/subnetcalc.cc:636
+msgid "Limited broadcast"
+msgstr "შეზღუდული ტრანსლაცია"
+
+#. TRANSLATORS: Multicast scope level
+#: src/subnetcalc.cc:644 src/subnetcalc.cc:704
+msgid "link-local"
+msgstr "ლოკალური-კავშირი"
+
+#. TRANSLATORS: Multicast scope level
+#: src/subnetcalc.cc:648 src/subnetcalc.cc:712
+msgid "organization-local"
+msgstr "ორგანიზაციის-ლოკალური"
+
+#. TRANSLATORS: Multicast scope level
+#: src/subnetcalc.cc:652 src/subnetcalc.cc:708
+msgid "site-local"
+msgstr "საიტის-ლოკალური"
+
+#. TRANSLATORS: Multicast scope level
+#: src/subnetcalc.cc:656 src/subnetcalc.cc:716
+msgid "global"
+msgstr "გლობალური"
+
+#. TRANSLATORS: Multicast scope: {0} = scope level string
+#: src/subnetcalc.cc:659 src/subnetcalc.cc:723
+#, no-c-format
+msgid "Scope: {0}"
+msgstr "ფარგლები: {0}"
+
+#. TRANSLATORS: Multicast MAC address: {0} = MAC address string
+#: src/subnetcalc.cc:661 src/subnetcalc.cc:731
+#, no-c-format
+msgid "Corresponding multicast MAC address: {0}"
+msgstr "შესაბამისი ჯგუფური MAC მისამართი: {0}"
+
+#. TRANSLATORS: Multicast property
+#: src/subnetcalc.cc:665 src/subnetcalc.cc:735
+msgid "Source-specific multicast"
+msgstr "წყაროს სპეციფიკური ჯგუფური მისამართი"
+
+#. TRANSLATORS: IPv6 address property
+#: src/subnetcalc.cc:678
+msgid "Unspecified address"
+msgstr "მიუთითებელი მისამართი"
+
+#. TRANSLATORS: IPv6 address property
+#: src/subnetcalc.cc:682
+msgid "IPv4-compatible IPv6 address"
+msgstr "IPv4-თან თავსებადი IPv6 მისამართი"
+
+#. TRANSLATORS: IPv6 address property
+#: src/subnetcalc.cc:686
+msgid "IPv4-mapped IPv6 address"
+msgstr "IPv4-ში ასახული IPv6 მისამართი"
+
+#. TRANSLATORS: IPv6 address property
+#: src/subnetcalc.cc:690
+msgid "IPv4-embedded IPv6 address"
+msgstr "IPv4-ში ჩაშენებული IPv6 მისამართი"
+
+#. TRANSLATORS: Section header for IPv6 multicast properties
+#: src/subnetcalc.cc:695
+msgid "Multicast Properties:"
+msgstr "ჯგუფური ქსელის თვისებები:"
+
+#. TRANSLATORS: Multicast scope level
+#: src/subnetcalc.cc:700
+msgid "node-local"
+msgstr "კვანძის-ლოკალური"
+
+#. TRANSLATORS: Multicast scope level
+#: src/subnetcalc.cc:720
+msgid "unknown"
 msgstr "უცნობი"
 
-#: src/subnetcalc.cc:1092
+#. TRANSLATORS: IPv6 multicast flag property
+#: src/subnetcalc.cc:727
+msgid "Temporarily-allocated address"
+msgstr "დროებითი გამოყოფილი მისამართი"
+
+#. TRANSLATORS: Solicited node multicast target: {0} = target node mask
+#: src/subnetcalc.cc:740
+#, no-c-format
+msgid "Address is solicited node multicast address for {0}"
+msgstr "მისამართი მოთხოვნილი კვანძის ჯგუფური მისამართია {0}-სთვის"
+
+#. TRANSLATORS: Section header for link-local unicast properties
+#: src/subnetcalc.cc:747
+msgid "Link-Local Unicast Properties:"
+msgstr "ლოკალური ერთმხრივი გადაცემის თვისებები:"
+
+#. TRANSLATORS: Section header for site-local unicast properties
+#: src/subnetcalc.cc:751
+msgid "Site-Local Unicast Properties:"
+msgstr "საიტის ლოკალური ერთმხრივი გადაცემის თვისებები:"
+
+#. TRANSLATORS: Section header for unique local unicast properties
+#: src/subnetcalc.cc:755
+msgid "Unique Local Unicast Properties:"
+msgstr "უნიკალური ლოკალური ერთმხრივი გადაცემის თვისებები:"
+
+#. TRANSLATORS: Unique local address allocation type
+#: src/subnetcalc.cc:758
+msgid "Locally chosen"
+msgstr "ლოკალურად არჩეული"
+
+#. TRANSLATORS: Unique local address allocation type
+#: src/subnetcalc.cc:762
+msgid "Assigned by global instance"
+msgstr "მინიჭებულია გლობალური ინსტანციის მიერ"
+
+#. TRANSLATORS: Section header for global unicast properties
+#: src/subnetcalc.cc:767
+msgid "Global Unicast Properties:"
+msgstr "გლობალური ერთმხრივი გადაცემის თვისებები:"
+
+#. TRANSLATORS: IPv6 unique local unicast property label
+#: src/subnetcalc.cc:784
+msgid "Global ID"
+msgstr "გლობალური ID"
+
+#. TRANSLATORS: IPv6 unique local unicast property label
+#: src/subnetcalc.cc:788
+msgid "Subnet ID"
+msgstr "ქვექსელის ID"
+
+#. TRANSLATORS: IPv6 unicast property label
+#: src/subnetcalc.cc:792
+msgid "Interface ID"
+msgstr "ინტერფეისის ID"
+
+#. TRANSLATORS: IPv6 unicast MAC address label derived from EUI-64
+#: src/subnetcalc.cc:810
+msgid "MAC Address"
+msgstr "MAC მისამართი"
+
+#. TRANSLATORS: IPv6 unicast property label
+#: src/subnetcalc.cc:824
+msgid "Solicited Node Multicast Address"
+msgstr "მოთხოვნილი კვანძის ჯგუფური მისამართი"
+
+#. TRANSLATORS: 6-to-4 encapsulation address label
+#: src/subnetcalc.cc:840
+msgid "6-to-4 Address"
+msgstr "6to4 მისამართი"
+
+#. TRANSLATORS: Output field label for GeoIP Autonomous System info
+#: src/subnetcalc.cc:848
 msgid "GeoIP AS Info"
 msgstr "GeoIP AS ინფორმაცია"
 
-#: src/subnetcalc.cc:1123
+#. TRANSLATORS: Output field label for GeoIP country info
+#: src/subnetcalc.cc:853
 msgid "GeoIP Country"
 msgstr "GeoIP ქვეყანა"
 
-#: src/subnetcalc.cc:1169
+#. TRANSLATORS: Cardinal direction abbreviation: North
+#: src/subnetcalc.cc:858
+msgid "N"
+msgstr "ჩ"
+
+#. TRANSLATORS: Cardinal direction abbreviation: South
+#: src/subnetcalc.cc:860
+msgid "S"
+msgstr "ს"
+
+#. TRANSLATORS: Cardinal direction abbreviation: East
+#: src/subnetcalc.cc:863
+msgid "E"
+msgstr "ა"
+
+#. TRANSLATORS: Cardinal direction abbreviation: West
+#: src/subnetcalc.cc:865
+msgid "W"
+msgstr "დ"
+
+#. TRANSLATORS: Output field label for GeoIP region / location info
+#: src/subnetcalc.cc:878
 msgid "GeoIP Region"
 msgstr "GeoIP რეგიონი"
 
-#: src/subnetcalc.cc:1188
-msgid "Performing reverse DNS lookup ..."
-msgstr "რევერსული DNS-ის ძებნა..."
-
-#: src/subnetcalc.cc:1206
+#. TRANSLATORS: Output field label for DNS hostname
+#: src/subnetcalc.cc:893
 msgid "DNS Hostname"
 msgstr "DNS ჰოსტის სახელი"
 
-#~ msgid "Corresponding multicast MAC address: "
-#~ msgstr "შესაბამისი ჯგუფური MAC მისამართი: "
+#. TRANSLATORS: Command-line syntax message prefix:
+#. "Usage: <program> [options]".
+#: src/subnetcalc.cc:1408
+msgid "Usage:"
+msgstr "გამოყენება:"
 
-#, c-format
-#~ msgid "ERROR: Invalid argument %s!"
-#~ msgstr "შეცდომა: არასწორი არგუმენტი %s!"
+#. TRANSLATORS: Informational message at the end of usage:
+#. {0} = manpage name, {1} = documentation URL, {2} = repository URL
+#: src/subnetcalc.cc:1426
+#, no-c-format
+msgid "For further information, see the man page for {0}, read the documentation at {1}, examine the source code at {2}, or consult your favourite LLM."
+msgstr "დამატებითი ინფორმაციისთვის იხილეთ {0}-ის man გვერდი, წაიკითხეთ დოკუმენტაცია მისამართზე {1}, შეისწავლეთ საწყისი კოდი მისამართზე {2}, ან გაიარეთ კონსულტაცია თქვენს საყვარელ LLM-თან."
+
+#. TRANSLATORS: Error message when output format is invalid:
+#. {0} = input format
+#: src/subnetcalc.cc:1587
+#, no-c-format
+msgid "ERROR: Invalid format {0}!"
+msgstr "შეცდომა: არასწორი ფორმატი {0}!"
+
+#. TRANSLATORS: Error message when address string is invalid:
+#. {0} = input address
+#: src/subnetcalc.cc:1647 src/subnetcalc.cc:1663
+#, no-c-format
+msgid "ERROR: Invalid address {0}!"
+msgstr "შეცდომა: არასწორი მისამართი {0}!"
+
+#. TRANSLATORS: Error message when netmask string is invalid:
+#. {0} = input netmask
+#: src/subnetcalc.cc:1654 src/subnetcalc.cc:1673 src/subnetcalc.cc:1695
+#, no-c-format
+msgid "ERROR: Invalid netmask {0}!"
+msgstr "შეცდომა: არასწორი ქსელის ნიღაბი {0}!"
+
+#. TRANSLATORS: Error message when address and netmask families mismatch:
+#. {0} = netmask string
+#: src/subnetcalc.cc:1702
+#, no-c-format
+msgid "ERROR: Incompatible netmask {0}!"
+msgstr "შეცდომა: შეუთავსებელი ქსელის ნიღაბი {0}!"
+
+#. TRANSLATORS: Address property: {0} = address string
+#: src/subnetcalc.cc:1820
+#, no-c-format
+msgid "{0} is a MULTICAST address"
+msgstr "{0} ჯგუფური მისამართია"
+
+#. TRANSLATORS: Address property: {0} = address, {1} = network, {2} = prefix
+#: src/subnetcalc.cc:1826
+#, no-c-format
+msgid "{0} is the BROADCAST address of {1}/{2}"
+msgstr "{0} წარმოადგენს {1}/{2}-ის ტრანსლაციის მისამართს"
+
+#. TRANSLATORS: Address property: {0} = address string
+#: src/subnetcalc.cc:1834
+#, no-c-format
+msgid "{0} is a NETWORK address"
+msgstr "{0} ქსელური მისამართია"
+
+#. TRANSLATORS: Address property: {0} = address, {1} = network, {2} = prefix
+#: src/subnetcalc.cc:1840
+#, no-c-format
+msgid "{0} is a HOST address in {1}/{2}"
+msgstr "{0} წარმოადგენს ჰოსტის მისამართს {1}/{2}-ში"
+
+#. TRANSLATORS: Default fallback text when GeoIP data is unavailable
+#: src/subnetcalc.cc:2145 src/subnetcalc.cc:2166 src/subnetcalc.cc:2174
+msgid "Unknown"
+msgstr "უცნობი"
+
+#. TRANSLATORS: Progress message while performing reverse DNS lookup
+#: src/subnetcalc.cc:2211
+msgid "Performing reverse DNS lookup ..."
+msgstr "რევერსული DNS-ის ძებნა ..."
