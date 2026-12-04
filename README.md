@@ -466,7 +466,7 @@ brew trust dreibh/tap
 Then, install SubNetCalc:
 
 ```bash
-brew install subnetcalc
+brew install dreibh/tap/subnetcalc
 ```
 
 
