@@ -1,3 +1,131 @@
+commit 7c1fccd1493c2b150f2e525d3cdf0d1e3dcbabdb
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Dec 3 21:51:16 2026 +0100
+
+    Removed obsolete Lintian override.
+
+commit b674d71388ba1e014ab2e3f59e276fe4a2a409a8
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Dec 3 21:01:10 2026 +0100
+
+    Packaging update.
+
+commit cdbb61af704fe93ed0afb70f93a4bec9ee5b0b7c
+Merge: 14a5b4a 6aa51fd
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Dec 3 12:40:14 2026 +0100
+
+    Merge branch 'dreibh/github-actions'
+
+commit 14a5b4ab736564451b36a6581deefee32af47eed
+Merge: 50c4b36 b2f035d
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Dec 3 12:40:08 2026 +0100
+
+    Merge branch 'master' of github.com:dreibh/subnetcalc
+
+commit 6aa51fde7ab544c764429fa2d7ff185bed0ae2c2
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Dec 3 10:35:23 2026 +0100
+
+    Updated build helper script.
+
+commit 250d678c242107cf8d73957ffafa0f7df5c7b8da
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Dec 2 23:21:54 2026 +0100
+
+    Updated CI scripts
+
+commit 5e146116583c69e8fbd89f469d70e6894be5c251
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Dec 2 21:53:31 2026 +0100
+
+    Yet another try.
+
+commit def758d3e79732b7331d5d77ee6d4c7a4252d1cc
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Dec 2 21:51:57 2026 +0100
+
+    Updated build helper script.
+
+commit 9e8b4740908bac5775f6e6d1a19a61569134d536
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Dec 2 21:51:46 2026 +0100
+
+    Updated CI scripts
+
+commit e056b0587e5166c17052a05274dec77c68f7088d
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Dec 2 21:51:26 2026 +0100
+
+    Some more testing.
+
+commit 54f77e041be8f10c1e1c071a84e6c30c17f4c847
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Dec 2 21:46:16 2026 +0100
+
+    Some workflow testing.
+
+commit b2f035d868fc114d4fd65e4624deeb066ecaa8a2
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Dec 2 21:32:41 2026 +0100
+
+    Improved workflows.
+
+commit 50c4b36ebee40665c15f83b592ac159811d2ee35
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Oct 7 11:13:58 2026 +0200
+
+    Minor update.
+
+commit 72babd3bb1d4019eb01ce10de6b635e39824458d
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Oct 6 13:25:49 2026 +0200
+
+    Minor documentation update.
+
+commit 19c4424508a3d40f0947317377e14fb81620e181
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Oct 6 11:06:58 2026 +0200
+
+    Added dependency hint for Alpine Linux.
+
+commit d59ac2e635f5b1e0f454907dd1a9588c4294a29c
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Mon Oct 5 11:06:09 2026 +0200
+
+    Fixed typo.
+
+commit 2cd4a7ec85d41b5a181c8d61f7b5f1968f58b044
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Mon Oct 5 09:57:51 2026 +0200
+
+    Further documentation updates.
+
+commit 8211a80a55cf1f228102ef253263c45f335a19b4
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Mon Oct 5 09:51:13 2026 +0200
+
+    Documentation updates.
+
+commit 2b72ac925b2d239c1ca30fabd0c5a3e5c441372d
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Oct 2 18:09:51 2026 +0200
+
+    Updated FreeBSD port.
+
+commit d5f2a69ed174869a219352b48394d138c2ba1426
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Oct 2 17:43:02 2026 +0200
+
+    Updated APKBUILD file.
+
+commit 105079f23aae664da038121f8f168fc618f3452c
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Oct 2 17:35:46 2026 +0200
+
+    New release subnetcalc-2.7.6.
+
 commit 924a8ff4e910a8a6038a3abdf12bafcd7538a8e7
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Fri Oct 2 17:34:01 2026 +0200
