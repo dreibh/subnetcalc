@@ -1,3 +1,47 @@
+commit 13018b71b5a0a2578e7eed3a79efa941a46741c2
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Dec 4 14:50:59 2026 +0100
+
+    Updated workflows.
+
+commit f896efc3e60d6fe43c224b207355217dae3382d2
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Dec 4 13:50:52 2026 +0100
+
+    Updated usage() function.
+
+commit 327df0a12c741efa564d57149912e9f4fecf5154
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Dec 4 11:15:05 2026 +0100
+
+    Minor clean-ups.
+
+commit a2f1e41e0b8e363832f2fe7faa9536654fe56738
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Dec 4 11:11:25 2026 +0100
+
+    Version bump.
+
+commit ea4644c126f9edab0b8c570fad30af3d6dfa4443
+Merge: 82a738a 1000fde
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Dec 4 11:06:11 2026 +0100
+
+    Merge branch 'master' into dreibh/windows
+
+commit 82a738a11dae3319cce9da9dfaf8e76fc773c28c
+Merge: b674d71 6f6a079
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Dec 4 11:06:06 2026 +0100
+
+    Merge branch 'dreibh/windows' of github.com:dreibh/subnetcalc into dreibh/windows
+
+commit 1000fdeaf2d0293235a1a1835600847528044f31
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Dec 4 10:43:32 2026 +0100
+
+    New release subnetcalc-2.7.7.
+
 commit 7c1fccd1493c2b150f2e525d3cdf0d1e3dcbabdb
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Thu Dec 3 21:51:16 2026 +0100
@@ -9,6 +53,13 @@ Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Thu Dec 3 21:01:10 2026 +0100
 
     Packaging update.
+
+commit 6f6a079a63ada8e9ce97c91bd3741c14a9440b15
+Merge: a2a9d1d cdbb61a
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Dec 3 13:12:24 2026 +0100
+
+    Merge branch 'master' into dreibh/windows
 
 commit cdbb61af704fe93ed0afb70f93a4bec9ee5b0b7c
 Merge: 14a5b4a 6aa51fd
@@ -71,6 +122,990 @@ Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Wed Dec 2 21:32:41 2026 +0100
 
     Improved workflows.
+
+commit a2a9d1d983740c3bb1de6a947a7075ee1118492c
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Dec 2 20:49:42 2026 +0100
+
+    Improved workflows.
+
+commit d37c5c646293c7daae1c34852a110ed3501e237c
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Dec 2 20:45:52 2026 +0100
+
+    Improved workflows.
+
+commit 680f1237b419fb2e9bbe167744d2bb851d0fe091
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Dec 2 20:42:20 2026 +0100
+
+    Updated workflows.
+
+commit f6e5ae601863756e2150996db6a4c8a2fd504083
+Merge: abb4430 72babd3
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Dec 2 20:42:03 2026 +0100
+
+    Merge branch 'master' into dreibh/windows
+
+commit abb4430003ef633f9e8d7cef4b8bfade10e892cf
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Dec 2 20:37:39 2026 +0100
+
+    Updated CMakeLists.txt.
+
+commit 08b500e233096606f5e953a4fea923f16bdae378
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Nov 25 14:28:23 2026 +0100
+
+    MacOS fixes.
+
+commit 7f30a94068a9fa9f2a1bfeeface8548dff50ee16
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Nov 25 14:14:37 2026 +0100
+
+    Windows fix.
+
+commit 55f0a96951940b88aa10156a769f9e7af10d9925
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Nov 25 14:08:59 2026 +0100
+
+    Another IPv4 shorthand notation handling fix.
+
+commit 5766bdaa05d2454845beb5e0639204c1c9737e64
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Nov 25 13:45:35 2026 +0100
+
+    IPv4 shorthand notation handling fix.
+
+commit 6bc235a5e50a5309cb2a1a8945b52cceefb34faf
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Nov 25 12:50:16 2026 +0100
+
+    Updated test.
+
+commit a5ef83ce51c4326a1027a39faad209576c964813
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Nov 25 11:55:48 2026 +0100
+
+    Added missing files.
+
+commit 4962b63e15bde431ef40050c5b275c5865d5da99
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Nov 25 11:07:33 2026 +0100
+
+    Improved tests.
+
+commit dffbb6bd47780878e3f52aeb4840ee593a268b9a
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Nov 25 09:42:16 2026 +0100
+
+    Updated PO files.
+
+commit f5f7d2ad89f0db651b8763105fb3285be6e4c08d
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Nov 24 18:06:26 2026 +0100
+
+    Some output clean-ups.
+
+commit 7f8050348e61ae28ccdfa4a33fd7e20f42904e82
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Nov 24 17:16:23 2026 +0100
+
+    Improved tests.
+
+commit 4a07b8470ad6be25d9837472847d2640f06b5cb5
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Nov 24 17:08:45 2026 +0100
+
+    Improved documentation.
+
+commit 3a4e51e94b364f3896324136961a02fb9dd03130
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Nov 24 17:07:17 2026 +0100
+
+    Added support for further special address ranges.
+
+commit 3d5c56c760ba2d757c38ba9f6ecc804d39aa3ec0
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Nov 24 15:25:53 2026 +0100
+
+    Improved documentation.
+
+commit 1c325df87595ee84abbc96466e839deeb0bd8428
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Nov 24 15:06:40 2026 +0100
+
+    IPv6 edge case fixes.
+
+commit 0fdf425cecd1fbf0f236ae9b19235b77850aa029
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Nov 24 14:37:49 2026 +0100
+
+    Added more test cases.
+
+commit c2d0bf2f41d8a26be5a2e4f15f4a514ca75d0539
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Nov 24 14:33:23 2026 +0100
+
+    Some fixes.
+
+commit e54aded32ac7f68ce1a8180baf24f0113e8d1541
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Nov 24 10:59:42 2026 +0100
+
+    Improved tests.
+
+commit 116411af9abbcc1c3b90de1b959638e95e4dfadb
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Nov 24 10:39:13 2026 +0100
+
+    Some improvements and clean-ups.
+
+commit e14bbd94cfe30a6e398fd52fbd2f9300f37ba9d8
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Mon Nov 23 15:49:13 2026 +0100
+
+    Some resolveNameToAddress() clean-ups.
+
+commit d8667032416fe1745e3b3ae845aba41c02e12fcf
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Mon Nov 23 13:28:26 2026 +0100
+
+    Updates for libdisplaywidth and libpropertyformatter.
+
+commit 3489b1f9584931e7379dd47a01cf1566b6f2ab13
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Mon Nov 23 13:22:09 2026 +0100
+
+    Build system improvements.
+
+commit fa08f435b68cbcefc96ad136cd2e7c5e621c4637
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Mon Nov 23 13:16:59 2026 +0100
+
+    Updated CI scripts
+
+commit 87a0d1fbeb87e67c11cef6f40effc956d25dd863
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Nov 17 14:54:38 2026 +0100
+
+    Fixed FreeBSD compile warning.
+
+commit c7fafded46f9be12537404fad9134786d4b429a6
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sun Nov 15 21:53:40 2026 +0100
+
+    CMakeLists.txt improvements.
+
+commit 58dccf528fa9469ee7f24fea15aafc2aec463b4b
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sun Nov 15 20:40:02 2026 +0100
+
+    Further PropertyFormatter clean-ups.
+
+commit 8e236b254dd3b0ba6ab309d93e27c3b81d379363
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sun Nov 15 20:28:27 2026 +0100
+
+    Improved PropertyFormatter.
+
+commit d00be44e1da0c4bc107eaf697e53f85aede881a0
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sun Nov 15 20:28:17 2026 +0100
+
+    Improved documentation.
+
+commit a7f01dbf95867968d9e9bde0e7417c9942db473a
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Nov 14 20:19:50 2026 +0100
+
+    Minor clean-ups and testing.
+
+commit 3fab278efb5d46082d466b9ad34a5bced21f9eae
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Nov 14 16:30:48 2026 +0100
+
+    CMakeLists.txt clean-ups.
+
+commit c84d6444d54153fd5f3ee4d9e0bb2cea06ce7f11
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Nov 13 15:25:03 2026 +0100
+
+    Updated CI configuration
+
+commit 46673dc0d2b2322793a889c4b1c2fdfefa40fa31
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Nov 13 15:25:02 2026 +0100
+
+    Updated CI scripts
+
+commit 0ba56981e0e53e0b5463a310d7a8c6e8ef8b85c8
+Merge: 2f8c774 1e5a318
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Nov 13 15:15:29 2026 +0100
+
+    Merge branch 'dreibh/windows' of github.com:dreibh/subnetcalc into dreibh/windows
+
+commit 2f8c7744ed13159f653f5160e9d6fb1f09496565
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Nov 13 15:15:17 2026 +0100
+
+    Minor CMakeLists.txt update.
+
+commit 1e5a31864bdeb614ce70e63000252bc71c99c80e
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Nov 10 20:31:16 2026 +0100
+
+    Another set of clean-ups.
+
+commit 162e8ab0835a829e6c6fb326bfc5489f2fca48f9
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Nov 10 20:22:42 2026 +0100
+
+    Further improvements.
+
+commit ce2203ac0723bb981c1048dcf4b1a79c0c6abf45
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Nov 10 19:56:59 2026 +0100
+
+    Further clean-ups.
+
+commit a9a40ae2ff13edb502a1e2e65c8e114d39b767df
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Nov 10 19:35:38 2026 +0100
+
+    Some clean-ups.
+
+commit 4f94d34f7874e09a4a41854c9ca1f778e0a99f61
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sun Nov 8 17:59:15 2026 +0100
+
+    DNS resolution improvements.
+
+commit 082ef8a5cca88b1d636ea15e3fe30d1d3e3e9379
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sun Nov 8 14:44:06 2026 +0100
+
+    Output improvements and clean-ups.
+
+commit 05634b43a535059b9eda3ca0907d7cad528a8ed2
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sun Nov 8 13:02:31 2026 +0100
+
+    Further improvements and testing.
+
+commit e5255261d95d7846c5a2ec46c79921fbfe470ca5
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sun Nov 8 12:19:42 2026 +0100
+
+    Some clean-ups.
+
+commit 9b3d8fceee47fd4cd50d40f011e1f193c7b0407b
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sun Nov 8 12:03:48 2026 +0100
+
+    Further I18N testing.
+
+commit 250a59fe2d4eafb8aa6374d51908a93a19d2ca8f
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Nov 7 23:31:40 2026 +0100
+
+    Further improvements.
+
+commit 771f9627be8be6b895db6ba50f1e19a1e43d227c
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Nov 7 19:46:33 2026 +0100
+
+    Some more I18N testing.
+
+commit 8de8d95c7c6c5e1f79c36677d9efc6ce88eb508a
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Nov 6 22:13:54 2026 +0100
+
+    Some clean-ups.
+
+commit dd331e06242671fecb53f32c196025855faad826
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Nov 6 21:20:56 2026 +0100
+
+    Improved usage() function.
+
+commit 492bd699a0ec6c4f1ebe82954b77301ccef12d27
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Nov 6 20:47:24 2026 +0100
+
+    Improved CMakeLists.txt.
+
+commit 0f00ea4c2c23bbcc7370d39580e045364e6549da
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Oct 30 23:25:52 2026 +0100
+
+    Further clean-ups.
+
+commit 5f1661f8402aa99efad726cd24dc54269fd05d3c
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Oct 30 23:14:18 2026 +0100
+
+    Some clean-ups.
+
+commit 78b2f26a1e3e41f23376c41c5f4fd5bf47bd6333
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Oct 30 22:20:54 2026 +0100
+
+    Further progress.
+
+commit f55d9517817a7f018f89cbef02d70ce3450e2a4c
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Oct 30 22:11:50 2026 +0100
+
+    Further improvements.
+
+commit a9a3aae1546d4540d129ec59610a34664ab932e6
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Oct 30 20:28:32 2026 +0100
+
+    Added PropertyFormatter for the console output formatting.
+
+commit a2d087bc3e76e748f76be689cac1fb9e4dc320d4
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Oct 24 23:42:13 2026 +0200
+
+    Minor clean-up.
+
+commit 5a31a0963396a19957a67783841d5066590994d8
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Oct 24 22:01:18 2026 +0200
+
+    RPM dependency fix.
+
+commit 308940984804b206eba8d90b5fb3eafc89db832a
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Oct 24 21:51:58 2026 +0200
+
+    Dependency fix for tests.
+
+commit c0bf5f8a46fd03191c9b9e6957eea4abb4fb1db6
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Oct 24 17:42:52 2026 +0200
+
+    CMakeLists.txt fix.
+
+commit 681c924779ceac9df58a1ff6b16e0ec595ce2aa4
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Oct 24 17:11:53 2026 +0200
+
+    Updated CMakeLists.txt.
+
+commit b7499268939cd22c47ca09955c0ed016b3378dd4
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Oct 24 15:30:17 2026 +0200
+
+    Further test improvements.
+
+commit 00de600099f6612c2f8e3af3d20969ec585c6ce8
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Oct 24 13:48:01 2026 +0200
+
+    Another tests update.
+
+commit 2e6bed768752969ca8deb70e45ef2988685b7934
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Oct 24 13:32:11 2026 +0200
+
+    Improved tests.
+
+commit 08fcc74d3a907a322aa77f67e3fcc09da1daa0de
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Oct 24 13:31:58 2026 +0200
+
+    Minor CMakeLists.txt clean-up
+
+commit dcf19091645550f65b2ab2b548dedfebe26f536f
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Oct 24 09:13:18 2026 +0200
+
+    Minor clean-up.
+
+commit 6798f25c36bd098e3aba5830f2a0a879c04cadc6
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Oct 23 16:36:13 2026 +0200
+
+    Versioning improvements.
+
+commit 50147b65adce512729ea2eb7646482179b4a0480
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Oct 23 12:25:31 2026 +0200
+
+    Improved manpage and usage syntax.
+
+commit a467b2c5b43b9c4bc342ee2603bb442c6c0403c3
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Oct 22 20:51:27 2026 +0200
+
+    Updated usage() function.
+
+commit 46edf107e0610f18ed1d701a891cb5b815157a5a
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Oct 20 21:23:57 2026 +0200
+
+    Updated tests.
+
+commit 6bd8162f5b0b411e6bd797c45b7ee7e539637c68
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Oct 17 23:27:37 2026 +0200
+
+    Updated tests.
+
+commit 4f724d87aa8779a805b6e1ffc158c06a038cac72
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Oct 17 22:31:07 2026 +0200
+
+    Further I18N testing.
+
+commit c27c07b68ba31a92923f4fc0e5b26c6485c3f689
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Oct 17 22:07:18 2026 +0200
+
+    RTL fixes.
+
+commit de5afd5a3eff6c8f181601a07df9825331f29ca4
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Oct 17 21:52:16 2026 +0200
+
+    Some I18N and RTL testing.
+
+commit 4ac9d550c0a8e74de742a993aeb500cc8703340c
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Oct 17 20:22:45 2026 +0200
+
+    Updated translation files.
+
+commit 3ca17b7c9f38c2e0d5dcc023b2305adeeb150255
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Oct 17 19:21:26 2026 +0200
+
+    Updated tests.
+
+commit 7e52ee38b169e0389a17471f09e4697ec16ccac4
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Oct 17 16:00:43 2026 +0200
+
+    Improved manpage and usage() text.
+
+commit 38e10af3d667af4d8147d08495228fcf0482222a
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Oct 17 10:50:00 2026 +0200
+
+    Minor clean-ups.
+
+commit b855566f69ac630717e9afbb5b59f98fcf8e3745
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Oct 17 10:40:45 2026 +0200
+
+    Improved usage() output.
+
+commit 3a5e2d5da1043a01c0d4de028afcb37e80bc4483
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Oct 17 09:26:58 2026 +0200
+
+    Improved manpage.
+
+commit e25856cf31223dff5b8171b9af6677f608d9c77f
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Oct 16 16:31:39 2026 +0200
+
+    Some clean-ups.
+
+commit 4d23bb78771171910904be58dff258d21d68e626
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Oct 16 15:42:32 2026 +0200
+
+    Updated NetBSD port files.
+
+commit 58a8ddd6aae7383930655bf33a86cf7f0dc2cc11
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Oct 16 15:34:04 2026 +0200
+
+    Added initial files for NetBSD port.
+
+commit 1d93119a10d6a82ea999212515aa7984269fa925
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Oct 16 11:09:24 2026 +0200
+
+    Updated test.
+
+commit 140a6e2de20822b0dd52a7aca7d919d3b41c1518
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Oct 16 10:54:35 2026 +0200
+
+    Further clean-ups.
+
+commit ee0d919e3fa2d2fcf38cc4eef0de42ab0815391b
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Oct 16 10:11:44 2026 +0200
+
+    Improved locale configuration.
+
+commit ba749abb0d3fdb83868149185ca2cb853fd8ca9c
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Oct 16 09:51:41 2026 +0200
+
+    Fix for IPv4 shorthand notation under OpenBSD and Apple.
+
+commit 668f5ea248c5f2682a6ba7999a6119d037dc31eb
+Merge: c3ea96a 16a4210
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Oct 15 23:57:17 2026 +0200
+
+    Merge branch 'dreibh/windows' of github.com:dreibh/subnetcalc into dreibh/windows
+
+commit 16a42104beb41a16eaaa3221866202a0b3936e86
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Oct 15 21:49:38 2026 +0200
+
+    Added Homebrew formula.
+
+commit c3ea96af0fe81c642f967c535470a5137fbdceb3
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Oct 15 18:29:51 2026 +0200
+
+    Packaging updates.
+
+commit 9d0f922bac2e3641c90f3ab0484ea55e8b856878
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Oct 15 18:01:40 2026 +0200
+
+    Updated RPM spec file.
+
+commit 733c0d9fdf7355aef18c63b73ebc0baf0f4c0a4d
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Oct 15 17:24:02 2026 +0200
+
+    Updated Debian packaging to run CTest.
+
+commit 4bd78e0526df58a94bbdff6ac94b7838045ba7dc
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Oct 15 15:39:25 2026 +0200
+
+    Improved tests.
+
+commit 4fb041ff184ed87fcb51e736348a80f9ad7cdf35
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Oct 15 15:02:13 2026 +0200
+
+    Added wrapper to support shorthand IPv4 addresses under Windows as well.
+
+commit 8b99d7a6f0e0e2b0848fd8b9f23ff66ad2db6bcc
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Oct 15 15:02:02 2026 +0200
+
+    Windows linker option update.
+
+commit 292d9563e7647bbce2dd1b0b66b22fd7bcfba444
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Oct 15 14:42:25 2026 +0200
+
+    Improved tests.
+
+commit e32904f78de6e536be1d95d43106d883ca03f62b
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Oct 15 14:24:32 2026 +0200
+
+    Compatibility improvements for systems without int128 type.
+
+commit 0afb54d6555f247dd5aba2cae1d42ba817b7ad0e
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Oct 15 13:06:21 2026 +0200
+
+    Omit printing "Generating Unique Local IP ..." when generating machine-readable output.
+
+commit 85036785659f6e8295443e3c03919dcba4b71982
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Oct 15 12:54:51 2026 +0200
+
+    Windows compatibility fix.
+
+commit 97b6a62be4ca03524204a3f4281338924c51f961
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Oct 15 12:14:15 2026 +0200
+
+    Improved tests.
+
+commit 41fdb9c9c75b6f522898965bbd4fc117fd4d4e01
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Oct 15 12:14:02 2026 +0200
+
+    Minor fix.
+
+commit a63717c479f583b7212cca57b7e1fb5a8bdd7749
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Oct 15 10:09:45 2026 +0200
+
+    Further code clean-ups.
+
+commit e9f96bc4a705b39e96d7e32676619bfa55e5bd86
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Oct 15 10:00:44 2026 +0200
+
+    Some clean-ups and improvements.
+
+commit aed20b51392d4e2fa1c16b34570dee3090980fad
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Oct 14 23:36:31 2026 +0200
+
+    Updated tests.
+
+commit f2a9b1b8c31cc70a0a7a710074f9d5e50ec3f3d6
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Oct 14 23:24:04 2026 +0200
+
+    Further clean-ups.
+
+commit 2ad2024f90e821b309dec600d83b9c9487a846d3
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Oct 14 23:12:33 2026 +0200
+
+    Updated test.
+
+commit 29b1ea97ccab3c1dda50b6851e0b07df505ded6f
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Oct 14 22:25:25 2026 +0200
+
+    Some clean-ups.
+
+commit 1ff0cd7729c215ce81f2ed4458becf2d5b94bf14
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Oct 14 21:53:14 2026 +0200
+
+    Improved tests.
+
+commit ecea994b32fd7a21531e0e28d3e16a9d027e7a3f
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Oct 14 21:02:29 2026 +0200
+
+    Added test suite.
+
+commit e6b291d19cee2336067350185c30d55107de867b
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Oct 14 12:54:14 2026 +0200
+
+    Improved documentation.
+
+commit 4068f6eb47c69b05dfafe6cde9cf4eb0f1250004
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Oct 14 11:58:25 2026 +0200
+
+    Updated PO files.
+
+commit 0747e47207df4278cadb3247ce3fd09459cd1371
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Oct 14 11:41:19 2026 +0200
+
+    Added YAML and XML output as well.
+
+commit 9884ffe9ceac5acdd0948f7fd923119bbde0beb6
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Oct 14 11:16:04 2026 +0200
+
+    Output improvements.
+
+commit 068188539e91608320c449e763aad0aad126a326
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Oct 14 10:47:14 2026 +0200
+
+    Added JSON output.
+
+commit 385b6ed6dc800d85793a269491abd8628bbe3be8
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Oct 14 10:21:14 2026 +0200
+
+    Improved tests.
+
+commit cb3873de9425195cb63995a6e64c96cf014849f9
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Oct 14 10:12:22 2026 +0200
+
+    Output improvements.
+
+commit 3835fecfdfc61da7483a121c7ed12393d1cdd5c7
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Oct 14 09:50:45 2026 +0200
+
+    Updated shell completion.
+
+commit 0718f75f3b655958402b2aadcdfc1401be74ec1e
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Oct 14 09:49:56 2026 +0200
+
+    Updated manpage.
+
+commit b108da88157fba928eab05e976b5c1b67bc8ae72
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Oct 14 09:48:26 2026 +0200
+
+    Minor clean-ups.
+
+commit a5bf2ff1268a97d8702dda053d19d56f17f52f61
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Oct 13 23:56:44 2026 +0200
+
+    Minor clean-up.
+
+commit fe7dca5647e3ec9bea855a9d9b680dec3bd48157
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Oct 13 23:56:38 2026 +0200
+
+    Solaris fix.
+
+commit dfbdf73c92ae7a49ec0c7cd0ce6d524ee5fbf9c2
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Oct 13 23:50:49 2026 +0200
+
+    Updated tests.
+
+commit 4ef0459281c4c8768fb16524f3c2d7a29dc0ed83
+Merge: 6dd938c edbaba7
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Oct 13 23:46:21 2026 +0200
+
+    Merge branch 'dreibh/windows' of github.com:dreibh/subnetcalc into dreibh/windows
+
+commit 6dd938cabb2aae52d7c326f81ff1375a36f775c3
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Oct 13 23:45:07 2026 +0200
+
+    Added translation comments, and some clean-ups.
+
+commit a059a67d98b5191c8ab05430dd066188c5295a6f
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Oct 13 23:24:50 2026 +0200
+
+    Updated CMakeLists.txt.
+
+commit 5b91798f97c9220241970e192a743a7afcc0b151
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Oct 13 23:21:19 2026 +0200
+
+    Updated CMakeLists.txt.
+
+commit 4af816cd2494e6c32fcfc1bbc728313c19765700
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Oct 13 23:21:10 2026 +0200
+
+    Improved tests.
+
+commit abfb6d31a96d5e6f8b43cf83d368290fb03ec831
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Oct 13 23:20:58 2026 +0200
+
+    A small fix.
+
+commit 9a4616299bcec8615c423464bde7da3cef01cc99
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Oct 13 23:03:03 2026 +0200
+
+    Added options to force IPv4 or IPv6 name resolution.
+
+commit 73d5a30b1c016fafa07e17d8ec626655d53b3c7a
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Oct 13 22:49:21 2026 +0200
+
+    Improved output.
+
+commit 959703872906ada33330ee4b1ece55f932401db4
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Oct 13 22:46:58 2026 +0200
+
+    Modernised sources to C++20.
+
+commit edbaba7b2a6f28b4d4df9d7984c5bd06c8a5872f
+Merge: a969169 080e029
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Oct 13 17:35:22 2026 +0200
+
+    Merge branch 'dreibh/windows' of github.com:dreibh/subnetcalc into dreibh/windows
+
+commit a969169c61b8659c0aa77a2fe39c0754c093b603
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Oct 13 17:35:15 2026 +0200
+
+    Minor update.
+
+commit 86413da27fa2ebea3a8cffdb095ff824f04b6908
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Mon Oct 12 14:56:04 2026 +0200
+
+    Updated workflows.
+
+commit 080e029af31cc0f3764242a2f17be599722b29b5
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sun Oct 11 13:11:08 2026 +0200
+
+    Some testing.
+
+commit 0f67051c51bd045be353c7fbb926b1ebf826bb27
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sun Oct 11 12:55:53 2026 +0200
+
+    Added missing clean-up.
+
+commit 4b388a82edd1d0732622feeda1e4d57018feb6dd
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Oct 10 13:07:23 2026 +0200
+
+    Updated comment.
+
+commit f33b92293ac25b96d3af0f9584a8f82c34a40453
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Oct 10 13:05:02 2026 +0200
+
+    Minor CMakeLists.txt update.
+
+commit 0c4fb69e57749ac9c63521daf00843d33ba2063a
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sat Oct 10 12:34:54 2026 +0200
+
+    Further clean-ups and CMakeLists.txt improvements.
+
+commit 9b5718d3683452e4b521832a7c54ec2e5c4a5687
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Oct 9 19:19:51 2026 +0200
+
+    Improved test script.
+
+commit f4c12c3979f83ce8f56e6ffe9f8884ed7764bcff
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Oct 9 19:10:41 2026 +0200
+
+    Added UTF-8 IDN support for Windows.
+
+commit 663117c2ec6f8426b25a96bad6dd6cd5bdf56d70
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Oct 9 18:54:20 2026 +0200
+
+    Added some more IDN tests.
+
+commit d1f86716d63a77fc55dee12480a62a8d952207a9
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Oct 9 18:39:29 2026 +0200
+
+    Improved test script.
+
+commit d78e02a45e3519130efae8b6c2f9b1a0d26da6ad
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Oct 9 18:39:12 2026 +0200
+
+    Added casts.
+
+commit d2730f5b8fc3151498f5c554d850db72aefb4beb
+Merge: a2c535b 65943c4
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Oct 9 17:55:32 2026 +0200
+
+    Merge branch 'dreibh/windows' of github.com:dreibh/subnetcalc into dreibh/windows
+
+commit 65943c4b4763c7ce7ef4aad4cfab9c3477ab97e1
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Oct 9 17:52:10 2026 +0200
+
+    Further clean-ups.
+
+commit 6bcdac30fbe59f89f2984ec768d5c342c764ce0c
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Oct 9 17:44:43 2026 +0200
+
+    Improved build helper script.
+
+commit dd4595a363935508f1f055f28a0bfd3e44467a87
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Oct 9 17:27:31 2026 +0200
+
+    Minor build fix.
+
+commit a2c535b700a7653c8e3e64b106de5dfde6b770a8
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Oct 9 15:26:21 2026 +0200
+
+    Improved test script.
+
+commit 5ae2fe7413f36ba7b207b7319dc9e5b0628cf570
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Oct 9 15:20:18 2026 +0200
+
+    Another try.
+
+commit 12ca52ecee969c498175fcb04b4a0f7cfa5b016f
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Oct 9 15:10:03 2026 +0200
+
+    Further clean-ups.
+
+commit 09a3c64bb7c27b25fbb6cc88850ebcaa3688c421
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Oct 9 14:59:27 2026 +0200
+
+    Replaced inet_ntoa() by inet_ntop().
+
+commit 9971f79cc95a04a25204c6ee1f33388f3439b44b
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Oct 9 14:57:46 2026 +0200
+
+    Code clean-ups.
+
+commit 72f6cd2962c64258ba2bb1083a74db741e02e814
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Oct 9 14:30:22 2026 +0200
+
+    Further build improvement.
+
+commit 435b4c636cecdc7e5d2fe7b347274a29d8d746de
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Oct 9 14:25:24 2026 +0200
+
+    Further improvements.
+
+commit c2c42c73a220643a43b54b3ed7364df21ab45fb9
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Oct 8 22:40:35 2026 +0200
+
+    Further clean-ups.
+
+commit d9b9c5d85886f81bcd7648fff1d88bbbc2d4c2e1
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Oct 8 22:36:30 2026 +0200
+
+    Further clean-ups.
+
+commit 0263876279c3be9869bee8ed2c1ef0dbbd6ed89d
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Oct 8 22:34:19 2026 +0200
+
+    Further improvements.
+
+commit 0eaa6b83e99e330cc44b2adac54d83d2404205fb
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Oct 8 22:20:59 2026 +0200
+
+    Further updates.
+
+commit bba4fa469421aff76e40df6e03ebc74418656240
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Oct 8 21:32:35 2026 +0200
+
+    Some updates.
+
+commit 727703fa38c6d275f75c4049879dc3e1bc39688c
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Oct 8 21:07:26 2026 +0200
+
+    Some updates.
+
+commit 5951a57c2233010b8e54414c229ca2141a412b24
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Oct 8 20:45:50 2026 +0200
+
+    Some testing under Windows.
 
 commit 50c4b36ebee40665c15f83b592ac159811d2ee35
 Author: Thomas Dreibholz <dreibh@simula.no>

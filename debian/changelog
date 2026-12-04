@@ -1,8 +1,8 @@
-subnetcalc (3.0.0~rc0-1ubuntu1) trixie; urgency=medium
+subnetcalc (3.0.0-1ubuntu1) trixie; urgency=medium
 
   * New upstream release.
 
- -- Thomas Dreibholz <thomas.dreibholz@gmail.com>  Fri, 04 Dec 2026 11:11:19 +0100
+ -- Thomas Dreibholz <thomas.dreibholz@gmail.com>  Fri, 04 Dec 2026 15:09:18 +0100
 
 subnetcalc (2.7.7-1ubuntu1) trixie; urgency=medium
 

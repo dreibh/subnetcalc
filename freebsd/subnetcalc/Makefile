@@ -1,5 +1,5 @@
 PORTNAME=	subnetcalc
-DISTVERSION=	3.0.0~rc0
+DISTVERSION=	3.0.0
 CATEGORIES=	net
 MASTER_SITES=	https://www.nntb.no/~dreibh/subnetcalc/download/
 
