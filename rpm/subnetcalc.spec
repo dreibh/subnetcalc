@@ -13,7 +13,9 @@ BuildRequires: gcc
 BuildRequires: gcc-c++
 BuildRequires: gettext
 BuildRequires: libmaxminddb-devel
+%if 0%{?fedora}
 BuildRequires: glibc-langpack-en
+%endif
 Recommends: iproute
 
 
