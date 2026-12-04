@@ -373,7 +373,6 @@ std::string mask2string(const sockaddr_union& mask)
 }
 
 
-#if defined(__OpenBSD__) || defined(__APPLE__) || defined(_WIN32)
 // ###### Helper for BSD IPv4 shorthand (e.g. "10.1", "10.1.1") ############
 static bool parseIPv4Shorthand(std::string_view str, struct in_addr* out)
 {
@@ -389,9 +388,9 @@ static bool parseIPv4Shorthand(std::string_view str, struct in_addr* out)
       if(count >= 4) {
          return false;
       }
-      const auto dot = str.find('.', start);
+      const auto dot     = str.find('.', start);
       const auto partStr = (dot == std::string_view::npos) ? str.substr(start) : str.substr(start, dot - start);
-      if(partStr.empty()) {
+      if(partStr.empty() || (partStr.size() > 1 && partStr.front() == '0')) {
          return false;
       }
       uint32_t val = 0;
@@ -425,7 +424,6 @@ static bool parseIPv4Shorthand(std::string_view str, struct in_addr* out)
    out->s_addr = htonl(addr);
    return true;
 }
-#endif
 
 
 #if !defined(_WIN32)
@@ -611,16 +609,7 @@ bool string2address(std::string_view      string,
       return false;
    }
 
-   // Reject IPv4 literals when AF_INET6 is explicitly forced so resolvers
-   // (such as macOS getaddrinfo) do not synthesize ::ffff:x.x.x.x.
-   if(addressFamily == AF_INET6) {
-      struct in_addr v4check;
-      if(inet_pton(AF_INET, hostStr.c_str(), &v4check) == 1) {
-         return false;
-      }
-   }
-
-   // ====== Fast-path: try inet_pton for literal IP addresses ===============
+   // ====== Fast-path: try literal IPv6 / IPv4 / shorthand ==================
    if(addressFamily == AF_INET6 || addressFamily == AF_UNSPEC) {
       struct in6_addr in6;
       if(inet_pton(AF_INET6, hostStr.c_str(), &in6) == 1) {
@@ -636,7 +625,8 @@ bool string2address(std::string_view      string,
    }
    if(addressFamily == AF_INET || addressFamily == AF_UNSPEC) {
       struct in_addr in4;
-      if(inet_pton(AF_INET, hostStr.c_str(), &in4) == 1) {
+      if(inet_pton(AF_INET, hostStr.c_str(), &in4) == 1 ||
+         parseIPv4Shorthand(hostStr, &in4)) {
          std::memset(address, 0, sizeof(union sockaddr_union));
          address->in.sin_family = AF_INET;
          address->in.sin_addr   = in4;
@@ -646,34 +636,16 @@ bool string2address(std::string_view      string,
 #endif
          return true;
       }
-#if defined(__OpenBSD__) || defined(__APPLE__) || defined(_WIN32)
-      // Winsock getaddrinfo does not resolve BSD shorthand;
-      // inet_addr handles 1-, 2-, and 3-part notation:
-      if(parseIPv4Shorthand(hostStr, &in4)) {
-         std::memset(address, 0, sizeof(union sockaddr_union));
-         address->in.sin_family = AF_INET;
-         address->in.sin_addr   = in4;
-         address->in.sin_port   = htons(portNumber);
-#ifdef HAVE_SIN_LEN
-         address->in.sin_len    = sizeof(struct sockaddr_in);
-#endif
-         return true;
-      }
-#endif
    }
 
-   // Reject out-of-range pure-decimal 1-part IPv4 values (e.g., "4294967296")
-   // rather than letting platform getaddrinfo() wrap them modulo 2^32.
-   if(!hostStr.empty() &&
-      std::all_of(hostStr.begin(), hostStr.end(), [](unsigned char c) {
-         return std::isdigit(c) != 0;
+   // Reject any remaining digits-and-dots string (malformed IPv4 literals,
+   // out-of-range shorthand, trailing/leading/double dots, or IPv4 addresses
+   // when AF_INET6 is forced). Per RFC 1123 section 2.1 and RFC 3696 section 2,
+   // valid DNS names cannot have an all-numeric top-level label.
+   if(std::all_of(hostStr.begin(), hostStr.end(), [](unsigned char c) {
+         return (c >= '0' && c <= '9') || (c == '.');
       })) {
-      uint32_t v4Num = 0;
-      const auto [ptr, ec] =
-         std::from_chars(hostStr.data(), hostStr.data() + hostStr.size(), v4Num);
-      if((ec != std::errc{}) || (ptr != hostStr.data() + hostStr.size())) {
-         return false;
-      }
+      return false;
    }
 
    // ====== Resolve name to address ========================================
