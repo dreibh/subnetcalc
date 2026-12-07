@@ -35,6 +35,9 @@
 SET(FIX_POT_CHARSET_SCRIPT   "${PROJECT_SOURCE_DIR}/cmake/fix-pot-charset.cmake")
 SET(CHECK_PO_LANGUAGE_SCRIPT "${PROJECT_SOURCE_DIR}/cmake/check-po-language.cmake")
 
+STRING(REGEX REPLACE "^[Cc]opyright[ \t]+\\([Cc]\\)[ \t]*[0-9, -]*[ \t]*(by[ \t]+)?" ""
+       COPYRIGHT_HOLDER "${PROJECT_COPYRIGHT}")
+
 FILE(GLOB sources CONFIGURE_DEPENDS "*.sources")
 
 # ====== Find all text domains ==============================================
@@ -50,7 +53,7 @@ FOREACH(source IN LISTS sources)
       "--default-domain=${textdomain}"
       "--package-name=${PROJECT_NAME}"
       "--package-version=${PROJECT_VERSION}"
-      "--copyright-holder=${PROJECT_COPYRIGHT}"
+      "--copyright-holder=${COPYRIGHT_HOLDER}"
       "--msgid-bugs-address=${PROJECT_BUGTRACKER_URL}"
       --keyword=_
       --keyword=gettext
