@@ -1,6 +1,6 @@
 # Maintainer: Thomas Dreibholz <thomas.dreibholz@gmail.com>
 pkgname=subnetcalc
-pkgver=3.0.0
+pkgver=3.0.1
 pkgrel=1
 pkgdesc="IPv4/IPv6 Subnet Calculator"
 url="https://www.nntb.no/~dreibh/subnetcalc/"
@@ -27,5 +27,5 @@ package() {
 }
 
 sha512sums="
-2ff4b79230589daa2d83684980f74a5376de0bde5dae618b631c81bfe846c114b65b57291956acf27a8d48ba24f7e4ed518003c372cd67200b05f7b1207be9a8  subnetcalc-3.0.0.tar.xz
+340aa4da09446042861f5491ad909539fc623765c8d235369490957c3192f40038821351a4f2cf78abde572377aa58207761a93877dbcac9850c278b7c48a605  subnetcalc-3.0.1.tar.xz
 "
