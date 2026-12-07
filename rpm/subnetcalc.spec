@@ -1,5 +1,5 @@
 Name: subnetcalc
-Version: 3.0.0
+Version: 3.0.1
 Release: 1
 Summary: IPv4/IPv6 Subnet Calculator
 Group: Applications/Internet
@@ -51,6 +51,8 @@ interface ID, etc.). Finally, it can generate IPv6 unique local prefixes.
 
 
 %changelog
+* Mon Dec 07 2026 Thomas Dreibholz <thomas.dreibholz@gmail.com> - 3.0.1-1
+- New upstream release.
 * Fri Dec 04 2026 Thomas Dreibholz <thomas.dreibholz@gmail.com> - 3.0.0-1
 - New upstream release.
 * Fri Dec 04 2026 Thomas Dreibholz <thomas.dreibholz@gmail.com> - 2.7.7-1

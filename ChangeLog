@@ -1,3 +1,39 @@
+commit a1701f3e89b64e0b3e5fec4b4c0dbb78cbe8dc56
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Sun Dec 6 22:49:22 2026 +0100
+
+    Packaging improvements.
+
+commit c4db27215530a9293d4f6dd6b9a660ec0e8e9885
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Dec 4 21:43:27 2026 +0100
+
+    Fixed shorthand IPv4 address handling.
+
+commit 43b0dd12f1ee4703b407e301e59f59b97082ba65
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Dec 4 16:22:14 2026 +0100
+
+    RPM spec update.
+
+commit 8aadad9a977804ccac529fa90f5e9fc634557832
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Dec 4 15:45:26 2026 +0100
+
+    Updated FreeBSD port.
+
+commit f5ea0deef92d6d131a7df14529f2517e77bfb6a2
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Dec 4 15:41:54 2026 +0100
+
+    Packaging updates.
+
+commit 6b2cf64f65101d9e310a4c3ac83cae26f0021e78
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Dec 4 15:09:22 2026 +0100
+
+    New release subnetcalc-3.0.0.
+
 commit 13018b71b5a0a2578e7eed3a79efa941a46741c2
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Fri Dec 4 14:50:59 2026 +0100
