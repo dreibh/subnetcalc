@@ -311,25 +311,29 @@ static void generateUniqueLocal(sockaddr_union&    address,
    }
 
 #if !defined(_WIN32)
-   const char*   randomFile = highQualityRNG ? "/dev/random" : "/dev/urandom";
+   // TRANSLATORS: Text direction: LTR (Left-to-Right) or RTL (Right-to-Left)
+   const bool        rtl          = (std::string(gettext("LTR")) == "RTL");
+   const char*       randomFile   = highQualityRNG ? "/dev/random" : "/dev/urandom";
+   const std::string randomDevice = rtl ?
+      (std::string("\xe2\x80\x8e") + randomFile + "\xe2\x80\x8e") : std::string(randomFile);
    std::ifstream randomStream(randomFile, std::ios::binary);
    if(randomStream) {
       if(outputFormat == OutputFormat::Text) {
          // TRANSLATORS: Status message when generating unique local address:
          // {0} = random number generator device path (e.g. /dev/urandom)
-         std::cout << formatText(gettext("Generating Unique Local IPv6 address (using {0}) ..."), randomFile) << '\n';
+         std::cout << formatText(gettext("Generating Unique Local IPv6 address using {0} ..."), randomDevice) << '\n';
       }
       if(!randomStream.read(reinterpret_cast<char*>(buffer), sizeof(buffer))) {
          // TRANSLATORS: Error message when reading from random device fails:
          // {0} = random device file path
-         std::cerr << formatText(gettext("ERROR: Unable to read from {0}!"), randomFile) << '\n';
+         std::cerr << formatText(gettext("ERROR: Unable to read from {0}!"), randomDevice) << '\n';
          std::exit(1);
       }
    }
    else {
       // TRANSLATORS: Error message when opening random device fails:
       // {0} = random device file path
-      std::cerr << formatText(gettext("ERROR: Unable to open {0}!"), randomFile) << '\n';
+      std::cerr << formatText(gettext("ERROR: Unable to open {0}!"), randomDevice) << '\n';
       std::exit(1);
    }
 #else
@@ -337,7 +341,7 @@ static void generateUniqueLocal(sockaddr_union&    address,
    if(outputFormat == OutputFormat::Text) {
       // TRANSLATORS: Status message when generating unique local address:
       // {0} = random number generator device path (e.g. /dev/urandom)
-      std::cout << formatText(gettext("Generating Unique Local IPv6 address (using {0}) ..."), "std::random_device") << '\n';
+      std::cout << formatText(gettext("Generating Unique Local IPv6 address using {0} ..."), "std::random_device") << '\n';
    }
    std::random_device rd;
    for(auto& byte : buffer) {

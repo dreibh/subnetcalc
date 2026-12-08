@@ -56,8 +56,8 @@ msgstr "错误：必须指定 IPv6 地址才能生成唯一本地地址！"
 #. {0} = random number generator device path (e.g. /dev/urandom)
 #: src/subnetcalc.cc:320 src/subnetcalc.cc:340
 #, no-c-format
-msgid "Generating Unique Local IPv6 address (using {0}) ..."
-msgstr "正在生成唯一本地 IPv6 地址（使用 {0}） ..."
+msgid "Generating Unique Local IPv6 address using {0} ..."
+msgstr "正在使用 {0} 生成唯一本地 IPv6 地址 ..."
 
 #. TRANSLATORS: Error message when reading from random device fails:
 #. {0} = random device file path

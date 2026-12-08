@@ -56,8 +56,8 @@ msgstr "ГРЕШКА: Мора бити наведена IPv6 адреса за 
 #. {0} = random number generator device path (e.g. /dev/urandom)
 #: src/subnetcalc.cc:320 src/subnetcalc.cc:340
 #, no-c-format
-msgid "Generating Unique Local IPv6 address (using {0}) ..."
-msgstr "Генерисање јединствене локалне IPv6 адресе (користећи {0}) ..."
+msgid "Generating Unique Local IPv6 address using {0} ..."
+msgstr "Генерисање јединствене локалне IPv6 адресе користећи {0} ..."
 
 #. TRANSLATORS: Error message when reading from random device fails:
 #. {0} = random device file path

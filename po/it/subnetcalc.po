@@ -56,8 +56,8 @@ msgstr "ERRORE: È necessario fornire un indirizzo IPv6 per generare un indirizz
 #. {0} = random number generator device path (e.g. /dev/urandom)
 #: src/subnetcalc.cc:320 src/subnetcalc.cc:340
 #, no-c-format
-msgid "Generating Unique Local IPv6 address (using {0}) ..."
-msgstr "Generazione dell'indirizzo IPv6 locale univoco (utilizzando {0}) in corso ..."
+msgid "Generating Unique Local IPv6 address using {0} ..."
+msgstr "Generazione dell'indirizzo IPv6 locale univoco utilizzando {0} ..."
 
 #. TRANSLATORS: Error message when reading from random device fails:
 #. {0} = random device file path

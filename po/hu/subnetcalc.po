@@ -56,8 +56,8 @@ msgstr "HIBA: Egy IPv6-címet kell megadni az egyedi helyi cím előállításá
 #. {0} = random number generator device path (e.g. /dev/urandom)
 #: src/subnetcalc.cc:320 src/subnetcalc.cc:340
 #, no-c-format
-msgid "Generating Unique Local IPv6 address (using {0}) ..."
-msgstr "Egyedi helyi IPv6-cím előállítása ({0} használatával) ..."
+msgid "Generating Unique Local IPv6 address using {0} ..."
+msgstr "Egyedi helyi IPv6-cím előállítása {0} használatával ..."
 
 #. TRANSLATORS: Error message when reading from random device fails:
 #. {0} = random device file path

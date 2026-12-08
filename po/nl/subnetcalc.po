@@ -56,8 +56,8 @@ msgstr "FOUT: Er moet een IPv6-adres worden opgegeven om een uniek lokaal adres 
 #. {0} = random number generator device path (e.g. /dev/urandom)
 #: src/subnetcalc.cc:320 src/subnetcalc.cc:340
 #, no-c-format
-msgid "Generating Unique Local IPv6 address (using {0}) ..."
-msgstr "Uniek lokaal IPv6-adres genereren (met behulp van {0}) ..."
+msgid "Generating Unique Local IPv6 address using {0} ..."
+msgstr "Uniek lokaal IPv6-adres genereren met behulp van {0} ..."
 
 #. TRANSLATORS: Error message when reading from random device fails:
 #. {0} = random device file path

@@ -56,8 +56,8 @@ msgstr "HAPA: Me tuku he wāhitau IPv6 hei whakaputa i tētahi wāhitau ā-rohe 
 #. {0} = random number generator device path (e.g. /dev/urandom)
 #: src/subnetcalc.cc:320 src/subnetcalc.cc:340
 #, no-c-format
-msgid "Generating Unique Local IPv6 address (using {0}) ..."
-msgstr "E whakaputa ana i te wāhitau IPv6 ā-rohe motuhake (mā te whakamahi i {0}) ..."
+msgid "Generating Unique Local IPv6 address using {0} ..."
+msgstr "E whakaputa ana i te wāhitau IPv6 ā-rohe motuhake mā te whakamahi i {0} ..."
 
 #. TRANSLATORS: Error message when reading from random device fails:
 #. {0} = random device file path
