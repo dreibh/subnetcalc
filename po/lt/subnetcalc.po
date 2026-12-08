@@ -291,7 +291,7 @@ msgstr "Su IPv4 susietas IPv6 adresas"
 #. TRANSLATORS: IPv6 address property
 #: src/subnetcalc.cc:690
 msgid "IPv4-embedded IPv6 address"
-msgstr "IPv4 įterptasis IPv6 adresas"
+msgstr "IPv6 adresas su įterptu IPv4"
 
 #. TRANSLATORS: Section header for IPv6 multicast properties
 #: src/subnetcalc.cc:695

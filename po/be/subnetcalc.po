@@ -306,7 +306,7 @@ msgstr "у межах вузла"
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:720
 msgid "unknown"
-msgstr "невядома"
+msgstr "невядомая"
 
 #. TRANSLATORS: IPv6 multicast flag property
 #: src/subnetcalc.cc:727

@@ -214,7 +214,7 @@ msgstr "IPv4 үйлчилгээний тасралтгүй байдлын угт
 #. TRANSLATORS: IPv4 address property (RFC 7600)
 #: src/subnetcalc.cc:620
 msgid "IPv4 Dummy Address"
-msgstr "IPv4 орлон хаяг"
+msgstr "IPv4 хуурмаг хаяг"
 
 #. TRANSLATORS: IPv4 address property (RFC 7723)
 #: src/subnetcalc.cc:624
@@ -392,7 +392,7 @@ msgstr "GeoIP улс"
 #. TRANSLATORS: Cardinal direction abbreviation: North
 #: src/subnetcalc.cc:858
 msgid "N"
-msgstr "У"
+msgstr "Х"
 
 #. TRANSLATORS: Cardinal direction abbreviation: South
 #: src/subnetcalc.cc:860

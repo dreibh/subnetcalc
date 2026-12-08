@@ -214,7 +214,7 @@ msgstr "Prefixo de continuidade do serviço IPv4"
 #. TRANSLATORS: IPv4 address property (RFC 7600)
 #: src/subnetcalc.cc:620
 msgid "IPv4 Dummy Address"
-msgstr "Endereço IPv4 de marcação"
+msgstr "Endereço IPv4 fictício"
 
 #. TRANSLATORS: IPv4 address property (RFC 7723)
 #: src/subnetcalc.cc:624

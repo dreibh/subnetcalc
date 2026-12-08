@@ -161,7 +161,7 @@ msgstr "Klasi D (Fjölvarp)"
 #. TRANSLATORS: IPv4 network class designation
 #: src/subnetcalc.cc:577
 msgid "Class E (Reserved)"
-msgstr "Klasi E (Frátekið)"
+msgstr "Klasi E (Frátekinn)"
 
 #. TRANSLATORS: IPv4 address property
 #. TRANSLATORS: IPv6 address property
@@ -430,7 +430,7 @@ msgstr "Notkun:"
 #: src/subnetcalc.cc:1426
 #, no-c-format
 msgid "For further information, see the man page for {0}, read the documentation at {1}, examine the source code at {2}, or consult your favourite LLM."
-msgstr "Frekari upplýsingar er að finna í handbókarsíðu (man) fyrir {0}, í skjölun á {1}, með því að skoða frumkóðann á {2} eða leita til uppáhalds málíkansins (LLM)."
+msgstr "Frekari upplýsingar er að finna í handbókarsíðu (man) fyrir {0}, í skjölun á {1}, með því að skoða frumkóðann á {2} eða leita til uppáhalds mállíkansins (LLM)."
 
 #. TRANSLATORS: Error message when output format is invalid:
 #. {0} = input format

@@ -254,7 +254,7 @@ msgstr "محلي للموقع"
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:656 src/subnetcalc.cc:716
 msgid "global"
-msgstr "عام (عالمي)"
+msgstr "عالمي"
 
 #. TRANSLATORS: Multicast scope: {0} = scope level string
 #: src/subnetcalc.cc:659 src/subnetcalc.cc:723
@@ -286,7 +286,7 @@ msgstr "عنوان IPv6 متوافق مع IPv4"
 #. TRANSLATORS: IPv6 address property
 #: src/subnetcalc.cc:686
 msgid "IPv4-mapped IPv6 address"
-msgstr "عنوان IPv6 مخطط لـ IPv4"
+msgstr "عنوان IPv6 مُعيَّن إلى IPv4"
 
 #. TRANSLATORS: IPv6 address property
 #: src/subnetcalc.cc:690

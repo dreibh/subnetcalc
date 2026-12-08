@@ -96,7 +96,7 @@ msgstr "Kōtuitui"
 #. TRANSLATORS: Output field label for the subnet mask
 #: src/subnetcalc.cc:521
 msgid "Netmask"
-msgstr "Māsk kōtuitui"
+msgstr "Kōpare kōtuitui"
 
 #. TRANSLATORS: Explanation when broadcast address is not applicable
 #: src/subnetcalc.cc:526
@@ -111,12 +111,12 @@ msgstr "Pāpāho"
 #. TRANSLATORS: Output field label for the wildcard mask (inverted netmask)
 #: src/subnetcalc.cc:532
 msgid "Wildcard Mask"
-msgstr "Māsk kāri-tāwhai"
+msgstr "Kōpare kāri-tāwhai"
 
 #. TRANSLATORS: Output field label for the hexadecimal representation of the IPv4 address
 #: src/subnetcalc.cc:536
 msgid "Hex. Address"
-msgstr "Wāhitau pokapū-16"
+msgstr "Wāhitau pūtake-16"
 
 #. TRANSLATORS: Output field label for the number of host bits in the subnet
 #: src/subnetcalc.cc:540
@@ -451,20 +451,20 @@ msgstr "HAPA: Wāhitau muhu {0}!"
 #: src/subnetcalc.cc:1654 src/subnetcalc.cc:1673 src/subnetcalc.cc:1695
 #, no-c-format
 msgid "ERROR: Invalid netmask {0}!"
-msgstr "HAPA: Māsk kōtuitui muhu {0}!"
+msgstr "HAPA: Kōpare kōtuitui muhu {0}!"
 
 #. TRANSLATORS: Error message when address and netmask families mismatch:
 #. {0} = netmask string
 #: src/subnetcalc.cc:1702
 #, no-c-format
 msgid "ERROR: Incompatible netmask {0}!"
-msgstr "HAPA: Māsk kōtuitui kāore e hototahi {0}!"
+msgstr "HAPA: Kōpare kōtuitui kāore e hototahi {0}!"
 
 #. TRANSLATORS: Address property: {0} = address string
 #: src/subnetcalc.cc:1820
 #, no-c-format
 msgid "{0} is a MULTICAST address"
-msgstr "He wāhitau PĀHOTANGA MAHA a {0}"
+msgstr "He wāhitau PĀHOTANGA MAHA te {0}"
 
 #. TRANSLATORS: Address property: {0} = address, {1} = network, {2} = prefix
 #: src/subnetcalc.cc:1826
@@ -476,13 +476,13 @@ msgstr "Ko {0} te wāhitau PĀPĀHO o {1}/{2}"
 #: src/subnetcalc.cc:1834
 #, no-c-format
 msgid "{0} is a NETWORK address"
-msgstr "He wāhitau KŌTUITUI a {0}"
+msgstr "He wāhitau KŌTUITUI te {0}"
 
 #. TRANSLATORS: Address property: {0} = address, {1} = network, {2} = prefix
 #: src/subnetcalc.cc:1840
 #, no-c-format
 msgid "{0} is a HOST address in {1}/{2}"
-msgstr "He wāhitau KAIHAUTŪ a {0} i roto i {1}/{2}"
+msgstr "He wāhitau KAIHAUTŪ te {0} i roto i {1}/{2}"
 
 #. TRANSLATORS: Default fallback text when GeoIP data is unavailable
 #: src/subnetcalc.cc:2145 src/subnetcalc.cc:2166 src/subnetcalc.cc:2174

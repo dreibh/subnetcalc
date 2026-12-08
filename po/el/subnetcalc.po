@@ -239,7 +239,7 @@ msgstr "Περιορισμένη εκπομπή"
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:644 src/subnetcalc.cc:704
 msgid "link-local"
-msgstr "τοπική σύνδεση"
+msgstr "τοπική σύνδεσης"
 
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:648 src/subnetcalc.cc:712
@@ -286,7 +286,7 @@ msgstr "Συμβατή με IPv4 διεύθυνση IPv6"
 #. TRANSLATORS: IPv6 address property
 #: src/subnetcalc.cc:686
 msgid "IPv4-mapped IPv6 address"
-msgstr "Χαρτογραφημένη σε IPv4 διεύθυνση IPv6"
+msgstr "Αντιστοιχισμένη σε IPv4 διεύθυνση IPv6"
 
 #. TRANSLATORS: IPv6 address property
 #: src/subnetcalc.cc:690
@@ -337,7 +337,7 @@ msgstr "Ιδιότητες μοναδικής τοπικής μονοδιανο�
 #. TRANSLATORS: Unique local address allocation type
 #: src/subnetcalc.cc:758
 msgid "Locally chosen"
-msgstr "Τοπικά επιλεγμένο"
+msgstr "Επιλέχθηκε τοπικά"
 
 #. TRANSLATORS: Unique local address allocation type
 #: src/subnetcalc.cc:762

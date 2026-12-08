@@ -161,7 +161,7 @@ msgstr "Razred D (Multicast)"
 #. TRANSLATORS: IPv4 network class designation
 #: src/subnetcalc.cc:577
 msgid "Class E (Reserved)"
-msgstr "Razred E (Rezervirano)"
+msgstr "Razred E (Rezerviran)"
 
 #. TRANSLATORS: IPv4 address property
 #. TRANSLATORS: IPv6 address property
@@ -286,7 +286,7 @@ msgstr "Z IPv4 združljiv naslov IPv6"
 #. TRANSLATORS: IPv6 address property
 #: src/subnetcalc.cc:686
 msgid "IPv4-mapped IPv6 address"
-msgstr "Preslikan naslov IPv6 v IPv4"
+msgstr "Naslov IPv6, preslikan iz IPv4"
 
 #. TRANSLATORS: IPv6 address property
 #: src/subnetcalc.cc:690

@@ -239,12 +239,12 @@ msgstr "Ograniczony broadcast"
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:644 src/subnetcalc.cc:704
 msgid "link-local"
-msgstr "łącza lokalnego"
+msgstr "lokalny dla łącza"
 
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:648 src/subnetcalc.cc:712
 msgid "organization-local"
-msgstr "organizacyjny lokalny"
+msgstr "lokalny dla organizacji"
 
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:652 src/subnetcalc.cc:708
@@ -301,7 +301,7 @@ msgstr "Właściwości multicast:"
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:700
 msgid "node-local"
-msgstr "węzła lokalnego"
+msgstr "lokalny dla węzła"
 
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:720

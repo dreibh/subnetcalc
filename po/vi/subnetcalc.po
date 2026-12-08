@@ -301,7 +301,7 @@ msgstr "Thuộc tính Multicast:"
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:700
 msgid "node-local"
-msgstr "nút cục bộ"
+msgstr "cục bộ nút"
 
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:720

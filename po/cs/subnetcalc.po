@@ -161,7 +161,7 @@ msgstr "Třída D (Multicast)"
 #. TRANSLATORS: IPv4 network class designation
 #: src/subnetcalc.cc:577
 msgid "Class E (Reserved)"
-msgstr "Třída E (Vyhrazeno)"
+msgstr "Třída E (Vyhrazená)"
 
 #. TRANSLATORS: IPv4 address property
 #. TRANSLATORS: IPv6 address property
@@ -291,7 +291,7 @@ msgstr "IPv4-mapovaná IPv6 adresa"
 #. TRANSLATORS: IPv6 address property
 #: src/subnetcalc.cc:690
 msgid "IPv4-embedded IPv6 address"
-msgstr "IPv4-vložená IPv6 adresa"
+msgstr "IPv6 adresa s vloženou IPv4"
 
 #. TRANSLATORS: Section header for IPv6 multicast properties
 #: src/subnetcalc.cc:695
@@ -487,7 +487,7 @@ msgstr "{0} je adresa HOSTITELE v {1}/{2}"
 #. TRANSLATORS: Default fallback text when GeoIP data is unavailable
 #: src/subnetcalc.cc:2145 src/subnetcalc.cc:2166 src/subnetcalc.cc:2174
 msgid "Unknown"
-msgstr "Neznámý"
+msgstr "Neznámé"
 
 #. TRANSLATORS: Progress message while performing reverse DNS lookup
 #: src/subnetcalc.cc:2211

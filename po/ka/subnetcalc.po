@@ -16,6 +16,8 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Language: ka\n"
+"X-Source-Language: en_GB\n"
 "X-Generator: Poedit 3.8\n"
 
 #. TRANSLATORS: Error message when attempting to generate a unique local
@@ -211,7 +213,7 @@ msgstr "შეზღუდული ტრანსლაცია"
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:644 src/subnetcalc.cc:704
 msgid "link-local"
-msgstr "ლოკალური-კავშირი"
+msgstr "კავშირის-ლოკალური"
 
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:648 src/subnetcalc.cc:712
@@ -258,7 +260,7 @@ msgstr "IPv4-თან თავსებადი IPv6 მისამართ
 #. TRANSLATORS: IPv6 address property
 #: src/subnetcalc.cc:686
 msgid "IPv4-mapped IPv6 address"
-msgstr "IPv4-ში ასახული IPv6 მისამართი"
+msgstr "IPv4-ასახული IPv6 მისამართი"
 
 #. TRANSLATORS: IPv6 address property
 #: src/subnetcalc.cc:690

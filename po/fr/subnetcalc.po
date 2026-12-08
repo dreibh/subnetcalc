@@ -337,12 +337,12 @@ msgstr "Propriétés de monodiffusion locale unique :"
 #. TRANSLATORS: Unique local address allocation type
 #: src/subnetcalc.cc:758
 msgid "Locally chosen"
-msgstr "Choisi localement"
+msgstr "Choisie localement"
 
 #. TRANSLATORS: Unique local address allocation type
 #: src/subnetcalc.cc:762
 msgid "Assigned by global instance"
-msgstr "Attribué par une instance globale"
+msgstr "Attribuée par une instance globale"
 
 #. TRANSLATORS: Section header for global unicast properties
 #: src/subnetcalc.cc:767

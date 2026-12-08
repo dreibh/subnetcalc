@@ -214,7 +214,7 @@ msgstr "Префикс за непрекъснатост на IPv4 услуга�
 #. TRANSLATORS: IPv4 address property (RFC 7600)
 #: src/subnetcalc.cc:620
 msgid "IPv4 Dummy Address"
-msgstr "Резервен IPv4 адрес"
+msgstr "Фиктивен IPv4 адрес"
 
 #. TRANSLATORS: IPv4 address property (RFC 7723)
 #: src/subnetcalc.cc:624
@@ -286,7 +286,7 @@ msgstr "IPv4-съвместим IPv6 адрес"
 #. TRANSLATORS: IPv6 address property
 #: src/subnetcalc.cc:686
 msgid "IPv4-mapped IPv6 address"
-msgstr "IPv4-картиран IPv6 адрес"
+msgstr "IPv4-съпоставен IPv6 адрес"
 
 #. TRANSLATORS: IPv6 address property
 #: src/subnetcalc.cc:690

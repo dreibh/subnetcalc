@@ -317,7 +317,7 @@ msgstr "Alamat yang dialokasikan sementara"
 #: src/subnetcalc.cc:740
 #, no-c-format
 msgid "Address is solicited node multicast address for {0}"
-msgstr "Alamat adalah alamat multicast node terdaftar untuk {0}"
+msgstr "Alamat adalah alamat multicast node yang diminta untuk {0}"
 
 #. TRANSLATORS: Section header for link-local unicast properties
 #: src/subnetcalc.cc:747
@@ -372,7 +372,7 @@ msgstr "Alamat MAC"
 #. TRANSLATORS: IPv6 unicast property label
 #: src/subnetcalc.cc:824
 msgid "Solicited Node Multicast Address"
-msgstr "Alamat Multicast Node Terdaftar"
+msgstr "Alamat Multicast Node yang Diminta"
 
 #. TRANSLATORS: 6-to-4 encapsulation address label
 #: src/subnetcalc.cc:840

@@ -286,7 +286,7 @@ msgstr "IPv4-yhteensopiva IPv6-osoite"
 #. TRANSLATORS: IPv6 address property
 #: src/subnetcalc.cc:686
 msgid "IPv4-mapped IPv6 address"
-msgstr "IPv4-kartoitettu IPv6-osoite"
+msgstr "IPv4-kuvattu IPv6-osoite"
 
 #. TRANSLATORS: IPv6 address property
 #: src/subnetcalc.cc:690

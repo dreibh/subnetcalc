@@ -470,13 +470,13 @@ msgstr "{0} bir MULTICAST adresidir"
 #: src/subnetcalc.cc:1826
 #, no-c-format
 msgid "{0} is the BROADCAST address of {1}/{2}"
-msgstr "{0}, {1}/{2} için BROADCAST adresidir"
+msgstr "{0}, {1}/{2} için YAYIN adresidir"
 
 #. TRANSLATORS: Address property: {0} = address string
 #: src/subnetcalc.cc:1834
 #, no-c-format
 msgid "{0} is a NETWORK address"
-msgstr "{0} bir NETWORK adresidir"
+msgstr "{0} bir AĞ adresidir"
 
 #. TRANSLATORS: Address property: {0} = address, {1} = network, {2} = prefix
 #: src/subnetcalc.cc:1840

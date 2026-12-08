@@ -402,7 +402,7 @@ msgstr "ج"
 #. TRANSLATORS: Cardinal direction abbreviation: East
 #: src/subnetcalc.cc:863
 msgid "E"
-msgstr "ق"
+msgstr "شر"
 
 #. TRANSLATORS: Cardinal direction abbreviation: West
 #: src/subnetcalc.cc:865

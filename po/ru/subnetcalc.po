@@ -276,7 +276,7 @@ msgstr "Многоадресная рассылка с указанием ист
 #. TRANSLATORS: IPv6 address property
 #: src/subnetcalc.cc:678
 msgid "Unspecified address"
-msgstr "Неопределенный адрес"
+msgstr "Неопределённый адрес"
 
 #. TRANSLATORS: IPv6 address property
 #: src/subnetcalc.cc:682
@@ -286,7 +286,7 @@ msgstr "IPv4-совместимый адрес IPv6"
 #. TRANSLATORS: IPv6 address property
 #: src/subnetcalc.cc:686
 msgid "IPv4-mapped IPv6 address"
-msgstr "IPv4-отображенный адрес IPv6"
+msgstr "IPv4-отображённый адрес IPv6"
 
 #. TRANSLATORS: IPv6 address property
 #: src/subnetcalc.cc:690
@@ -306,7 +306,7 @@ msgstr "в пределах узла"
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:720
 msgid "unknown"
-msgstr "неизвестно"
+msgstr "неизвестна"
 
 #. TRANSLATORS: IPv6 multicast flag property
 #: src/subnetcalc.cc:727

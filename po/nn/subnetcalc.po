@@ -286,7 +286,7 @@ msgstr "IPv4-kompatibel IPv6-adresse"
 #. TRANSLATORS: IPv6 address property
 #: src/subnetcalc.cc:686
 msgid "IPv4-mapped IPv6 address"
-msgstr "IPv4-kartlagd IPv6-adresse"
+msgstr "IPv4-tilordna IPv6-adresse"
 
 #. TRANSLATORS: IPv6 address property
 #: src/subnetcalc.cc:690

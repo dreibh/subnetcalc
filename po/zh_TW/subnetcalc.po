@@ -464,25 +464,25 @@ msgstr "錯誤：網路遮罩 {0} 不相容！"
 #: src/subnetcalc.cc:1820
 #, no-c-format
 msgid "{0} is a MULTICAST address"
-msgstr "{0} 是 MULTICAST 位址"
+msgstr "{0} 是多播 (MULTICAST) 位址"
 
 #. TRANSLATORS: Address property: {0} = address, {1} = network, {2} = prefix
 #: src/subnetcalc.cc:1826
 #, no-c-format
 msgid "{0} is the BROADCAST address of {1}/{2}"
-msgstr "{0} 是 {1}/{2} 的 BROADCAST 位址"
+msgstr "{0} 是 {1}/{2} 的廣播 (BROADCAST) 位址"
 
 #. TRANSLATORS: Address property: {0} = address string
 #: src/subnetcalc.cc:1834
 #, no-c-format
 msgid "{0} is a NETWORK address"
-msgstr "{0} 是 NETWORK 位址"
+msgstr "{0} 是網路 (NETWORK) 位址"
 
 #. TRANSLATORS: Address property: {0} = address, {1} = network, {2} = prefix
 #: src/subnetcalc.cc:1840
 #, no-c-format
 msgid "{0} is a HOST address in {1}/{2}"
-msgstr "{0} 是 {1}/{2} 中的 HOST 位址"
+msgstr "{0} 是 {1}/{2} 中的主機 (HOST) 位址"
 
 #. TRANSLATORS: Default fallback text when GeoIP data is unavailable
 #: src/subnetcalc.cc:2145 src/subnetcalc.cc:2166 src/subnetcalc.cc:2174

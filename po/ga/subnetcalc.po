@@ -458,7 +458,7 @@ msgstr "EARRÁID: Masc líonra neamhbhailí {0}!"
 #: src/subnetcalc.cc:1702
 #, no-c-format, c++-format
 msgid "ERROR: Incompatible netmask {0}!"
-msgstr "EARRÁID: Masc líonra neamh-chomhoiriúnach {0}!"
+msgstr "EARRÁID: Masc líonra neamhchomhoiriúnach {0}!"
 
 #. TRANSLATORS: Address property: {0} = address string
 #: src/subnetcalc.cc:1820
