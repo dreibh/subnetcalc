@@ -177,7 +177,7 @@ msgstr "Í baklykkjuneti"
 #. TRANSLATORS: IPv4 address property
 #: src/subnetcalc.cc:592
 msgid "Private"
-msgstr "Einkanet"
+msgstr "Einkavistfang"
 
 #. TRANSLATORS: IPv4 address property
 #: src/subnetcalc.cc:596
@@ -322,17 +322,17 @@ msgstr "Vistfang er fjölvarpsvistfang beiðnarhnúts fyrir {0}"
 #. TRANSLATORS: Section header for link-local unicast properties
 #: src/subnetcalc.cc:747
 msgid "Link-Local Unicast Properties:"
-msgstr "Eiginleikar tengilstaðbundins einkavarp:"
+msgstr "Eiginleikar tengilstaðbundins einvarps:"
 
 #. TRANSLATORS: Section header for site-local unicast properties
 #: src/subnetcalc.cc:751
 msgid "Site-Local Unicast Properties:"
-msgstr "Eiginleikar svæðisstaðbundins einkavarp:"
+msgstr "Eiginleikar svæðisstaðbundins einvarps:"
 
 #. TRANSLATORS: Section header for unique local unicast properties
 #: src/subnetcalc.cc:755
 msgid "Unique Local Unicast Properties:"
-msgstr "Eiginleikar einkvæms staðbundins einkavarp:"
+msgstr "Eiginleikar einkvæms staðbundins einvarps:"
 
 #. TRANSLATORS: Unique local address allocation type
 #: src/subnetcalc.cc:758
@@ -347,7 +347,7 @@ msgstr "Úthlutað af alþjóðlegri stofnun"
 #. TRANSLATORS: Section header for global unicast properties
 #: src/subnetcalc.cc:767
 msgid "Global Unicast Properties:"
-msgstr "Eiginleikar alheims einkavarps:"
+msgstr "Eiginleikar alheims einvarps:"
 
 #. TRANSLATORS: IPv6 unique local unicast property label
 #: src/subnetcalc.cc:784
@@ -377,7 +377,7 @@ msgstr "Fjölvarpsvistfang beiðnarhnúts"
 #. TRANSLATORS: 6-to-4 encapsulation address label
 #: src/subnetcalc.cc:840
 msgid "6-to-4 Address"
-msgstr "6-í-4-vistfang"
+msgstr "6-to-4-vistfang"
 
 #. TRANSLATORS: Output field label for GeoIP Autonomous System info
 #: src/subnetcalc.cc:848

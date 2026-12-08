@@ -57,7 +57,7 @@ msgstr "GREŠKA: Morate navesti IPv6 adresu za generisanje jedinstvene lokalne a
 #: src/subnetcalc.cc:320 src/subnetcalc.cc:340
 #, no-c-format
 msgid "Generating Unique Local IPv6 address using {0} ..."
-msgstr "Generisanje Unique Local IPv6 adrese pomoću {0} ..."
+msgstr "Generisanje jedinstvene lokalne IPv6 adrese pomoću {0} ..."
 
 #. TRANSLATORS: Error message when reading from random device fails:
 #. {0} = random device file path
@@ -306,7 +306,7 @@ msgstr "čvorno-lokalni"
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:720
 msgid "unknown"
-msgstr "nepoznato"
+msgstr "nepoznat"
 
 #. TRANSLATORS: IPv6 multicast flag property
 #: src/subnetcalc.cc:727

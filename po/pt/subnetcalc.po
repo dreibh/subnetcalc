@@ -291,7 +291,7 @@ msgstr "Endereço IPv6 mapeado para IPv4"
 #. TRANSLATORS: IPv6 address property
 #: src/subnetcalc.cc:690
 msgid "IPv4-embedded IPv6 address"
-msgstr "Endereço IPv6 embutido em IPv4"
+msgstr "Endereço IPv6 com IPv4 embutido"
 
 #. TRANSLATORS: Section header for IPv6 multicast properties
 #: src/subnetcalc.cc:695

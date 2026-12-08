@@ -254,7 +254,7 @@ msgstr "site-local"
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:656 src/subnetcalc.cc:716
 msgid "global"
-msgstr "глобальний"
+msgstr "глобальна"
 
 #. TRANSLATORS: Multicast scope: {0} = scope level string
 #: src/subnetcalc.cc:659 src/subnetcalc.cc:723

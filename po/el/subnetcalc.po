@@ -121,17 +121,17 @@ msgstr "Δεκαεξ. διεύθυνση"
 #. TRANSLATORS: Output field label for the number of host bits in the subnet
 #: src/subnetcalc.cc:540
 msgid "Host Bits"
-msgstr "Bit κεντρικού"
+msgstr "Bit host"
 
 #. TRANSLATORS: Output field label for the maximum number of usable hosts
 #: src/subnetcalc.cc:544
 msgid "Max. Hosts"
-msgstr "Μέγ. κεντρικοί"
+msgstr "Μέγ. host"
 
 #. TRANSLATORS: Output field label for the usable host address range
 #: src/subnetcalc.cc:546
 msgid "Host Range"
-msgstr "Εύρος κεντρικών"
+msgstr "Εύρος host"
 
 #. TRANSLATORS: Output field label for IP address properties
 #: src/subnetcalc.cc:551
@@ -291,7 +291,7 @@ msgstr "Χαρτογραφημένη σε IPv4 διεύθυνση IPv6"
 #. TRANSLATORS: IPv6 address property
 #: src/subnetcalc.cc:690
 msgid "IPv4-embedded IPv6 address"
-msgstr "Ενσωματωμένη σε IPv4 διεύθυνση IPv6"
+msgstr "Διεύθυνση IPv6 με ενσωματωμένη IPv4"
 
 #. TRANSLATORS: Section header for IPv6 multicast properties
 #: src/subnetcalc.cc:695
@@ -306,7 +306,7 @@ msgstr "τοπική κόμβου"
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:720
 msgid "unknown"
-msgstr "άγνωστο"
+msgstr "άγνωστη"
 
 #. TRANSLATORS: IPv6 multicast flag property
 #: src/subnetcalc.cc:727
@@ -417,7 +417,7 @@ msgstr "Περιοχή GeoIP"
 #. TRANSLATORS: Output field label for DNS hostname
 #: src/subnetcalc.cc:893
 msgid "DNS Hostname"
-msgstr "Όνομα κεντρικού DNS"
+msgstr "Όνομα host DNS"
 
 #. TRANSLATORS: Command-line syntax message prefix:
 #. "Usage: <program> [options]".

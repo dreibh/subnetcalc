@@ -106,12 +106,12 @@ msgstr "در پیوندهای نقطه به نقطه نیازی نیست"
 #. TRANSLATORS: Output field label for the broadcast address
 #: src/subnetcalc.cc:528
 msgid "Broadcast"
-msgstr "برودکست (Broadcast)"
+msgstr "برودکست"
 
 #. TRANSLATORS: Output field label for the wildcard mask (inverted netmask)
 #: src/subnetcalc.cc:532
 msgid "Wildcard Mask"
-msgstr "ماسک وایلدکارت (Wildcard)"
+msgstr "ماسک وایلدکارت"
 
 #. TRANSLATORS: Output field label for the hexadecimal representation of the IPv4 address
 #: src/subnetcalc.cc:536
@@ -167,7 +167,7 @@ msgstr "کلاس E (رزروشده)"
 #. TRANSLATORS: IPv6 address property
 #: src/subnetcalc.cc:584 src/subnetcalc.cc:674
 msgid "Loopback address"
-msgstr "نشانی لوپ‌بک (Loopback)"
+msgstr "نشانی لوپ‌بک"
 
 #. TRANSLATORS: IPv4 address property
 #: src/subnetcalc.cc:588
@@ -177,7 +177,7 @@ msgstr "در شبکه لوپ‌بک"
 #. TRANSLATORS: IPv4 address property
 #: src/subnetcalc.cc:592
 msgid "Private"
-msgstr "خصوصی (Private)"
+msgstr "خصوصی"
 
 #. TRANSLATORS: IPv4 address property
 #: src/subnetcalc.cc:596
@@ -291,7 +291,7 @@ msgstr "نشانی IPv6 نگاشت‌شده به IPv4"
 #. TRANSLATORS: IPv6 address property
 #: src/subnetcalc.cc:690
 msgid "IPv4-embedded IPv6 address"
-msgstr "نشانی IPv6 تعبیه‌شده در IPv4"
+msgstr "نشانی IPv6 دارای IPv4 تعبیه‌شده"
 
 #. TRANSLATORS: Section header for IPv6 multicast properties
 #: src/subnetcalc.cc:695

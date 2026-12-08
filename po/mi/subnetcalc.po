@@ -377,7 +377,7 @@ msgstr "Wāhitau Pāhotanga Maha Pona-tono"
 #. TRANSLATORS: 6-to-4 encapsulation address label
 #: src/subnetcalc.cc:840
 msgid "6-to-4 Address"
-msgstr "Wāhitau 6-ki-te-4"
+msgstr "Wāhitau 6-to-4"
 
 #. TRANSLATORS: Output field label for GeoIP Autonomous System info
 #: src/subnetcalc.cc:848

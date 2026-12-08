@@ -204,7 +204,7 @@ msgstr "Suorituskykytestaus"
 #. TRANSLATORS: IPv6 address property
 #: src/subnetcalc.cc:612 src/subnetcalc.cc:773
 msgid "IETF Protocol Assignments"
-msgstr "IETF-protokallamääritykset"
+msgstr "IETF-protokollamääritykset"
 
 #. TRANSLATORS: IPv4 address property (RFC 7335)
 #: src/subnetcalc.cc:616

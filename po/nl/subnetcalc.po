@@ -377,7 +377,7 @@ msgstr "Solicited node multicast-adres"
 #. TRANSLATORS: 6-to-4 encapsulation address label
 #: src/subnetcalc.cc:840
 msgid "6-to-4 Address"
-msgstr "6-naar-4-adres"
+msgstr "6-to-4-adres"
 
 #. TRANSLATORS: Output field label for GeoIP Autonomous System info
 #: src/subnetcalc.cc:848

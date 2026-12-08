@@ -291,7 +291,7 @@ msgstr "Dirección IPv6 mapeada a IPv4"
 #. TRANSLATORS: IPv6 address property
 #: src/subnetcalc.cc:690
 msgid "IPv4-embedded IPv6 address"
-msgstr "Dirección IPv6 incrustada en IPv4"
+msgstr "Dirección IPv6 con IPv4 incrustada"
 
 #. TRANSLATORS: Section header for IPv6 multicast properties
 #: src/subnetcalc.cc:695

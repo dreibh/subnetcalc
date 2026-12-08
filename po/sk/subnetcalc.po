@@ -86,7 +86,7 @@ msgstr "Adresa"
 #. TRANSLATORS: Output field label for the expanded IPv6 address
 #: src/subnetcalc.cc:514
 msgid "Exp. Address"
-msgstr "Exp. adresa"
+msgstr "Rozpísaná adresa"
 
 #. TRANSLATORS: Output field label for the network IP address
 #: src/subnetcalc.cc:519
@@ -286,12 +286,12 @@ msgstr "Adresa IPv6 kompatibilná s IPv4"
 #. TRANSLATORS: IPv6 address property
 #: src/subnetcalc.cc:686
 msgid "IPv4-mapped IPv6 address"
-msgstr "Mapovaná adresa IPv6 na IPv4"
+msgstr "Adresa IPv6 mapovaná na IPv4"
 
 #. TRANSLATORS: IPv6 address property
 #: src/subnetcalc.cc:690
 msgid "IPv4-embedded IPv6 address"
-msgstr "Vložená adresa IPv6 v IPv4"
+msgstr "Adresa IPv6 s vloženým IPv4"
 
 #. TRANSLATORS: Section header for IPv6 multicast properties
 #: src/subnetcalc.cc:695

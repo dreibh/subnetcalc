@@ -234,12 +234,12 @@ msgstr "Обнаружение NAT64/DNS64"
 #. TRANSLATORS: IPv4 address property
 #: src/subnetcalc.cc:636
 msgid "Limited broadcast"
-msgstr "Ограниченный широковещ. адрес"
+msgstr "Ограниченное широковещание"
 
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:644 src/subnetcalc.cc:704
 msgid "link-local"
-msgstr "канальный локальный"
+msgstr "в пределах канала"
 
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:648 src/subnetcalc.cc:712
@@ -254,7 +254,7 @@ msgstr "в пределах площадки"
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:656 src/subnetcalc.cc:716
 msgid "global"
-msgstr "глобальный"
+msgstr "глобальная"
 
 #. TRANSLATORS: Multicast scope: {0} = scope level string
 #: src/subnetcalc.cc:659 src/subnetcalc.cc:723

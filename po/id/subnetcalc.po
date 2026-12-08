@@ -291,7 +291,7 @@ msgstr "Alamat IPv6 yang dipetakan ke IPv4"
 #. TRANSLATORS: IPv6 address property
 #: src/subnetcalc.cc:690
 msgid "IPv4-embedded IPv6 address"
-msgstr "Alamat IPv6 yang disematkan dalam IPv4"
+msgstr "Alamat IPv6 dengan IPv4 tersemat"
 
 #. TRANSLATORS: Section header for IPv6 multicast properties
 #: src/subnetcalc.cc:695

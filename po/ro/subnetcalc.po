@@ -291,7 +291,7 @@ msgstr "Adresă IPv6 mapată pe IPv4"
 #. TRANSLATORS: IPv6 address property
 #: src/subnetcalc.cc:690
 msgid "IPv4-embedded IPv6 address"
-msgstr "Adresă IPv6 încorporată în IPv4"
+msgstr "Adresă IPv6 cu IPv4 încorporat"
 
 #. TRANSLATORS: Section header for IPv6 multicast properties
 #: src/subnetcalc.cc:695

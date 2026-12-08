@@ -57,7 +57,7 @@ msgstr "오류: 고유 로컬 주소를 생성하려면 IPv6 주소를 지정해
 #: src/subnetcalc.cc:320 src/subnetcalc.cc:340
 #, no-c-format
 msgid "Generating Unique Local IPv6 address using {0} ..."
-msgstr "{0} 사용하여 고유 로컬 IPv6 주소 생성 중 ..."
+msgstr "{0}을(를) 사용하여 고유 로컬 IPv6 주소 생성 중 ..."
 
 #. TRANSLATORS: Error message when reading from random device fails:
 #. {0} = random device file path

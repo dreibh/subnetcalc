@@ -121,17 +121,17 @@ msgstr "Địa chỉ hex"
 #. TRANSLATORS: Output field label for the number of host bits in the subnet
 #: src/subnetcalc.cc:540
 msgid "Host Bits"
-msgstr "Bit máy chủ"
+msgstr "Bit host"
 
 #. TRANSLATORS: Output field label for the maximum number of usable hosts
 #: src/subnetcalc.cc:544
 msgid "Max. Hosts"
-msgstr "Máy chủ tối đa"
+msgstr "Số host tối đa"
 
 #. TRANSLATORS: Output field label for the usable host address range
 #: src/subnetcalc.cc:546
 msgid "Host Range"
-msgstr "Dải máy chủ"
+msgstr "Dải host"
 
 #. TRANSLATORS: Output field label for IP address properties
 #: src/subnetcalc.cc:551
@@ -417,7 +417,7 @@ msgstr "Khu vực GeoIP"
 #. TRANSLATORS: Output field label for DNS hostname
 #: src/subnetcalc.cc:893
 msgid "DNS Hostname"
-msgstr "Tên máy chủ DNS"
+msgstr "Tên host DNS"
 
 #. TRANSLATORS: Command-line syntax message prefix:
 #. "Usage: <program> [options]".
@@ -482,7 +482,7 @@ msgstr "{0} là địa chỉ MẠNG"
 #: src/subnetcalc.cc:1840
 #, no-c-format
 msgid "{0} is a HOST address in {1}/{2}"
-msgstr "{0} là địa chỉ MÁY CHỦ trong {1}/{2}"
+msgstr "{0} là địa chỉ HOST trong {1}/{2}"
 
 #. TRANSLATORS: Default fallback text when GeoIP data is unavailable
 #: src/subnetcalc.cc:2145 src/subnetcalc.cc:2166 src/subnetcalc.cc:2174

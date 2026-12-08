@@ -106,7 +106,7 @@ msgstr "אינה נדרשת בחיבורי נקודה־לנקודה"
 #. TRANSLATORS: Output field label for the broadcast address
 #: src/subnetcalc.cc:528
 msgid "Broadcast"
-msgstr "שידור (Broadcast)"
+msgstr "שידור"
 
 #. TRANSLATORS: Output field label for the wildcard mask (inverted netmask)
 #: src/subnetcalc.cc:532
@@ -187,7 +187,7 @@ msgstr "מרחב כתובות משותף עבור CGN"
 #. TRANSLATORS: IPv4 address property
 #: src/subnetcalc.cc:600
 msgid "Link-local address"
-msgstr "כתובת קישור מקומי (Link-local)"
+msgstr "כתובת קישור מקומי"
 
 #. TRANSLATORS: IPv4 address property
 #: src/subnetcalc.cc:604

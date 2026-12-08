@@ -111,7 +111,7 @@ msgstr "البث العام"
 #. TRANSLATORS: Output field label for the wildcard mask (inverted netmask)
 #: src/subnetcalc.cc:532
 msgid "Wildcard Mask"
-msgstr "قناع البدل (Wildcard)"
+msgstr "قناع البدل"
 
 #. TRANSLATORS: Output field label for the hexadecimal representation of the IPv4 address
 #: src/subnetcalc.cc:536
@@ -352,17 +352,17 @@ msgstr "خصائص البث الفردي العالمي (Global Unicast):"
 #. TRANSLATORS: IPv6 unique local unicast property label
 #: src/subnetcalc.cc:784
 msgid "Global ID"
-msgstr "المُعرّف العالمي (Global ID)"
+msgstr "المُعرّف العالمي"
 
 #. TRANSLATORS: IPv6 unique local unicast property label
 #: src/subnetcalc.cc:788
 msgid "Subnet ID"
-msgstr "مُعرّف الشبكة الفرعية (Subnet ID)"
+msgstr "مُعرّف الشبكة الفرعية"
 
 #. TRANSLATORS: IPv6 unicast property label
 #: src/subnetcalc.cc:792
 msgid "Interface ID"
-msgstr "مُعرّف الواجهة (Interface ID)"
+msgstr "مُعرّف الواجهة"
 
 #. TRANSLATORS: IPv6 unicast MAC address label derived from EUI-64
 #: src/subnetcalc.cc:810
@@ -382,7 +382,7 @@ msgstr "عنوان 6to4"
 #. TRANSLATORS: Output field label for GeoIP Autonomous System info
 #: src/subnetcalc.cc:848
 msgid "GeoIP AS Info"
-msgstr "معلومات النظام المستقل (GeoIP AS)"
+msgstr "معلومات GeoIP AS"
 
 #. TRANSLATORS: Output field label for GeoIP country info
 #: src/subnetcalc.cc:853
@@ -430,7 +430,7 @@ msgstr "الاستخدام:"
 #: src/subnetcalc.cc:1426
 #, no-c-format
 msgid "For further information, see the man page for {0}, read the documentation at {1}, examine the source code at {2}, or consult your favourite LLM."
-msgstr "للمزيد من المعلومات، راجع صفحة الدليل لـ {0}، واقرأ الوثائق في {1}، وافحص الشيفرة المصدرية في {2}، أو استشر نموذجك اللغوي الكبير (LLM) المفضل."
+msgstr "للمزيد من المعلومات، راجع صفحة الدليل لـ {0}، واقرأ الوثائق في {1}، وافحص الشيفرة المصدرية في {2}، أو استشر نموذجك اللغوي الكبير LLM المفضل."
 
 #. TRANSLATORS: Error message when output format is invalid:
 #. {0} = input format

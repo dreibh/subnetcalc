@@ -322,17 +322,17 @@ msgstr "Adres, {0} için istenen düğüm multicast adresidir"
 #. TRANSLATORS: Section header for link-local unicast properties
 #: src/subnetcalc.cc:747
 msgid "Link-Local Unicast Properties:"
-msgstr "Link-Local Unicast özellikleri:"
+msgstr "Bağlantı-Yerel Unicast özellikleri:"
 
 #. TRANSLATORS: Section header for site-local unicast properties
 #: src/subnetcalc.cc:751
 msgid "Site-Local Unicast Properties:"
-msgstr "Site-Local Unicast özellikleri:"
+msgstr "Alan-Yerel Unicast özellikleri:"
 
 #. TRANSLATORS: Section header for unique local unicast properties
 #: src/subnetcalc.cc:755
 msgid "Unique Local Unicast Properties:"
-msgstr "Unique Local Unicast özellikleri:"
+msgstr "Benzersiz Yerel Unicast özellikleri:"
 
 #. TRANSLATORS: Unique local address allocation type
 #: src/subnetcalc.cc:758
@@ -347,22 +347,22 @@ msgstr "Küresel bir kuruluş tarafından atanmış"
 #. TRANSLATORS: Section header for global unicast properties
 #: src/subnetcalc.cc:767
 msgid "Global Unicast Properties:"
-msgstr "Global Unicast özellikleri:"
+msgstr "Küresel Unicast özellikleri:"
 
 #. TRANSLATORS: IPv6 unique local unicast property label
 #: src/subnetcalc.cc:784
 msgid "Global ID"
-msgstr "Global ID"
+msgstr "Küresel ID"
 
 #. TRANSLATORS: IPv6 unique local unicast property label
 #: src/subnetcalc.cc:788
 msgid "Subnet ID"
-msgstr "Subnet ID"
+msgstr "Alt ağ ID"
 
 #. TRANSLATORS: IPv6 unicast property label
 #: src/subnetcalc.cc:792
 msgid "Interface ID"
-msgstr "Interface ID"
+msgstr "Arayüz ID"
 
 #. TRANSLATORS: IPv6 unicast MAC address label derived from EUI-64
 #: src/subnetcalc.cc:810

@@ -263,12 +263,12 @@ msgstr "IPv4-ში ასახული IPv6 მისამართი"
 #. TRANSLATORS: IPv6 address property
 #: src/subnetcalc.cc:690
 msgid "IPv4-embedded IPv6 address"
-msgstr "IPv4-ში ჩაშენებული IPv6 მისამართი"
+msgstr "IPv4-ჩაშენებული IPv6 მისამართი"
 
 #. TRANSLATORS: Section header for IPv6 multicast properties
 #: src/subnetcalc.cc:695
 msgid "Multicast Properties:"
-msgstr "ჯგუფური ქსელის თვისებები:"
+msgstr "ჯგუფური გადაცემის თვისებები:"
 
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:700
@@ -294,7 +294,7 @@ msgstr "მისამართი მოთხოვნილი კვან�
 #. TRANSLATORS: Section header for link-local unicast properties
 #: src/subnetcalc.cc:747
 msgid "Link-Local Unicast Properties:"
-msgstr "ლოკალური ერთმხრივი გადაცემის თვისებები:"
+msgstr "ლოკალური კავშირის ერთმხრივი გადაცემის თვისებები:"
 
 #. TRANSLATORS: Section header for site-local unicast properties
 #: src/subnetcalc.cc:751

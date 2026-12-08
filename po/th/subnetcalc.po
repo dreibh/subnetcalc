@@ -182,7 +182,7 @@ msgstr "ส่วนตัว"
 #. TRANSLATORS: IPv4 address property
 #: src/subnetcalc.cc:596
 msgid "Shared address space for CGN"
-msgstr "พื้นที่แอดเดรสที่ใช้ร่วมกันสำหรับ CGN"
+msgstr "พื้นที่ที่อยู่ที่ใช้ร่วมกันสำหรับ CGN"
 
 #. TRANSLATORS: IPv4 address property
 #: src/subnetcalc.cc:600
@@ -214,7 +214,7 @@ msgstr "คำนำหน้าความต่อเนื่องของ
 #. TRANSLATORS: IPv4 address property (RFC 7600)
 #: src/subnetcalc.cc:620
 msgid "IPv4 Dummy Address"
-msgstr "แอดเดรส IPv4 จำลอง"
+msgstr "ที่อยู่ IPv4 จำลอง"
 
 #. TRANSLATORS: IPv4 address property (RFC 7723)
 #: src/subnetcalc.cc:624
@@ -430,7 +430,7 @@ msgstr "วิธีใช้:"
 #: src/subnetcalc.cc:1426
 #, no-c-format
 msgid "For further information, see the man page for {0}, read the documentation at {1}, examine the source code at {2}, or consult your favourite LLM."
-msgstr "สำหรับข้อมูลเพิ่มเติม โปรดดูหน้า man page ของ {0}, อ่านเอกสารประกอบที่ {1}, ตรวจสอบซอร์สโค้ดที่ {2}, หรือปรึกษา LLM ที่คุณชื่นชอบ"
+msgstr "สำหรับข้อมูลเพิ่มเติม โปรดดูหน้า man ของ {0}, อ่านเอกสารประกอบที่ {1}, ตรวจสอบซอร์สโค้ดที่ {2}, หรือปรึกษา LLM ที่คุณชื่นชอบ"
 
 #. TRANSLATORS: Error message when output format is invalid:
 #. {0} = input format

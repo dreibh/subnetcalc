@@ -98,7 +98,7 @@ msgstr "Nettverksmaske"
 #. TRANSLATORS: Explanation when broadcast address is not applicable
 #: src/subnetcalc.cc:526
 msgid "not needed on Point-to-Point links"
-msgstr "Ikke nødvendig på punkt-til-punkt-lenker"
+msgstr "ikke nødvendig på punkt-til-punkt-lenker"
 
 #. TRANSLATORS: Output field label for the broadcast address
 #: src/subnetcalc.cc:528
