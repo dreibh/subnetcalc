@@ -662,7 +662,10 @@ static void outputPlainText(std::ostream&          os,
          // TRANSLATORS: Multicast scope: {0} = scope level string
          formatter.addLine(2, formatText(gettext("Scope: {0}"), scopeVal));
          // TRANSLATORS: Multicast MAC address: {0} = MAC address string
-         formatter.addLine(2, formatText(gettext("Corresponding multicast MAC address: {0}"), details.multicastMac));
+         const std::string macStr = formatter.isRtl() ?
+            std::format("\xe2\x80\x8e{}\xe2\x80\x8e", details.multicastMac) :
+            details.multicastMac;
+         formatter.addLine(2, formatText(gettext("Corresponding multicast MAC address: {0}"), macStr));
 
          if(details.isSourceSpecificMulticast) {
             // TRANSLATORS: Multicast property
@@ -732,7 +735,10 @@ static void outputPlainText(std::ostream&          os,
          }
 
          // TRANSLATORS: Multicast MAC address: {0} = MAC address string
-         formatter.addLine(2, formatText(gettext("Corresponding multicast MAC address: {0}"), details.multicastMac));
+         const std::string macStr = formatter.isRtl() ?
+            std::format("\xe2\x80\x8e{}\xe2\x80\x8e", details.multicastMac) :
+            details.multicastMac;
+         formatter.addLine(2, formatText(gettext("Corresponding multicast MAC address: {0}"), macStr));
 
          if(details.isSourceSpecificMulticast) {
             // TRANSLATORS: Multicast property
@@ -740,8 +746,11 @@ static void outputPlainText(std::ostream&          os,
          }
 
          if(!details.solicitedNodeFor.empty()) {
+            const std::string targetStr = formatter.isRtl() ?
+               std::format("\xe2\x80\x8e{}\xe2\x80\x8e", details.solicitedNodeFor) :
+               details.solicitedNodeFor;
             // TRANSLATORS: Solicited node multicast target: {0} = target node mask
-            formatter.addLine(2, formatText(gettext("Address is solicited node multicast address for {0}"), details.solicitedNodeFor));
+            formatter.addLine(2, formatText(gettext("Address is solicited node multicast address for {0}"), targetStr));
          }
       }
       else {
@@ -868,16 +877,54 @@ static void outputPlainText(std::ostream&          os,
          // TRANSLATORS: Cardinal direction abbreviation: West
          gettext("W");
 
-      const std::string regionValue =
-         std::format("{}{}{}, {}; {:.4f}°{}, {:.4f}°{}{}{}",
-                     details.geoIPPostalCode,
-                     (!details.geoIPPostalCode.empty() ? " " : ""),
-                     details.geoIPCity,
-                     details.geoIPRegion,
-                     std::fabs(details.geoIPLatitude),  latitudeDirection,
-                     std::fabs(details.geoIPLongitude), longitudeDirection,
-                     (!details.geoIPTimeZone.empty() ? ", " : ""),
-                     details.geoIPTimeZone);
+      std::string regionValue;
+      if(formatter.isRtl()) {
+         const bool cityIsUnknown   = (details.geoIPCity   == gettext("Unknown"));
+         const bool regionIsUnknown = (details.geoIPRegion == gettext("Unknown"));
+         std::string locationPart;
+         if(!cityIsUnknown && !regionIsUnknown) {
+            locationPart = std::format("\xe2\x80\x8e{}{}{}, {}\xe2\x80\x8e",
+                                       details.geoIPPostalCode,
+                                       (!details.geoIPPostalCode.empty() ? " " : ""),
+                                       details.geoIPCity,
+                                       details.geoIPRegion);
+         }
+         else {
+            const std::string cityPart = cityIsUnknown ?
+               (details.geoIPPostalCode.empty() ?
+                  details.geoIPCity :
+                  std::format("\xe2\x80\x8e{}\xe2\x80\x8e\xe2\x80\x8f {}", details.geoIPPostalCode, details.geoIPCity)) :
+               std::format("\xe2\x80\x8e{}{}{}\xe2\x80\x8e",
+                           details.geoIPPostalCode,
+                           (!details.geoIPPostalCode.empty() ? " " : ""),
+                           details.geoIPCity);
+            const std::string regionPart = regionIsUnknown ?
+               details.geoIPRegion :
+               std::format("\xe2\x80\x8e{}\xe2\x80\x8e", details.geoIPRegion);
+            locationPart = std::format("{}\xe2\x80\x8f, \xe2\x80\x8f{}", cityPart, regionPart);
+         }
+         const std::string tzPart = details.geoIPTimeZone.empty() ?
+            std::string() :
+            std::format("\xe2\x80\x8f, \xe2\x80\x8f\xe2\x80\x8e{}\xe2\x80\x8e", details.geoIPTimeZone);
+         regionValue =
+            std::format("{}\xe2\x80\x8f; \xe2\x80\x8f\xe2\x80\x8e{:.4f}°\xe2\x80\x8e\xe2\x80\x8f {}\xe2\x80\x8f, \xe2\x80\x8f\xe2\x80\x8e{:.4f}°\xe2\x80\x8e\xe2\x80\x8f {}{}",
+                        locationPart,
+                        std::fabs(details.geoIPLatitude),  latitudeDirection,
+                        std::fabs(details.geoIPLongitude), longitudeDirection,
+                        tzPart);
+      }
+      else {
+         regionValue =
+            std::format("{}{}{}, {}; {:.4f}°{}, {:.4f}°{}{}{}",
+                        details.geoIPPostalCode,
+                        (!details.geoIPPostalCode.empty() ? " " : ""),
+                        details.geoIPCity,
+                        details.geoIPRegion,
+                        std::fabs(details.geoIPLatitude),  latitudeDirection,
+                        std::fabs(details.geoIPLongitude), longitudeDirection,
+                        (!details.geoIPTimeZone.empty() ? ", " : ""),
+                        details.geoIPTimeZone);
+      }
       // TRANSLATORS: Output field label for GeoIP region / location info
       formatter.add(gettext("GeoIP Region"), regionValue);
    }
@@ -1817,32 +1864,42 @@ int main(int argc, char** argv)
    }
 
    // ====== Collect Classification & Properties ============================
+   const bool rtlText = !isIPv4(address) &&
+                        (outputFormat == OutputFormat::Text) &&
+                        (std::string(gettext("LTR")) == "RTL");
+   const std::string addrText = rtlText ?
+      std::format("\xe2\x80\x8e{}\xe2\x80\x8e", details.address) : details.address;
+   const std::string netText  = rtlText ?
+      std::format("\xe2\x80\x8e{}", details.network) : details.network;
+   const std::string pfxText  = rtlText ?
+      std::format("{}\xe2\x80\x8e", prefix) : std::to_string(prefix);
+
    if(isMulticast(address)) {
       details.addressType = "multicast";
       details.addressTypeDescription =
          // TRANSLATORS: Address property: {0} = address string
-         formatText(gettext("{0} is a MULTICAST address"), details.address);
+         formatText(gettext("{0} is a MULTICAST address"), addrText);
    }
    else if(isIPv4(address) && (prefix < 32) && (address == broadcast)) {
       details.addressType = "broadcast";
       details.addressTypeDescription =
          // TRANSLATORS: Address property: {0} = address, {1} = network, {2} = prefix
          formatText(gettext("{0} is the BROADCAST address of {1}/{2}"),
-                    details.address, details.network, prefix);
+                    addrText, netText, pfxText);
    }
    else if((address == network) &&
            ((isIPv4(address) && (prefix < 32)) || (!isIPv4(address) && (prefix < 128)))) {
       details.addressType = "network";
       details.addressTypeDescription =
          // TRANSLATORS: Address property: {0} = address string
-         formatText(gettext("{0} is a NETWORK address"), details.address);
+         formatText(gettext("{0} is a NETWORK address"), addrText);
    }
    else {
       details.addressType = "host";
       details.addressTypeDescription =
          // TRANSLATORS: Address property: {0} = address, {1} = network, {2} = prefix
          formatText(gettext("{0} is a HOST address in {1}/{2}"),
-                    details.address, details.network, prefix);
+                    addrText, netText, pfxText);
    }
 
    if(isIPv4(address)) {

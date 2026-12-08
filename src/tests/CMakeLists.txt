@@ -586,7 +586,7 @@ SET_TESTS_PROPERTIES(i18n_he_ipv4_calc PROPERTIES
 ADD_SUBNETCALC_TEST(i18n_he_ipv6_ula fc00:1:3:4::/64 -c -n -g)
 SET_TESTS_PROPERTIES(i18n_he_ipv6_ula PROPERTIES
    ENVIRONMENT "LC_ALL=en_US.UTF-8;LANGUAGE=he;TEXTDOMAINDIR=${TEST_LOCALE_DIR}"
-   PASS_REGULAR_EXPRESSION "כתובת.*=.*fc00:1:3:4::.*כתובת מורחבת.*=.*fc00:0001:0003:0004:0000:0000:0000:0000.*רשת.*=.*fc00:1:3:4:: / 64.*מסכת רשת.*=.*ffff:ffff:ffff:ffff::.*מאפייני Unique Local Unicast:.*הוקצה על ידי מופע גלובלי.*מזהה גלובלי.*=.*0000010003.*מזהה תת.*רשת.*=.*0004.*מזהה ממשק.*=.*0000:0000:0000:0000"
+   PASS_REGULAR_EXPRESSION "כתובת.*=.*fc00:1:3:4::.*כתובת מורחבת.*=.*fc00:0001:0003:0004:0000:0000:0000:0000.*רשת.*=.*fc00:1:3:4:: / 64.*מסכת רשת.*=.*ffff:ffff:ffff:ffff::.*מאפייני Unique Local Unicast:.*הוקצתה על ידי גורם גלובלי.*מזהה גלובלי.*=.*0000010003.*מזהה תת.*רשת.*=.*0004.*מזהה ממשק.*=.*0000:0000:0000:0000"
    FAIL_REGULAR_EXPRESSION "INTERNAL ERROR;ERROR:"
    LABELS "i18n;locale_he;rtl;ipv6;ula"
 )
