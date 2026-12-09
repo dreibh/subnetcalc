@@ -1,25 +1,29 @@
 # $NetBSD$
 
-DISTNAME=	subnetcalc-3.0.0
+DISTNAME=	subnetcalc-3.0.1
 CATEGORIES=	net
 MASTER_SITES=	https://www.nntb.no/~dreibh/subnetcalc/download/
 EXTRACT_SUFX=	.tar.xz
 
-MAINTAINER=	dreibh@simula.no
+MAINTAINER=	thomas.dreibholz@gmail.com
 HOMEPAGE=	https://www.nntb.no/~dreibh/subnetcalc/
-COMMENT=	IPv4/IPv6 Subnet Calculator
+COMMENT=	IPv4/IPv6 subnet calculator
 LICENSE=	gnu-gpl-v3
 
 USE_LANGUAGES=		c c++
 USE_CXX_FEATURES+=	c++20
-USE_TOOLS+=		pkg-config
 
-CMAKE_CONFIGURE_ARGS+=	-DCMAKE_BUILD_TYPE=Release
+.include "../../mk/bsd.prefs.mk"
 
-do-test:
-	cd ${WRKSRC} && ${SETENV} ${TEST_ENV} ctest --output-on-failure -E network
+.if ${OPSYS} == "NetBSD"
+.  include "../../devel/libiberty/buildlink3.mk"
+.endif
 
 .include "options.mk"
 
+do-test:
+	cd ${WRKSRC}/${CMAKE_BUILD_DIR} && ctest -E network --output-on-failure
+
 .include "../../devel/cmake/build.mk"
+.include "../../devel/libidn2/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"
