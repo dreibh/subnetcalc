@@ -48,7 +48,10 @@ except ImportError:
 
 
 # ###### Extract Deb file dependencies ######################################
-debDepLine : Final[re.Pattern[str]] = re.compile(r'^([^:]+:[ \t]*)(.*)$')
+debDepLine : Final[re.Pattern[str]] = re.compile(
+    r'^(build-depends(?:-indep|-arch)?:[ \t]*)(.*)$',
+    re.IGNORECASE
+)
 debDepItem : Final[re.Pattern[str]] = re.compile(
     r'^([a-zA-Z0-9.+_-]+)(?::[a-zA-Z0-9-]+)?(?:\s*\([^)]*\))?(?:\s*\[[^\]]*\])?(?:\s*<[^>]*>)*(?:\s*\|.*)?\s*$'
 )
@@ -157,7 +160,7 @@ if ((system == 'debian') or  (system == 'ubuntu')):
                elif line.startswith('#'):
                   continue
                inside = False
-            if line_lower.startswith(('build-depends:', 'build-depends-indep:')):
+            if line_lower.startswith(('build-depends:', 'build-depends-indep:', 'build-depends-arch:')):
                dependencies = dependencies + extractDebDependencies(line, system)
                inside = True
 

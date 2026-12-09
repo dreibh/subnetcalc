@@ -405,7 +405,7 @@ def readRPMPackagingInformation() -> dict[str,Any]:
 
    # ====== Initialise ======================================================
    packageInfo  : dict[str,Any]    = { }
-   rpmSpecNames : Final[list[str]] = glob.glob('rpm/*.spec')
+   rpmSpecNames : Final[list[str]] = glob.glob('packaging/*.spec')
 
    # ====== Obtain package configuration ====================================
    if len(rpmSpecNames) == 1:
@@ -1679,7 +1679,7 @@ def makeSourceRPM(packageInfo        : dict[str,Any],
    shutil.copyfile(os.path.abspath(packageInfo['source_tarball_name']),
                    rpmbuildDir + '/SOURCES/' + packageInfo['source_tarball_name'])
 
-   rpmSpecNames : Final[list[str]] = glob.glob('rpm/*.spec')
+   rpmSpecNames : Final[list[str]] = glob.glob('packaging/*.spec')
    if len(rpmSpecNames) == 1:
       packageInfo['rpm_spec_name'] = rpmSpecNames[0]
       shutil.copyfile(packageInfo['rpm_spec_name'],
