@@ -101,7 +101,7 @@ msgstr "Larva retis"
 #. TRANSLATORS: Explanation when broadcast address is not applicable
 #: src/subnetcalc.cc:526
 msgid "not needed on Point-to-Point links"
-msgstr "non necessarium in nexibus puncti ad punctum"
+msgstr "non necessaria in nexibus puncti ad punctum"
 
 #. TRANSLATORS: Output field label for the broadcast address
 #: src/subnetcalc.cc:528
@@ -342,7 +342,7 @@ msgstr "Localiter electa"
 #. TRANSLATORS: Unique local address allocation type
 #: src/subnetcalc.cc:762
 msgid "Assigned by global instance"
-msgstr "Ab instantia globali attributa"
+msgstr "Ab auctoritate globali attributa"
 
 #. TRANSLATORS: Section header for global unicast properties
 #: src/subnetcalc.cc:767

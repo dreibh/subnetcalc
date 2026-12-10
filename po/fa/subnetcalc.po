@@ -111,7 +111,7 @@ msgstr "برودکست"
 #. TRANSLATORS: Output field label for the wildcard mask (inverted netmask)
 #: src/subnetcalc.cc:532
 msgid "Wildcard Mask"
-msgstr "ماسک وایلدکارت"
+msgstr "ماسک وایلدکارد"
 
 #. TRANSLATORS: Output field label for the hexadecimal representation of the IPv4 address
 #: src/subnetcalc.cc:536
@@ -192,7 +192,7 @@ msgstr "نشانی پیوند-محلی"
 #. TRANSLATORS: IPv4 address property
 #: src/subnetcalc.cc:604
 msgid "Documentation"
-msgstr "مستندسازی"
+msgstr "مستندات"
 
 #. TRANSLATORS: IPv4 address property
 #. TRANSLATORS: IPv6 address property

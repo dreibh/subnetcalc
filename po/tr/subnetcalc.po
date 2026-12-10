@@ -192,7 +192,7 @@ msgstr "Bağlantı-yerel adresi"
 #. TRANSLATORS: IPv4 address property
 #: src/subnetcalc.cc:604
 msgid "Documentation"
-msgstr "Belgelendirme"
+msgstr "Belgeleme"
 
 #. TRANSLATORS: IPv4 address property
 #. TRANSLATORS: IPv6 address property
@@ -214,7 +214,7 @@ msgstr "IPv4 Hizmet Sürekliliği Ön Eki"
 #. TRANSLATORS: IPv4 address property (RFC 7600)
 #: src/subnetcalc.cc:620
 msgid "IPv4 Dummy Address"
-msgstr "IPv4 Sahte Adresi"
+msgstr "Sahte IPv4 Adresi"
 
 #. TRANSLATORS: IPv4 address property (RFC 7723)
 #: src/subnetcalc.cc:624

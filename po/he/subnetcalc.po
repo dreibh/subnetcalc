@@ -101,7 +101,7 @@ msgstr "מסכת רשת"
 #. TRANSLATORS: Explanation when broadcast address is not applicable
 #: src/subnetcalc.cc:526
 msgid "not needed on Point-to-Point links"
-msgstr "אינה נדרשת בחיבורי נקודה־לנקודה"
+msgstr "אינו נדרש בחיבורי נקודה־לנקודה"
 
 #. TRANSLATORS: Output field label for the broadcast address
 #: src/subnetcalc.cc:528

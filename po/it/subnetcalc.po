@@ -214,7 +214,7 @@ msgstr "Prefisso di continuità del servizio IPv4"
 #. TRANSLATORS: IPv4 address property (RFC 7600)
 #: src/subnetcalc.cc:620
 msgid "IPv4 Dummy Address"
-msgstr "Indirizzo IPv4 segnaposto"
+msgstr "Indirizzo IPv4 fittizio"
 
 #. TRANSLATORS: IPv4 address property (RFC 7723)
 #: src/subnetcalc.cc:624
@@ -342,7 +342,7 @@ msgstr "Scelto localmente"
 #. TRANSLATORS: Unique local address allocation type
 #: src/subnetcalc.cc:762
 msgid "Assigned by global instance"
-msgstr "Assegnato da un'istanza globale"
+msgstr "Assegnato da un'autorità globale"
 
 #. TRANSLATORS: Section header for global unicast properties
 #: src/subnetcalc.cc:767

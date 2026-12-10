@@ -244,12 +244,12 @@ msgstr "link-local"
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:648 src/subnetcalc.cc:712
 msgid "organization-local"
-msgstr "organisasi-lokal"
+msgstr "organization-local"
 
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:652 src/subnetcalc.cc:708
 msgid "site-local"
-msgstr "site-lokal"
+msgstr "site-local"
 
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:656 src/subnetcalc.cc:716
@@ -301,7 +301,7 @@ msgstr "Properti Multicast:"
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:700
 msgid "node-local"
-msgstr "node-lokal"
+msgstr "node-local"
 
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:720

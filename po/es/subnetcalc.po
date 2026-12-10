@@ -101,7 +101,7 @@ msgstr "Máscara de red"
 #. TRANSLATORS: Explanation when broadcast address is not applicable
 #: src/subnetcalc.cc:526
 msgid "not needed on Point-to-Point links"
-msgstr "no es necesario en enlaces punto a punto"
+msgstr "no es necesaria en enlaces punto a punto"
 
 #. TRANSLATORS: Output field label for the broadcast address
 #: src/subnetcalc.cc:528
@@ -239,17 +239,17 @@ msgstr "Difusión limitada"
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:644 src/subnetcalc.cc:704
 msgid "link-local"
-msgstr "enlace local"
+msgstr "de enlace local"
 
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:648 src/subnetcalc.cc:712
 msgid "organization-local"
-msgstr "organización local"
+msgstr "local a la organización"
 
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:652 src/subnetcalc.cc:708
 msgid "site-local"
-msgstr "sitio local"
+msgstr "de sitio local"
 
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:656 src/subnetcalc.cc:716
@@ -301,7 +301,7 @@ msgstr "Propiedades de multidifusión:"
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:700
 msgid "node-local"
-msgstr "nodo local"
+msgstr "local al nodo"
 
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:720

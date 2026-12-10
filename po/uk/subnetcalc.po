@@ -101,7 +101,7 @@ msgstr "Маска мережі"
 #. TRANSLATORS: Explanation when broadcast address is not applicable
 #: src/subnetcalc.cc:526
 msgid "not needed on Point-to-Point links"
-msgstr "не потрібна для з'єднань точка-точка"
+msgstr "не потрібно для з'єднань точка-точка"
 
 #. TRANSLATORS: Output field label for the broadcast address
 #: src/subnetcalc.cc:528
@@ -161,7 +161,7 @@ msgstr "Клас D (Multicast)"
 #. TRANSLATORS: IPv4 network class designation
 #: src/subnetcalc.cc:577
 msgid "Class E (Reserved)"
-msgstr "Клас E (Зарезервовано)"
+msgstr "Клас E (Зарезервований)"
 
 #. TRANSLATORS: IPv4 address property
 #. TRANSLATORS: IPv6 address property
@@ -239,7 +239,7 @@ msgstr "Обмежений broadcast"
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:644 src/subnetcalc.cc:704
 msgid "link-local"
-msgstr "link-local"
+msgstr "в межах каналу"
 
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:648 src/subnetcalc.cc:712
@@ -249,7 +249,7 @@ msgstr "в межах організації"
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:652 src/subnetcalc.cc:708
 msgid "site-local"
-msgstr "site-local"
+msgstr "в межах майданчика"
 
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:656 src/subnetcalc.cc:716
@@ -291,7 +291,7 @@ msgstr "IPv4-відображена адреса IPv6"
 #. TRANSLATORS: IPv6 address property
 #: src/subnetcalc.cc:690
 msgid "IPv4-embedded IPv6 address"
-msgstr "IPv4-вбудована адреса IPv6"
+msgstr "Адреса IPv6 із вбудованою IPv4"
 
 #. TRANSLATORS: Section header for IPv6 multicast properties
 #: src/subnetcalc.cc:695

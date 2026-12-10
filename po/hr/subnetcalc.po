@@ -161,7 +161,7 @@ msgstr "Klasa D (Multicast)"
 #. TRANSLATORS: IPv4 network class designation
 #: src/subnetcalc.cc:577
 msgid "Class E (Reserved)"
-msgstr "Klasa E (Rezervirano)"
+msgstr "Klasa E (Rezervirana)"
 
 #. TRANSLATORS: IPv4 address property
 #. TRANSLATORS: IPv6 address property
@@ -177,7 +177,7 @@ msgstr "U loopback mreži"
 #. TRANSLATORS: IPv4 address property
 #: src/subnetcalc.cc:592
 msgid "Private"
-msgstr "Privatno"
+msgstr "Privatna"
 
 #. TRANSLATORS: IPv4 address property
 #: src/subnetcalc.cc:596
@@ -239,22 +239,22 @@ msgstr "Ograničeni broadcast"
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:644 src/subnetcalc.cc:704
 msgid "link-local"
-msgstr "link-lokalno"
+msgstr "link-lokalni"
 
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:648 src/subnetcalc.cc:712
 msgid "organization-local"
-msgstr "organizacijski-lokalno"
+msgstr "organizacijski-lokalni"
 
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:652 src/subnetcalc.cc:708
 msgid "site-local"
-msgstr "site-lokalno"
+msgstr "site-lokalni"
 
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:656 src/subnetcalc.cc:716
 msgid "global"
-msgstr "globalno"
+msgstr "globalni"
 
 #. TRANSLATORS: Multicast scope: {0} = scope level string
 #: src/subnetcalc.cc:659 src/subnetcalc.cc:723
@@ -291,7 +291,7 @@ msgstr "IPv4-mapirana IPv6 adresa"
 #. TRANSLATORS: IPv6 address property
 #: src/subnetcalc.cc:690
 msgid "IPv4-embedded IPv6 address"
-msgstr "IPv4-ugrađena IPv6 adresa"
+msgstr "IPv6 adresa s ugrađenom IPv4"
 
 #. TRANSLATORS: Section header for IPv6 multicast properties
 #: src/subnetcalc.cc:695
@@ -301,12 +301,12 @@ msgstr "Svojstva multicasta:"
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:700
 msgid "node-local"
-msgstr "čvorno-lokalno"
+msgstr "čvorno-lokalni"
 
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:720
 msgid "unknown"
-msgstr "nepoznato"
+msgstr "nepoznat"
 
 #. TRANSLATORS: IPv6 multicast flag property
 #: src/subnetcalc.cc:727

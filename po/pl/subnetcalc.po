@@ -101,7 +101,7 @@ msgstr "Maska sieci"
 #. TRANSLATORS: Explanation when broadcast address is not applicable
 #: src/subnetcalc.cc:526
 msgid "not needed on Point-to-Point links"
-msgstr "niewymagane na łączach punkt-punkt"
+msgstr "niewymagany na łączach punkt-punkt"
 
 #. TRANSLATORS: Output field label for the broadcast address
 #: src/subnetcalc.cc:528

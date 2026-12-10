@@ -214,7 +214,7 @@ msgstr "Prefix de continuitate a serviciului IPv4"
 #. TRANSLATORS: IPv4 address property (RFC 7600)
 #: src/subnetcalc.cc:620
 msgid "IPv4 Dummy Address"
-msgstr "Adresă IPv4 substituentă"
+msgstr "Adresă IPv4 fictivă"
 
 #. TRANSLATORS: IPv4 address property (RFC 7723)
 #: src/subnetcalc.cc:624
@@ -244,7 +244,7 @@ msgstr "link-local"
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:648 src/subnetcalc.cc:712
 msgid "organization-local"
-msgstr "organizație-local"
+msgstr "local organizației"
 
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:652 src/subnetcalc.cc:708
@@ -301,7 +301,7 @@ msgstr "Proprietăți multicast:"
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:700
 msgid "node-local"
-msgstr "nod-local"
+msgstr "local nodului"
 
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:720

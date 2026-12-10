@@ -161,7 +161,7 @@ msgstr "Klasa D (Multicast)"
 #. TRANSLATORS: IPv4 network class designation
 #: src/subnetcalc.cc:577
 msgid "Class E (Reserved)"
-msgstr "Klasa E (Rezervisano)"
+msgstr "Klasa E (Rezervisana)"
 
 #. TRANSLATORS: IPv4 address property
 #. TRANSLATORS: IPv6 address property
@@ -291,7 +291,7 @@ msgstr "IPv4-mapirana IPv6 adresa"
 #. TRANSLATORS: IPv6 address property
 #: src/subnetcalc.cc:690
 msgid "IPv4-embedded IPv6 address"
-msgstr "IPv4-ugrađena IPv6 adresa"
+msgstr "IPv6 adresa s ugrađenom IPv4"
 
 #. TRANSLATORS: Section header for IPv6 multicast properties
 #: src/subnetcalc.cc:695

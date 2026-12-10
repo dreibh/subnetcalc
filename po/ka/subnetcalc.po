@@ -141,7 +141,7 @@ msgstr "კლასი E (დაჯავშნილი)"
 #. TRANSLATORS: IPv6 address property
 #: src/subnetcalc.cc:584 src/subnetcalc.cc:674
 msgid "Loopback address"
-msgstr "მარყუჟი მისამართი"
+msgstr "მარყუჟის მისამართი"
 
 #. TRANSLATORS: IPv4 address property
 #: src/subnetcalc.cc:588
@@ -285,7 +285,7 @@ msgstr "უცნობი"
 #. TRANSLATORS: IPv6 multicast flag property
 #: src/subnetcalc.cc:727
 msgid "Temporarily-allocated address"
-msgstr "დროებითი გამოყოფილი მისამართი"
+msgstr "დროებით გამოყოფილი მისამართი"
 
 #. TRANSLATORS: Solicited node multicast target: {0} = target node mask
 #: src/subnetcalc.cc:740

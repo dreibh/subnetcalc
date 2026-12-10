@@ -50,14 +50,14 @@ msgstr ""
 #. address without specifying an IPv6 target address.
 #: src/subnetcalc.cc:309
 msgid "ERROR: An IPv6 address must be given to generate a unique local address!"
-msgstr "АЛДАА: Уникал локал хаяг үүсгэхийн тулд IPv6 хаяг зааж өгөх шаардлагатай!"
+msgstr "АЛДАА: Давтагдашгүй локал хаяг үүсгэхийн тулд IPv6 хаяг зааж өгөх шаардлагатай!"
 
 #. TRANSLATORS: Status message when generating unique local address:
 #. {0} = random number generator device path (e.g. /dev/urandom)
 #: src/subnetcalc.cc:320 src/subnetcalc.cc:340
 #, no-c-format
 msgid "Generating Unique Local IPv6 address using {0} ..."
-msgstr "{0} ашиглан уникал локал IPv6 хаяг үүсгэж байна ..."
+msgstr "{0} ашиглан давтагдашгүй локал IPv6 хаяг үүсгэж байна ..."
 
 #. TRANSLATORS: Error message when reading from random device fails:
 #. {0} = random device file path
@@ -332,7 +332,7 @@ msgstr "Сайт-локал Unicast шинж чанар:"
 #. TRANSLATORS: Section header for unique local unicast properties
 #: src/subnetcalc.cc:755
 msgid "Unique Local Unicast Properties:"
-msgstr "Уникал локал Unicast шинж чанар:"
+msgstr "Давтагдашгүй локал Unicast шинж чанар:"
 
 #. TRANSLATORS: Unique local address allocation type
 #: src/subnetcalc.cc:758

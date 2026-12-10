@@ -239,22 +239,22 @@ msgstr "Omejeni broadcast"
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:644 src/subnetcalc.cc:704
 msgid "link-local"
-msgstr "povezavno-lokalno"
+msgstr "povezavno-lokalen"
 
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:648 src/subnetcalc.cc:712
 msgid "organization-local"
-msgstr "organizacijsko-lokalno"
+msgstr "organizacijsko-lokalen"
 
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:652 src/subnetcalc.cc:708
 msgid "site-local"
-msgstr "mestno-lokalno"
+msgstr "lokacijsko-lokalen"
 
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:656 src/subnetcalc.cc:716
 msgid "global"
-msgstr "globalno"
+msgstr "globalen"
 
 #. TRANSLATORS: Multicast scope: {0} = scope level string
 #: src/subnetcalc.cc:659 src/subnetcalc.cc:723
@@ -296,17 +296,17 @@ msgstr "Naslov IPv6 z vdelanim IPv4"
 #. TRANSLATORS: Section header for IPv6 multicast properties
 #: src/subnetcalc.cc:695
 msgid "Multicast Properties:"
-msgstr "Lastnosti multicast:"
+msgstr "Lastnosti multicasta:"
 
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:700
 msgid "node-local"
-msgstr "vozliščno-lokalno"
+msgstr "vozliščno-lokalen"
 
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:720
 msgid "unknown"
-msgstr "neznano"
+msgstr "neznan"
 
 #. TRANSLATORS: IPv6 multicast flag property
 #: src/subnetcalc.cc:727
@@ -322,17 +322,17 @@ msgstr "Naslov je naslov multicast zahtevanega vozlišča za {0}"
 #. TRANSLATORS: Section header for link-local unicast properties
 #: src/subnetcalc.cc:747
 msgid "Link-Local Unicast Properties:"
-msgstr "Lastnosti povezavno-lokalnega unicast:"
+msgstr "Lastnosti povezavno-lokalnega unicasta:"
 
 #. TRANSLATORS: Section header for site-local unicast properties
 #: src/subnetcalc.cc:751
 msgid "Site-Local Unicast Properties:"
-msgstr "Lastnosti mestno-lokalnega unicast:"
+msgstr "Lastnosti lokacijsko-lokalnega unicasta:"
 
 #. TRANSLATORS: Section header for unique local unicast properties
 #: src/subnetcalc.cc:755
 msgid "Unique Local Unicast Properties:"
-msgstr "Lastnosti enoličnega lokalnega unicast:"
+msgstr "Lastnosti enoličnega lokalnega unicasta:"
 
 #. TRANSLATORS: Unique local address allocation type
 #: src/subnetcalc.cc:758
@@ -347,7 +347,7 @@ msgstr "Dodelil globalni organ"
 #. TRANSLATORS: Section header for global unicast properties
 #: src/subnetcalc.cc:767
 msgid "Global Unicast Properties:"
-msgstr "Lastnosti globalnega unicast:"
+msgstr "Lastnosti globalnega unicasta:"
 
 #. TRANSLATORS: IPv6 unique local unicast property label
 #: src/subnetcalc.cc:784

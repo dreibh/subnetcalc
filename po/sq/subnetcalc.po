@@ -342,7 +342,7 @@ msgstr "E zgjedhur lokalisht"
 #. TRANSLATORS: Unique local address allocation type
 #: src/subnetcalc.cc:762
 msgid "Assigned by global instance"
-msgstr "E caktuar nga një instancë globale"
+msgstr "E caktuar nga një autoritet global"
 
 #. TRANSLATORS: Section header for global unicast properties
 #: src/subnetcalc.cc:767

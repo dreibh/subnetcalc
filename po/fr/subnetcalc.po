@@ -101,7 +101,7 @@ msgstr "Masque de sous-réseau"
 #. TRANSLATORS: Explanation when broadcast address is not applicable
 #: src/subnetcalc.cc:526
 msgid "not needed on Point-to-Point links"
-msgstr "non requis sur les liaisons point à point"
+msgstr "non requise sur les liaisons point à point"
 
 #. TRANSLATORS: Output field label for the broadcast address
 #: src/subnetcalc.cc:528
@@ -214,7 +214,7 @@ msgstr "Préfixe de continuité de service IPv4"
 #. TRANSLATORS: IPv4 address property (RFC 7600)
 #: src/subnetcalc.cc:620
 msgid "IPv4 Dummy Address"
-msgstr "Adresse IPv4 de remplacement"
+msgstr "Adresse IPv4 factice"
 
 #. TRANSLATORS: IPv4 address property (RFC 7723)
 #: src/subnetcalc.cc:624

@@ -101,7 +101,7 @@ msgstr "Maska siete"
 #. TRANSLATORS: Explanation when broadcast address is not applicable
 #: src/subnetcalc.cc:526
 msgid "not needed on Point-to-Point links"
-msgstr "nie je potrebná na spojeniach Point-to-Point"
+msgstr "nie je potrebný na spojeniach Point-to-Point"
 
 #. TRANSLATORS: Output field label for the broadcast address
 #: src/subnetcalc.cc:528

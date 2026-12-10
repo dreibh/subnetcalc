@@ -244,7 +244,7 @@ msgstr "ลิงก์โลคอล"
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:648 src/subnetcalc.cc:712
 msgid "organization-local"
-msgstr "องค์กรโลคอล"
+msgstr "เฉพาะองค์กร"
 
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:652 src/subnetcalc.cc:708
@@ -347,7 +347,7 @@ msgstr "กำหนดโดยหน่วยงานระดับสาก
 #. TRANSLATORS: Section header for global unicast properties
 #: src/subnetcalc.cc:767
 msgid "Global Unicast Properties:"
-msgstr "คุณสมบัติ Global Unicast:"
+msgstr "คุณสมบัติยูนิแคสต์โกลบอล:"
 
 #. TRANSLATORS: IPv6 unique local unicast property label
 #: src/subnetcalc.cc:784
