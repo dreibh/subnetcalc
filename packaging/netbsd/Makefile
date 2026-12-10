@@ -22,7 +22,7 @@ USE_CXX_FEATURES+=	c++20
 .include "options.mk"
 
 do-test:
-	cd ${WRKSRC}/${CMAKE_BUILD_DIR} && ctest -E network --output-on-failure
+	cd ${WRKSRC}/${CMAKE_BUILD_DIR} && ctest -LE network --output-on-failure
 
 .include "../../devel/cmake/build.mk"
 .include "../../devel/libidn2/buildlink3.mk"

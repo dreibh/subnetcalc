@@ -19,7 +19,7 @@ build() {
 }
 
 check() {
-	ctest --test-dir build --output-on-failure -E network
+	ctest --test-dir build --output-on-failure -LE network
 }
 
 package() {

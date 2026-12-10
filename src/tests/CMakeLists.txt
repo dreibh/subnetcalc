@@ -481,14 +481,6 @@ ADD_SUBNETCALC_TEST(cli_version_long  --version)
 ADD_SUBNETCALC_TEST(cli_help_short    -h)
 ADD_SUBNETCALC_TEST(cli_help_long     --help)
 
-# Localization catalog verification tests
-ADD_SUBNETCALC_TEST(cli_help_i18n_de  -h)
-ADD_SUBNETCALC_TEST(cli_help_i18n_nb  -h)
-ADD_SUBNETCALC_TEST(cli_help_i18n_ar  -h)
-ADD_SUBNETCALC_TEST(cli_help_i18n_he  -h)
-ADD_SUBNETCALC_TEST(cli_help_i18n_mn  -h)
-ADD_SUBNETCALC_TEST(cli_help_i18n_lt  -h)
-
 SET_TESTS_PROPERTIES(cli_version_short cli_version_long PROPERTIES
    PASS_REGULAR_EXPRESSION "SubNetCalc [0-9]+\\.[0-9]+\\.[0-9]+"
 )
@@ -498,146 +490,156 @@ SET_TESTS_PROPERTIES(cli_help_short cli_help_long PROPERTIES
    PASS_REGULAR_EXPRESSION "Usage:"
 )
 
-# German catalog translation ("Aufruf:")
-SET_TESTS_PROPERTIES(cli_help_i18n_de PROPERTIES
-   ENVIRONMENT "LC_ALL=en_US.UTF-8;LANGUAGE=de;TEXTDOMAINDIR=${TEST_LOCALE_DIR}"
-   PASS_REGULAR_EXPRESSION "Aufruf:"
-   LABELS "cli;i18n;locale_de"
-)
+IF (WITH_I18N)
+   # Localization catalog verification tests
+   ADD_SUBNETCALC_TEST(cli_help_i18n_de  -h)
+   ADD_SUBNETCALC_TEST(cli_help_i18n_nb  -h)
+   ADD_SUBNETCALC_TEST(cli_help_i18n_ar  -h)
+   ADD_SUBNETCALC_TEST(cli_help_i18n_he  -h)
+   ADD_SUBNETCALC_TEST(cli_help_i18n_mn  -h)
+   ADD_SUBNETCALC_TEST(cli_help_i18n_lt  -h)
 
-# Norwegian Bokmål catalog translation ("Bruk:")
-SET_TESTS_PROPERTIES(cli_help_i18n_nb PROPERTIES
-   ENVIRONMENT "LC_ALL=en_US.UTF-8;LANGUAGE=nb;TEXTDOMAINDIR=${TEST_LOCALE_DIR}"
-   PASS_REGULAR_EXPRESSION "Bruk:"
-   LABELS "cli;i18n;locale_nb"
-)
+   # German catalog translation ("Aufruf:")
+   SET_TESTS_PROPERTIES(cli_help_i18n_de PROPERTIES
+      ENVIRONMENT "LC_ALL=en_US.UTF-8;LANGUAGE=de;TEXTDOMAINDIR=${TEST_LOCALE_DIR}"
+      PASS_REGULAR_EXPRESSION "Aufruf:"
+      LABELS "cli;i18n;locale_de"
+   )
 
-# Arabic catalog translation ("الاستخدام:")
-SET_TESTS_PROPERTIES(cli_help_i18n_ar PROPERTIES
-   ENVIRONMENT "LC_ALL=en_US.UTF-8;LANGUAGE=ar;TEXTDOMAINDIR=${TEST_LOCALE_DIR}"
-   PASS_REGULAR_EXPRESSION "الاستخدام:"
-   LABELS "cli;i18n;locale_ar;rtl"
-)
+   # Norwegian Bokmål catalog translation ("Bruk:")
+   SET_TESTS_PROPERTIES(cli_help_i18n_nb PROPERTIES
+      ENVIRONMENT "LC_ALL=en_US.UTF-8;LANGUAGE=nb;TEXTDOMAINDIR=${TEST_LOCALE_DIR}"
+      PASS_REGULAR_EXPRESSION "Bruk:"
+      LABELS "cli;i18n;locale_nb"
+   )
 
-# Hebrew catalog translation ("שימוש:")
-SET_TESTS_PROPERTIES(cli_help_i18n_he PROPERTIES
-   ENVIRONMENT "LC_ALL=en_US.UTF-8;LANGUAGE=he;TEXTDOMAINDIR=${TEST_LOCALE_DIR}"
-   PASS_REGULAR_EXPRESSION "שימוש:"
-   LABELS "cli;i18n;locale_he;rtl"
-)
+   # Arabic catalog translation ("الاستخدام:")
+   SET_TESTS_PROPERTIES(cli_help_i18n_ar PROPERTIES
+      ENVIRONMENT "LC_ALL=en_US.UTF-8;LANGUAGE=ar;TEXTDOMAINDIR=${TEST_LOCALE_DIR}"
+      PASS_REGULAR_EXPRESSION "الاستخدام:"
+      LABELS "cli;i18n;locale_ar;rtl"
+   )
 
-# Mongolian catalog translation ("Хэрэглээ:")
-SET_TESTS_PROPERTIES(cli_help_i18n_mn PROPERTIES
-   ENVIRONMENT "LC_ALL=en_US.UTF-8;LANGUAGE=mn;TEXTDOMAINDIR=${TEST_LOCALE_DIR}"
-   PASS_REGULAR_EXPRESSION "Хэрэглээ:"
-   LABELS "cli;i18n;locale_mn"
-)
+   # Hebrew catalog translation ("שימוש:")
+   SET_TESTS_PROPERTIES(cli_help_i18n_he PROPERTIES
+      ENVIRONMENT "LC_ALL=en_US.UTF-8;LANGUAGE=he;TEXTDOMAINDIR=${TEST_LOCALE_DIR}"
+      PASS_REGULAR_EXPRESSION "שימוש:"
+      LABELS "cli;i18n;locale_he;rtl"
+   )
 
-# Lithuanian catalog translation ("Naudojimas:")
-SET_TESTS_PROPERTIES(cli_help_i18n_lt PROPERTIES
-   ENVIRONMENT "LC_ALL=en_US.UTF-8;LANGUAGE=lt;TEXTDOMAINDIR=${TEST_LOCALE_DIR}"
-   PASS_REGULAR_EXPRESSION "Naudojimas:"
-   LABELS "cli;i18n;locale_lt"
-)
+   # Mongolian catalog translation ("Хэрэглээ:")
+   SET_TESTS_PROPERTIES(cli_help_i18n_mn PROPERTIES
+      ENVIRONMENT "LC_ALL=en_US.UTF-8;LANGUAGE=mn;TEXTDOMAINDIR=${TEST_LOCALE_DIR}"
+      PASS_REGULAR_EXPRESSION "Хэрэглээ:"
+      LABELS "cli;i18n;locale_mn"
+   )
+
+   # Lithuanian catalog translation ("Naudojimas:")
+   SET_TESTS_PROPERTIES(cli_help_i18n_lt PROPERTIES
+      ENVIRONMENT "LC_ALL=en_US.UTF-8;LANGUAGE=lt;TEXTDOMAINDIR=${TEST_LOCALE_DIR}"
+      PASS_REGULAR_EXPRESSION "Naudojimas:"
+      LABELS "cli;i18n;locale_lt"
+   )
 
 
 #############################################################################
 #### LOCALIZATION & BIDIRECTIONAL (RTL) TESTS                            ####
 #############################################################################
 
-# --- Arabic IPv4 Functional Calculation ------------------------------------
-ADD_SUBNETCALC_TEST(i18n_ar_ipv4_calc 192.168.0.255/24 -c -n -g)
-SET_TESTS_PROPERTIES(i18n_ar_ipv4_calc PROPERTIES
-   ENVIRONMENT "LC_ALL=en_US.UTF-8;LANGUAGE=ar;TEXTDOMAINDIR=${TEST_LOCALE_DIR}"
-   PASS_REGULAR_EXPRESSION "العنوان.*=.*192\\.168\\.0\\.255.*الشبكة.*=.*192\\.168\\.0\\.0 / 24.*قناع الشبكة.*=.*255\\.255\\.255\\.0.*البث العام.*=.*192\\.168\\.0\\.255.*قناع البدل.*=.*0\\.0\\.0\\.255.*العنوان بالست عشري.*=.*C0A800FF.*بتات المضيف.*=.*8.*أقصى عدد للمضيفين.*=.*254.*نطاق المضيفين.*=.*\\{ 192\\.168\\.0\\.1 - 192\\.168\\.0\\.254 \\}.*الخصائص.*=.*192\\.168\\.0\\.255.*هو عنوان البث العام.*192\\.168\\.0\\.0/24.*الفئة C.*خاص"
-   FAIL_REGULAR_EXPRESSION "INTERNAL ERROR;ERROR:"
-   LABELS "i18n;locale_ar;rtl;ipv4"
-)
+   # --- Arabic IPv4 Functional Calculation ------------------------------------
+   ADD_SUBNETCALC_TEST(i18n_ar_ipv4_calc 192.168.0.255/24 -c -n -g)
+   SET_TESTS_PROPERTIES(i18n_ar_ipv4_calc PROPERTIES
+      ENVIRONMENT "LC_ALL=en_US.UTF-8;LANGUAGE=ar;TEXTDOMAINDIR=${TEST_LOCALE_DIR}"
+      PASS_REGULAR_EXPRESSION "العنوان.*=.*192\\.168\\.0\\.255.*الشبكة.*=.*192\\.168\\.0\\.0 / 24.*قناع الشبكة.*=.*255\\.255\\.255\\.0.*البث العام.*=.*192\\.168\\.0\\.255.*قناع البدل.*=.*0\\.0\\.0\\.255.*العنوان بالست عشري.*=.*C0A800FF.*بتات المضيف.*=.*8.*أقصى عدد للمضيفين.*=.*254.*نطاق المضيفين.*=.*\\{ 192\\.168\\.0\\.1 - 192\\.168\\.0\\.254 \\}.*الخصائص.*=.*192\\.168\\.0\\.255.*هو عنوان البث العام.*192\\.168\\.0\\.0/24.*الفئة C.*خاص"
+      FAIL_REGULAR_EXPRESSION "INTERNAL ERROR;ERROR:"
+      LABELS "i18n;locale_ar;rtl;ipv4"
+   )
 
-# --- Arabic IPv6 ULA Sub-properties Functional Test ------------------------
-ADD_SUBNETCALC_TEST(i18n_ar_ipv6_ula fc00:1:3:4::/64 -c -n -g)
-SET_TESTS_PROPERTIES(i18n_ar_ipv6_ula PROPERTIES
-   ENVIRONMENT "LC_ALL=en_US.UTF-8;LANGUAGE=ar;TEXTDOMAINDIR=${TEST_LOCALE_DIR}"
-   PASS_REGULAR_EXPRESSION "العنوان.*=.*fc00:1:3:4::.*العنوان الموسّع.*=.*fc00:0001:0003:0004:0000:0000:0000:0000.*الشبكة.*=.*fc00:1:3:4:: / 64.*قناع الشبكة.*=.*ffff:ffff:ffff:ffff::.*خصائص البث الفردي المحلي الفريد.*مُعيَّن من قِبل هيئة عالمية.*المُعرّف العالمي.*=.*0000010003.*مُعرّف الشبكة الفرعية.*=.*0004.*مُعرّف الواجهة.*=.*0000:0000:0000:0000"
-   FAIL_REGULAR_EXPRESSION "INTERNAL ERROR;ERROR:"
-   LABELS "i18n;locale_ar;rtl;ipv6;ula"
-)
+   # --- Arabic IPv6 ULA Sub-properties Functional Test ------------------------
+   ADD_SUBNETCALC_TEST(i18n_ar_ipv6_ula fc00:1:3:4::/64 -c -n -g)
+   SET_TESTS_PROPERTIES(i18n_ar_ipv6_ula PROPERTIES
+      ENVIRONMENT "LC_ALL=en_US.UTF-8;LANGUAGE=ar;TEXTDOMAINDIR=${TEST_LOCALE_DIR}"
+      PASS_REGULAR_EXPRESSION "العنوان.*=.*fc00:1:3:4::.*العنوان الموسّع.*=.*fc00:0001:0003:0004:0000:0000:0000:0000.*الشبكة.*=.*fc00:1:3:4:: / 64.*قناع الشبكة.*=.*ffff:ffff:ffff:ffff::.*خصائص البث الفردي المحلي الفريد.*مُعيَّن من قِبل هيئة عالمية.*المُعرّف العالمي.*=.*0000010003.*مُعرّف الشبكة الفرعية.*=.*0004.*مُعرّف الواجهة.*=.*0000:0000:0000:0000"
+      FAIL_REGULAR_EXPRESSION "INTERNAL ERROR;ERROR:"
+      LABELS "i18n;locale_ar;rtl;ipv6;ula"
+   )
 
-# --- Hebrew IPv4 Functional Calculation ------------------------------------
-ADD_SUBNETCALC_TEST(i18n_he_ipv4_calc 192.168.0.255/24 -c -n -g)
-SET_TESTS_PROPERTIES(i18n_he_ipv4_calc PROPERTIES
-   ENVIRONMENT "LC_ALL=en_US.UTF-8;LANGUAGE=he;TEXTDOMAINDIR=${TEST_LOCALE_DIR}"
-   PASS_REGULAR_EXPRESSION "כתובת.*=.*192\\.168\\.0\\.255.*רשת.*=.*192\\.168\\.0\\.0 / 24.*מסכת רשת.*=.*255\\.255\\.255\\.0.*שידור.*=.*192\\.168\\.0\\.255.*מסכת Wildcard.*=.*0\\.0\\.0\\.255.*כתובת הקס.*=.*C0A800FF.*סיביות מארח.*=.*8.*מקס.*מארחים.*=.*254.*טווח מארחים.*=.*\\{ 192\\.168\\.0\\.1 - 192\\.168\\.0\\.254 \\}.*מאפיינים.*=.*192\\.168\\.0\\.255 היא כתובת BROADCAST של 192\\.168\\.0\\.0/24.*מחלקה C.*פרטית"
-   FAIL_REGULAR_EXPRESSION "INTERNAL ERROR;ERROR:"
-   LABELS "i18n;locale_he;rtl;ipv4"
-)
+   # --- Hebrew IPv4 Functional Calculation ------------------------------------
+   ADD_SUBNETCALC_TEST(i18n_he_ipv4_calc 192.168.0.255/24 -c -n -g)
+   SET_TESTS_PROPERTIES(i18n_he_ipv4_calc PROPERTIES
+      ENVIRONMENT "LC_ALL=en_US.UTF-8;LANGUAGE=he;TEXTDOMAINDIR=${TEST_LOCALE_DIR}"
+      PASS_REGULAR_EXPRESSION "כתובת.*=.*192\\.168\\.0\\.255.*רשת.*=.*192\\.168\\.0\\.0 / 24.*מסכת רשת.*=.*255\\.255\\.255\\.0.*שידור.*=.*192\\.168\\.0\\.255.*מסכת Wildcard.*=.*0\\.0\\.0\\.255.*כתובת הקס.*=.*C0A800FF.*סיביות מארח.*=.*8.*מקס.*מארחים.*=.*254.*טווח מארחים.*=.*\\{ 192\\.168\\.0\\.1 - 192\\.168\\.0\\.254 \\}.*מאפיינים.*=.*192\\.168\\.0\\.255 היא כתובת BROADCAST של 192\\.168\\.0\\.0/24.*מחלקה C.*פרטית"
+      FAIL_REGULAR_EXPRESSION "INTERNAL ERROR;ERROR:"
+      LABELS "i18n;locale_he;rtl;ipv4"
+   )
 
-# --- Hebrew IPv6 ULA Sub-properties Functional Test ------------------------
-ADD_SUBNETCALC_TEST(i18n_he_ipv6_ula fc00:1:3:4::/64 -c -n -g)
-SET_TESTS_PROPERTIES(i18n_he_ipv6_ula PROPERTIES
-   ENVIRONMENT "LC_ALL=en_US.UTF-8;LANGUAGE=he;TEXTDOMAINDIR=${TEST_LOCALE_DIR}"
-   PASS_REGULAR_EXPRESSION "כתובת.*=.*fc00:1:3:4::.*כתובת מורחבת.*=.*fc00:0001:0003:0004:0000:0000:0000:0000.*רשת.*=.*fc00:1:3:4:: / 64.*מסכת רשת.*=.*ffff:ffff:ffff:ffff::.*מאפייני Unique Local Unicast:.*הוקצתה על ידי גורם גלובלי.*מזהה גלובלי.*=.*0000010003.*מזהה תת.*רשת.*=.*0004.*מזהה ממשק.*=.*0000:0000:0000:0000"
-   FAIL_REGULAR_EXPRESSION "INTERNAL ERROR;ERROR:"
-   LABELS "i18n;locale_he;rtl;ipv6;ula"
-)
+   # --- Hebrew IPv6 ULA Sub-properties Functional Test ------------------------
+   ADD_SUBNETCALC_TEST(i18n_he_ipv6_ula fc00:1:3:4::/64 -c -n -g)
+   SET_TESTS_PROPERTIES(i18n_he_ipv6_ula PROPERTIES
+      ENVIRONMENT "LC_ALL=en_US.UTF-8;LANGUAGE=he;TEXTDOMAINDIR=${TEST_LOCALE_DIR}"
+      PASS_REGULAR_EXPRESSION "כתובת.*=.*fc00:1:3:4::.*כתובת מורחבת.*=.*fc00:0001:0003:0004:0000:0000:0000:0000.*רשת.*=.*fc00:1:3:4:: / 64.*מסכת רשת.*=.*ffff:ffff:ffff:ffff::.*מאפייני Unique Local Unicast:.*הוקצתה על ידי גורם גלובלי.*מזהה גלובלי.*=.*0000010003.*מזהה תת.*רשת.*=.*0004.*מזהה ממשק.*=.*0000:0000:0000:0000"
+      FAIL_REGULAR_EXPRESSION "INTERNAL ERROR;ERROR:"
+      LABELS "i18n;locale_he;rtl;ipv6;ula"
+   )
 
 
-ADD_SUBNETCALC_TEST(cli_help_i18n_da  -h)
-ADD_SUBNETCALC_TEST(cli_help_i18n_sv  -h)
-ADD_SUBNETCALC_TEST(cli_help_i18n_nn  -h)
-ADD_SUBNETCALC_TEST(cli_help_i18n_ru  -h)
-ADD_SUBNETCALC_TEST(cli_help_i18n_ja  -h)
-ADD_SUBNETCALC_TEST(cli_help_i18n_zh  -h)
-ADD_SUBNETCALC_TEST(cli_help_i18n_sk  -h)
-ADD_SUBNETCALC_TEST(cli_help_i18n_bs  -h)
+   ADD_SUBNETCALC_TEST(cli_help_i18n_da  -h)
+   ADD_SUBNETCALC_TEST(cli_help_i18n_sv  -h)
+   ADD_SUBNETCALC_TEST(cli_help_i18n_nn  -h)
+   ADD_SUBNETCALC_TEST(cli_help_i18n_ru  -h)
+   ADD_SUBNETCALC_TEST(cli_help_i18n_ja  -h)
+   ADD_SUBNETCALC_TEST(cli_help_i18n_zh  -h)
+   ADD_SUBNETCALC_TEST(cli_help_i18n_sk  -h)
+   ADD_SUBNETCALC_TEST(cli_help_i18n_bs  -h)
 
-SET_TESTS_PROPERTIES(cli_help_i18n_da PROPERTIES
-   ENVIRONMENT "LC_ALL=en_US.UTF-8;LANGUAGE=da;TEXTDOMAINDIR=${TEST_LOCALE_DIR}"
-   PASS_REGULAR_EXPRESSION "Brug:"
-   LABELS "cli;i18n;locale_da"
-)
+   SET_TESTS_PROPERTIES(cli_help_i18n_da PROPERTIES
+      ENVIRONMENT "LC_ALL=en_US.UTF-8;LANGUAGE=da;TEXTDOMAINDIR=${TEST_LOCALE_DIR}"
+      PASS_REGULAR_EXPRESSION "Brug:"
+      LABELS "cli;i18n;locale_da"
+   )
 
-SET_TESTS_PROPERTIES(cli_help_i18n_sv PROPERTIES
-   ENVIRONMENT "LC_ALL=en_US.UTF-8;LANGUAGE=sv;TEXTDOMAINDIR=${TEST_LOCALE_DIR}"
-   PASS_REGULAR_EXPRESSION "Användning:"
-   LABELS "cli;i18n;locale_sv"
-)
+   SET_TESTS_PROPERTIES(cli_help_i18n_sv PROPERTIES
+      ENVIRONMENT "LC_ALL=en_US.UTF-8;LANGUAGE=sv;TEXTDOMAINDIR=${TEST_LOCALE_DIR}"
+      PASS_REGULAR_EXPRESSION "Användning:"
+      LABELS "cli;i18n;locale_sv"
+   )
 
-SET_TESTS_PROPERTIES(cli_help_i18n_nn PROPERTIES
-   ENVIRONMENT "LC_ALL=en_US.UTF-8;LANGUAGE=nn;TEXTDOMAINDIR=${TEST_LOCALE_DIR}"
-   PASS_REGULAR_EXPRESSION "Bruk:"
-   LABELS "cli;i18n;locale_nn"
-)
+   SET_TESTS_PROPERTIES(cli_help_i18n_nn PROPERTIES
+      ENVIRONMENT "LC_ALL=en_US.UTF-8;LANGUAGE=nn;TEXTDOMAINDIR=${TEST_LOCALE_DIR}"
+      PASS_REGULAR_EXPRESSION "Bruk:"
+      LABELS "cli;i18n;locale_nn"
+   )
 
-SET_TESTS_PROPERTIES(cli_help_i18n_ru PROPERTIES
-   ENVIRONMENT "LC_ALL=en_US.UTF-8;LANGUAGE=ru;TEXTDOMAINDIR=${TEST_LOCALE_DIR}"
-   PASS_REGULAR_EXPRESSION "Использование:"
-   LABELS "cli;i18n;locale_ru"
-)
+   SET_TESTS_PROPERTIES(cli_help_i18n_ru PROPERTIES
+      ENVIRONMENT "LC_ALL=en_US.UTF-8;LANGUAGE=ru;TEXTDOMAINDIR=${TEST_LOCALE_DIR}"
+      PASS_REGULAR_EXPRESSION "Использование:"
+      LABELS "cli;i18n;locale_ru"
+   )
 
-SET_TESTS_PROPERTIES(cli_help_i18n_ja PROPERTIES
-   ENVIRONMENT "LC_ALL=en_US.UTF-8;LANGUAGE=ja;TEXTDOMAINDIR=${TEST_LOCALE_DIR}"
-   PASS_REGULAR_EXPRESSION "使用法:"
-   LABELS "cli;i18n;locale_ja"
-)
+   SET_TESTS_PROPERTIES(cli_help_i18n_ja PROPERTIES
+      ENVIRONMENT "LC_ALL=en_US.UTF-8;LANGUAGE=ja;TEXTDOMAINDIR=${TEST_LOCALE_DIR}"
+      PASS_REGULAR_EXPRESSION "使用法:"
+      LABELS "cli;i18n;locale_ja"
+   )
 
-SET_TESTS_PROPERTIES(cli_help_i18n_zh PROPERTIES
-   ENVIRONMENT "LC_ALL=en_US.UTF-8;LANGUAGE=zh_CN;TEXTDOMAINDIR=${TEST_LOCALE_DIR}"
-   PASS_REGULAR_EXPRESSION "用法："
-   LABELS "cli;i18n;locale_zh"
-)
+   SET_TESTS_PROPERTIES(cli_help_i18n_zh PROPERTIES
+      ENVIRONMENT "LC_ALL=en_US.UTF-8;LANGUAGE=zh_CN;TEXTDOMAINDIR=${TEST_LOCALE_DIR}"
+      PASS_REGULAR_EXPRESSION "用法："
+      LABELS "cli;i18n;locale_zh"
+   )
 
-SET_TESTS_PROPERTIES(cli_help_i18n_sk PROPERTIES
-   ENVIRONMENT "LC_ALL=en_US.UTF-8;LANGUAGE=sk;TEXTDOMAINDIR=${TEST_LOCALE_DIR}"
-   PASS_REGULAR_EXPRESSION "Použitie:"
-   LABELS "cli;i18n;locale_sk"
-)
+   SET_TESTS_PROPERTIES(cli_help_i18n_sk PROPERTIES
+      ENVIRONMENT "LC_ALL=en_US.UTF-8;LANGUAGE=sk;TEXTDOMAINDIR=${TEST_LOCALE_DIR}"
+      PASS_REGULAR_EXPRESSION "Použitie:"
+      LABELS "cli;i18n;locale_sk"
+   )
 
-SET_TESTS_PROPERTIES(cli_help_i18n_bs PROPERTIES
-   ENVIRONMENT "LC_ALL=en_US.UTF-8;LANGUAGE=bs;TEXTDOMAINDIR=${TEST_LOCALE_DIR}"
-   PASS_REGULAR_EXPRESSION "Upotreba:"
-   LABELS "cli;i18n;locale_bs"
-)
+   SET_TESTS_PROPERTIES(cli_help_i18n_bs PROPERTIES
+      ENVIRONMENT "LC_ALL=en_US.UTF-8;LANGUAGE=bs;TEXTDOMAINDIR=${TEST_LOCALE_DIR}"
+      PASS_REGULAR_EXPRESSION "Upotreba:"
+      LABELS "cli;i18n;locale_bs"
+   )
+ENDIF()
 
 
 #############################################################################
@@ -3521,13 +3523,13 @@ ADD_SUBNETCALC_MATRIX_TEST(
 #### CLI LOOKUP OPTIONS & EDGE CASES                                     ####
 #############################################################################
 
-ADD_SUBNETCALC_TEST(cli_nocolour_short            10.1.1.1 24 -c)
-ADD_SUBNETCALC_TEST(cli_nocolour_long_uk          10.1.1.1 24 --nocolour)
-ADD_SUBNETCALC_TEST(cli_nocolor_long_us           10.1.1.1 24 --nocolor)
+ADD_SUBNETCALC_TEST(cli_nocolour_short            10.1.1.1 24 -c -n)
+ADD_SUBNETCALC_TEST(cli_nocolour_long_uk          10.1.1.1 24 --nocolour -n)
+ADD_SUBNETCALC_TEST(cli_nocolor_long_us           10.1.1.1 24 --nocolor -n)
 ADD_SUBNETCALC_TEST(cli_noreverse_short           8.8.8.8 32 -n)
 ADD_SUBNETCALC_TEST(cli_noreverse_long            8.8.8.8 32 --noreverselookup)
-ADD_SUBNETCALC_TEST(cli_nogeoip_short             8.8.8.8 32 -g)
-ADD_SUBNETCALC_TEST(cli_nogeoip_long              8.8.8.8 32 --nogeoiplookup)
+ADD_SUBNETCALC_TEST(cli_nogeoip_short             8.8.8.8 32 -g -n)
+ADD_SUBNETCALC_TEST(cli_nogeoip_long              8.8.8.8 32 --nogeoiplookup -n)
 ADD_SUBNETCALC_TEST(cli_combined_flags            2001:4860:4860::8888 128 -c -n -g)
 ADD_SUBNETCALC_TEST(cli_combined_short            2001:4860:4860::8888 128 -cng)
 ADD_SUBNETCALC_TEST(cli_double_dash_options       -c -n -g -- 192.168.1.1 24)
@@ -3674,15 +3676,15 @@ SET_TESTS_PROPERTIES(cli_nocolour_ipv6_eui64 PROPERTIES
 #### ULA GENERATION                                                      ####
 #############################################################################
 
-ADD_SUBNETCALC_TEST(ula_gen_urandom_short    fd01:1122:3344:affe:0102:03ff:fe04:0506 64 -u)
-ADD_SUBNETCALC_TEST(ula_gen_urandom_long     fd01:1122:3344:affe:0102:03ff:fe04:0506 64 --uniquelocal)
-ADD_SUBNETCALC_TEST(ula_gen_random_short     fd01:1122:3344:affe:0102:03ff:fe04:0506 64 -U)
-ADD_SUBNETCALC_TEST(ula_gen_random_long      fd01:1122:3344:affe:0102:03ff:fe04:0506 64 --uniquelocalhq)
-ADD_SUBNETCALC_TEST(ula_gen_slash_input      fd01:1122:3344:affe::1/64 -u)
+ADD_SUBNETCALC_TEST(ula_gen_urandom_short    fd01:1122:3344:affe:0102:03ff:fe04:0506 64 -u -n)
+ADD_SUBNETCALC_TEST(ula_gen_urandom_long     fd01:1122:3344:affe:0102:03ff:fe04:0506 64 --uniquelocal -n)
+ADD_SUBNETCALC_TEST(ula_gen_random_short     fd01:1122:3344:affe:0102:03ff:fe04:0506 64 -U -n)
+ADD_SUBNETCALC_TEST(ula_gen_random_long      fd01:1122:3344:affe:0102:03ff:fe04:0506 64 --uniquelocalhq -n)
+ADD_SUBNETCALC_TEST(ula_gen_slash_input      fd01:1122:3344:affe::1/64 -u -n)
 ADD_SUBNETCALC_TEST(ula_gen_from_unspecified :: 64 -u -c -n -g)
-ADD_SUBNETCALC_TEST(ula_gen_json             fd01:1122:3344:affe::1/64 -u -F json)
-ADD_SUBNETCALC_TEST(ula_gen_yaml             fd01:1122:3344:affe::1/64 -u -F yaml)
-ADD_SUBNETCALC_TEST(ula_gen_xml              fd01:1122:3344:affe::1/64 -u -F xml)
+ADD_SUBNETCALC_TEST(ula_gen_json             fd01:1122:3344:affe::1/64 -u -n -F json)
+ADD_SUBNETCALC_TEST(ula_gen_yaml             fd01:1122:3344:affe::1/64 -u -n -F yaml)
+ADD_SUBNETCALC_TEST(ula_gen_xml              fd01:1122:3344:affe::1/64 -u -n -F xml)
 
 SET_TESTS_PROPERTIES(
    ula_gen_urandom_short ula_gen_urandom_long ula_gen_random_short
@@ -3865,3 +3867,13 @@ ADD_SUBNETCALC_FAIL_TEST(fail_invalid_format_uppercase_json 10.1.1.1 24 -F JSON)
 ADD_SUBNETCALC_FAIL_TEST(fail_invalid_format_uppercase_yaml 10.1.1.1 24 --format=YAML)
 ADD_SUBNETCALC_FAIL_TEST(fail_invalid_format_uppercase_xml  10.1.1.1 24 --format=XML)
 ADD_SUBNETCALC_FAIL_TEST(fail_invalid_format_mixed_text     10.1.1.1 24 --format=Text)
+
+SET_PROPERTY(
+   TEST
+      fail_force_v4_v6_pref_1
+      fail_force_v4_v6_pref_2
+      fail_force_v6_v4_mask_1
+      fail_force_v6_v4_mask_2
+      fail_nonexistent_domain
+   APPEND PROPERTY LABELS "network" "dns"
+)
