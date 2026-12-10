@@ -372,7 +372,7 @@ msgstr "MAC-адреса"
 #. TRANSLATORS: IPv6 unicast property label
 #: src/subnetcalc.cc:824
 msgid "Solicited Node Multicast Address"
-msgstr "Адреса багатоадресного розсилання запитуваного вузла"
+msgstr "Багатоадресна адреса запитуваного вузла"
 
 #. TRANSLATORS: 6-to-4 encapsulation address label
 #: src/subnetcalc.cc:840

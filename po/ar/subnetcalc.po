@@ -372,7 +372,7 @@ msgstr "عنوان MAC"
 #. TRANSLATORS: IPv6 unicast property label
 #: src/subnetcalc.cc:824
 msgid "Solicited Node Multicast Address"
-msgstr "عنوان البث المجموعاتي للعقدة الملتمسة (Solicited Node)"
+msgstr "عنوان البث المجموعاتي للعقدة الملتمسة"
 
 #. TRANSLATORS: 6-to-4 encapsulation address label
 #: src/subnetcalc.cc:840

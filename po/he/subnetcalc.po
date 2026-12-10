@@ -392,12 +392,12 @@ msgstr "מדינת GeoIP"
 #. TRANSLATORS: Cardinal direction abbreviation: North
 #: src/subnetcalc.cc:858
 msgid "N"
-msgstr "צ"
+msgstr "צ'"
 
 #. TRANSLATORS: Cardinal direction abbreviation: South
 #: src/subnetcalc.cc:860
 msgid "S"
-msgstr "ד"
+msgstr "ד'"
 
 #. TRANSLATORS: Cardinal direction abbreviation: East
 #: src/subnetcalc.cc:863
