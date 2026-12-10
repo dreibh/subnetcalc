@@ -53,6 +53,7 @@ set(CMAKE_CXX_EXTENSIONS        OFF)
 INCLUDE(CheckCCompilerFlag)
 INCLUDE(CheckCSourceCompiles)
 INCLUDE(CheckCSourceRuns)
+INCLUDE(CheckCXXSourceCompiles)
 INCLUDE(CheckIncludeFile)
 INCLUDE(CheckStructHasMember)
 INCLUDE(CheckSymbolExists)
@@ -80,6 +81,7 @@ LIST(APPEND CPACK_SOURCE_IGNORE_FILES "^${PROJECT_SOURCE_DIR}/${CMAKE_PROJECT_NA
 LIST(APPEND CPACK_SOURCE_IGNORE_FILES "\\\\.make$|\\\\.log$")
 LIST(APPEND CPACK_SOURCE_IGNORE_FILES "/CMakeCache\\\\.txt$")
 LIST(APPEND CPACK_SOURCE_IGNORE_FILES "/(CMakeFiles|CMakeScripts|_CPack_Packages)/")
+LIST(APPEND CPACK_SOURCE_IGNORE_FILES "/LC_MESSAGES/|\\\\.pot$|\\\\.merged\\\\.po$|\\\\.g?mo$")
 LIST(APPEND CPACK_SOURCE_IGNORE_FILES "/package-version\\\\.h$")
 LIST(APPEND CPACK_SOURCE_IGNORE_FILES "/packaging\\\\.conf$")
 LIST(APPEND CPACK_SOURCE_IGNORE_FILES "^${PROJECT_SOURCE_DIR}/(po.*/|src.*/|)Makefile$")
@@ -151,8 +153,6 @@ OPTION(WITH_GEOIP "Build with GeoIP support"                       ON)
 #### CHECKS                                                              ####
 #############################################################################
 
-CHECK_TYPE_SIZE("__int128" HAVE_INT128)
-
 # ====== Structure members ==================================================
 CHECK_STRUCT_HAS_MEMBER("struct sockaddr_in" "sin_len" "sys/types.h;netinet/in.h" HAVE_SIN_LEN)
 IF (HAVE_SIN_LEN)
@@ -171,13 +171,25 @@ ENDIF()
 #### REQUIREMENTS                                                        ####
 #############################################################################
 
+# ====== __int128 support ===================================================
 CHECK_CXX_SOURCE_COMPILES("
++#if !defined(__SIZEOF_INT128__)
++#error No 128-bit integer support
++#endif
++int main() { unsigned __int128 x = 0; return static_cast<int>(x); }
++" HAVE_INT128)
+
+# ====== IDN support ========================================================
+CHECK_CXX_SOURCE_COMPILES("
+#ifndef _GNU_SOURCE
+#define _GNU_SOURCE 1
+#endif
 #include <sys/types.h>
 #include <sys/socket.h>
 #include <netdb.h>
 int main(int argc, char** argv)
 {
-    int x = NI_IDN;
+    int x = AI_IDN | NI_IDN;
     return 0;
 }
 " HAVE_NI_IDN)
@@ -188,7 +200,7 @@ IF (CMAKE_SYSTEM_NAME MATCHES "SunOS")
    FIND_LIBRARY(NSL_LIBRARY    nsl)
 ENDIF()
 
-# ====== NetBSD: liberty ====================================================
+# ====== NetBSD: libiberty ==================================================
 IF (CMAKE_SYSTEM_NAME MATCHES "NetBSD")
    FIND_LIBRARY(LIBIBERTY_LIBRARY NAMES iberty PATHS /usr/pkg/lib)
    FIND_PATH(LIBIBERTY_INCLUDE_DIR NAMES libiberty.h PATHS /usr/pkg/include)
@@ -200,7 +212,7 @@ IF (CMAKE_SYSTEM_NAME MATCHES "NetBSD")
    ELSE()
       MESSAGE(FATAL_ERROR
               "Cannot find Libiberty library! Try:\n"
-              " * NetBSD: sudo pkgin -y install liberty")
+              " * NetBSD: sudo pkgin -y install libiberty")
    ENDIF()
 ENDIF()
 
@@ -293,7 +305,7 @@ IF (WITH_I18N)
             " * NetBSD:        sudo pkgin -y install gettext\n"
             " * OpenBSD:       sudo pkg_add gettext-runtime gettext-tools\n"
             " * Solaris:       sudo pkg install gnu-gettext\n"
-            " * Apple:         brew install gettext"
+            " * Apple:         brew install gettext\n"
             " * Windows:       vcpkg install gettext[core,tools]:x64-windows\n")
    ENDIF()
 

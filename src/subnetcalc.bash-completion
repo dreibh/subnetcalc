@@ -60,7 +60,7 @@ _subnetcalc()
    esac
 
    # ====== Parameters ======================================================
-   if [ "${cword}" -le 1 ] ; then
+   if [[ "${cword}" -le 1 && "${cur}" != -* ]] ; then
       # Suggest IP addresses of local machine:
       local addresses
       if [ -x /usr/sbin/ip ] ; then

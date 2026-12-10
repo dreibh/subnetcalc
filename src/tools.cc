@@ -27,6 +27,13 @@
 //
 // Contact: thomas.dreibholz@gmail.com
 
+#if !defined(_GNU_SOURCE)
+#define _GNU_SOURCE 1
+#endif
+#if defined(__sun)
+#define __EXTENSIONS__ 1
+#endif
+
 #include "tools.h"
 
 #include <algorithm>
@@ -51,7 +58,7 @@
 #endif
 #endif
 
-#ifndef NI_IDN
+#if !defined(AI_IDN) || !defined(NI_IDN)
 #include <idn2.h>
 #endif
 

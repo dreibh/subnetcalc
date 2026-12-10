@@ -2354,7 +2354,7 @@ ADD_SUBNETCALC_MATRIX_TEST(
    NETMASK              ::
    WILDCARD             ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff
    HOST_BITS            128
-   MAX_HOSTS            340282366920938463463374607431768211454
+   MAX_HOSTS            340282366920938463463374607431768211455
    HOST_MIN             ::1
    HOST_MAX             ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff
    TYPE                 host
@@ -2373,7 +2373,7 @@ ADD_SUBNETCALC_MATRIX_TEST(
    NETMASK              ::
    WILDCARD             ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff
    HOST_BITS            128
-   MAX_HOSTS            340282366920938463463374607431768211454
+   MAX_HOSTS            340282366920938463463374607431768211455
    HOST_MIN             ::1
    HOST_MAX             ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff
    TYPE                 network
@@ -3421,7 +3421,7 @@ ADD_SUBNETCALC_MATRIX_TEST(
    NETMASK              ::
    WILDCARD             ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff
    HOST_BITS            128
-   MAX_HOSTS            340282366920938463463374607431768211454
+   MAX_HOSTS            340282366920938463463374607431768211455
    HOST_MIN             ::1
    HOST_MAX             ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff
    TYPE                 host
@@ -3658,7 +3658,7 @@ STRING(ASCII 27 ESC)
 
 ADD_SUBNETCALC_TEST(cli_nocolour_ipv4_binary       10.1.1.1/24 -c -n -g)
 SET_TESTS_PROPERTIES(cli_nocolour_ipv4_binary PROPERTIES
-   PASS_REGULAR_EXPRESSION "00001010 \. 00000001 \. 00000001 \. 00000001"
+   PASS_REGULAR_EXPRESSION "00001010 \\. 00000001 \\. 00000001 \\. 00000001"
    FAIL_REGULAR_EXPRESSION "INTERNAL ERROR;ERROR:;${ESC}"
    LABELS "cli;ipv4"
 )

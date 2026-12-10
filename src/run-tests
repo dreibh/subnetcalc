@@ -39,7 +39,9 @@ BUILD_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
 cmake --build "${BUILD_DIR}"
 
 # Point to build tree locale catalogs if present
-if [ -d "${BUILD_DIR}/locale" ]; then
+if [ -d "${BUILD_DIR}/po" ]; then
+   export TEXTDOMAINDIR="${BUILD_DIR}/po"
+elif [ -d "${BUILD_DIR}/locale" ]; then
    export TEXTDOMAINDIR="${BUILD_DIR}/locale"
 elif [ -d "${BUILD_DIR}/src/locale" ]; then
    export TEXTDOMAINDIR="${BUILD_DIR}/src/locale"
@@ -66,7 +68,7 @@ print_block() {
 run_test() {
    echo ""
    echo -e "${COLOR_CMD}${TEST:+$TEST }./subnetcalc $*${COLOR_RESET}"
-   $TEST ./subnetcalc "$@"
+   $TEST "${SCRIPT_DIR}/subnetcalc" "$@"
 }
 
 
@@ -74,7 +76,7 @@ run_test() {
 test_expect_failure() {
    echo ""
    echo -e "${COLOR_CMD}${TEST:+$TEST }./subnetcalc $*${COLOR_RESET}"
-   if $TEST ./subnetcalc "$@" >/dev/null 2>&1 ; then
+   if $TEST "${SCRIPT_DIR}/subnetcalc" "$@" >/dev/null 2>&1 ; then
       echo "FAIL: Expected failure for args: $*" >&2
       exit 1
    else

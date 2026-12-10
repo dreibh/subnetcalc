@@ -84,7 +84,7 @@ int getopt_long_only(int argc, char* const* argv, const char* optstring,
 #include <maxminddb.h>
 #endif
 
-#if !defined(NI_IDN)
+#if !defined(AI_IDN) || !defined(NI_IDN)
 #include <idn2.h>
 #endif
 
@@ -1791,7 +1791,8 @@ int main(int argc, char** argv)
 
 #if defined(__SIZEOF_INT128__)
    if(hostBits >= 128) {
-      maxHosts = ~static_cast<unsigned __int128>(0) - reservedHosts;
+      assert(reservedHosts >= 1);
+      maxHosts = ~static_cast<unsigned __int128>(0) - (reservedHosts - 1);
    }
    else {
       maxHosts = (static_cast<unsigned __int128>(1) << hostBits) - reservedHosts;
