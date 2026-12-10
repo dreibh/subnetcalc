@@ -116,8 +116,8 @@ Address parsing, subnet calculation, property classification, and generation fea
 
 * My new host should use Interface ID 0x100 and Subnet ID 0x1234. Generate a Unique Local IPv6 prefix (40-bit Global ID) for my intranet, according to [RFC&nbsp;4193](https://www.rfc-editor.org/rfc/rfc4193), using high-quality random numbers!
 
-  <pre><code><span style="color:green;">user@host</span><span style="color:blue;">:~</span><span style="color:gray;">$</span> <strong><span class="fu">subnetcalc</span> 0:0:0:1234::100 64 -uniquelocalhq</strong>
-  Generating Unique Local IPv6 address (using /dev/random) ...
+  <pre><code><span style="color:green;">user@host</span><span style="color:blue;">:~</span><span style="color:gray;">$</span> <strong><span class="fu">subnetcalc</span> 0:0:0:1234::100 64 --uniquelocalhq</strong>
+  Generating Unique Local IPv6 address using /dev/random ...
   Address        = fd22:6892:1a2d:1234::100
   Exp. Address   = fd22:6892:1a2d:1234:0000:0000:0000:0100
                       fd22 = <span style="color: red;">11111101 00100010</span>
@@ -438,7 +438,7 @@ sudo make install
 
 ## NetBSD
 
-SubNetCalc supports [NetBSD](https://netbsd.org/). However, there is no NetBSD packaging yet. Just build from sources!
+SubNetCalc supports [NetBSD](https://netbsd.org/). A [pkgsrc](https://www.pkgsrc.org/) package definition is provided in [`packaging/netbsd`](https://github.com/dreibh/subnetcalc/tree/master/packaging/netbsd); otherwise, just build from sources!
 
 ## OpenBSD
 
@@ -481,7 +481,7 @@ Please use the issue tracker at [https://github.com/dreibh/subnetcalc/issues](ht
 The Git repository of the SubNetCalc sources can be found at [https://github.com/dreibh/subnetcalc](https://github.com/dreibh/subnetcalc):
 
 ```bash
-git clone [https://github.com/dreibh/subnetcalc](https://github.com/dreibh/subnetcalc)
+git clone https://github.com/dreibh/subnetcalc
 cd subnetcalc
 sudo ci/get-dependencies --install
 cmake .
@@ -497,10 +497,11 @@ sudo make install
 Note: The script [`ci/get-dependencies`](https://github.com/dreibh/subnetcalc/blob/master/ci/get-dependencies) automatically installs the build dependencies under Debian/Ubuntu Linux, Fedora Linux, OpenSUSE Linux, Alpine Linux, FreeBSD, and Debian GNU/Hurd. For manual handling of the build dependencies, take a look at the packaging configuration files:
 
 * [`debian/control`](https://github.com/dreibh/subnetcalc/blob/master/debian/control) (Debian/Ubuntu Linux, Debian GNU/Hurd),
-* [`subnetcalc.spec`](https://github.com/dreibh/subnetcalc/blob/master/rpm/subnetcalc.spec) (Fedora Linux, OpenSUSE Linux),
-* [`APKBUILD`](https://github.com/dreibh/subnetcalc/blob/master/packaging/APKBUILD) (Alpine Linux),
-* [`Makefile`](https://github.com/dreibh/subnetcalc/blob/master/freebsd/subnetcalc/Makefile) (FreeBSD), and
-* [`subnetcalc.rb`](https://github.com/dreibh/subnetcalc/blob/master/packaging/subnetcalc.rb) (Homebrew).
+* [`packaging/subnetcalc.spec`](https://github.com/dreibh/subnetcalc/blob/master/packaging/subnetcalc.spec) (Fedora Linux, OpenSUSE Linux),
+* [`packaging/APKBUILD`](https://github.com/dreibh/subnetcalc/blob/master/packaging/APKBUILD) (Alpine Linux),
+* [`packaging/freebsd/Makefile`](https://github.com/dreibh/subnetcalc/blob/master/packaging/freebsd/Makefile) (FreeBSD),
+* [`packaging/netbsd/Makefile`](https://github.com/dreibh/subnetcalc/blob/master/packaging/netbsd/Makefile) (NetBSD), and
+* [`packaging/subnetcalc.rb`](https://github.com/dreibh/subnetcalc/blob/master/packaging/subnetcalc.rb) (Homebrew).
 
 Contributions:
 

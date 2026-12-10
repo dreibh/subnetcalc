@@ -236,22 +236,22 @@ msgstr "Begrenset kringkasting"
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:644 src/subnetcalc.cc:704
 msgid "link-local"
-msgstr "link-lokal"
+msgstr "link-lokalt"
 
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:648 src/subnetcalc.cc:712
 msgid "organization-local"
-msgstr "organisasjonslokal"
+msgstr "organisasjonslokalt"
 
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:652 src/subnetcalc.cc:708
 msgid "site-local"
-msgstr "site-lokal"
+msgstr "site-lokalt"
 
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:656 src/subnetcalc.cc:716
 msgid "global"
-msgstr "global"
+msgstr "globalt"
 
 #. TRANSLATORS: Multicast scope: {0} = scope level string
 #: src/subnetcalc.cc:659 src/subnetcalc.cc:723
@@ -298,7 +298,7 @@ msgstr "Multicast-egenskaper:"
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:700
 msgid "node-local"
-msgstr "node-lokal"
+msgstr "node-lokalt"
 
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:720
