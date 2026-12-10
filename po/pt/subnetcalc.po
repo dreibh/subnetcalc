@@ -31,8 +31,8 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: \"subnetcalc\" \"2.7.6\"\n"
-"Report-Msgid-Bugs-To: \"https://github.com/dreibh/subnetcalc/issues\"\n"
+"Project-Id-Version: subnetcalc 3.0.1\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/subnetcalc/issues\n"
 "POT-Creation-Date: 2026-11-24 18:15+0100\n"
 "PO-Revision-Date: 2026-11-24 18:15+0100\n"
 "Last-Translator: AI Translation <ai@noreply.localhost>\n"
@@ -239,7 +239,7 @@ msgstr "Difusão limitada"
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:644 src/subnetcalc.cc:704
 msgid "link-local"
-msgstr "link-local"
+msgstr "local à ligação"
 
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:648 src/subnetcalc.cc:712
@@ -249,7 +249,7 @@ msgstr "local à organização"
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:652 src/subnetcalc.cc:708
 msgid "site-local"
-msgstr "site-local"
+msgstr "local ao site"
 
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:656 src/subnetcalc.cc:716
@@ -470,7 +470,7 @@ msgstr "{0} é um endereço MULTICAST"
 #: src/subnetcalc.cc:1826
 #, no-c-format
 msgid "{0} is the BROADCAST address of {1}/{2}"
-msgstr "{0} é o endereço de BROADCAST de {1}/{2}"
+msgstr "{0} é o endereço de DIFUSÃO de {1}/{2}"
 
 #. TRANSLATORS: Address property: {0} = address string
 #: src/subnetcalc.cc:1834

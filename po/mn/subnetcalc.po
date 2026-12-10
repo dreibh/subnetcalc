@@ -31,8 +31,8 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: \"subnetcalc\" \"2.7.6\"\n"
-"Report-Msgid-Bugs-To: \"https://github.com/dreibh/subnetcalc/issues\"\n"
+"Project-Id-Version: subnetcalc 3.0.1\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/subnetcalc/issues\n"
 "POT-Creation-Date: 2026-11-25 09:25+0100\n"
 "PO-Revision-Date: 2026-11-25 09:25+0100\n"
 "Last-Translator: AI Translation <ai@noreply.localhost>\n"
@@ -219,7 +219,7 @@ msgstr "IPv4 хуурмаг хаяг"
 #. TRANSLATORS: IPv4 address property (RFC 7723)
 #: src/subnetcalc.cc:624
 msgid "Port Control Protocol Anycast"
-msgstr "Port Control Protocol Anycast"
+msgstr "Порт удирдах протоколын Anycast"
 
 #. TRANSLATORS: IPv4 address property (RFC 8155)
 #: src/subnetcalc.cc:628
@@ -271,7 +271,7 @@ msgstr "Харгалзах multicast MAC хаяг: {0}"
 #. TRANSLATORS: Multicast property
 #: src/subnetcalc.cc:665 src/subnetcalc.cc:735
 msgid "Source-specific multicast"
-msgstr "Эх үүсвэрт суурилсан multicast"
+msgstr "Эх үүсвэрт суурилсан multicast (SSM)"
 
 #. TRANSLATORS: IPv6 address property
 #: src/subnetcalc.cc:678
@@ -372,7 +372,7 @@ msgstr "MAC хаяг"
 #. TRANSLATORS: IPv6 unicast property label
 #: src/subnetcalc.cc:824
 msgid "Solicited Node Multicast Address"
-msgstr "Хүсэлт илгээсэн зангилааны Multicast хаяг"
+msgstr "Хүсэлт илгээсэн зангилааны multicast хаяг"
 
 #. TRANSLATORS: 6-to-4 encapsulation address label
 #: src/subnetcalc.cc:840

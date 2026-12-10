@@ -31,8 +31,8 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: \"subnetcalc\" \"2.7.6\"\n"
-"Report-Msgid-Bugs-To: \"https://github.com/dreibh/subnetcalc/issues\"\n"
+"Project-Id-Version: subnetcalc 3.0.1\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/subnetcalc/issues\n"
 "POT-Creation-Date: 2026-11-24 18:15+0100\n"
 "PO-Revision-Date: 2026-11-24 18:15+0100\n"
 "Last-Translator: AI Translation <ai@noreply.localhost>\n"
@@ -101,7 +101,7 @@ msgstr "Мрежна маска"
 #. TRANSLATORS: Explanation when broadcast address is not applicable
 #: src/subnetcalc.cc:526
 msgid "not needed on Point-to-Point links"
-msgstr "није потребно на point-to-point везама"
+msgstr "није потребно на везама тачка-до-тачке"
 
 #. TRANSLATORS: Output field label for the broadcast address
 #: src/subnetcalc.cc:528
@@ -156,7 +156,7 @@ msgstr "Класа C"
 #. TRANSLATORS: IPv4 network class designation
 #: src/subnetcalc.cc:573
 msgid "Class D (Multicast)"
-msgstr "Класа D (Multicast)"
+msgstr "Класа D (Мултикаст)"
 
 #. TRANSLATORS: IPv4 network class designation
 #: src/subnetcalc.cc:577
@@ -266,12 +266,12 @@ msgstr "Опсег: {0}"
 #: src/subnetcalc.cc:661 src/subnetcalc.cc:731
 #, no-c-format
 msgid "Corresponding multicast MAC address: {0}"
-msgstr "Одговарајућа multicast MAC адреса: {0}"
+msgstr "Одговарајућа мултикаст MAC адреса: {0}"
 
 #. TRANSLATORS: Multicast property
 #: src/subnetcalc.cc:665 src/subnetcalc.cc:735
 msgid "Source-specific multicast"
-msgstr "Изворно специфичан multicast (SSM)"
+msgstr "Изворно специфичан мултикаст (SSM)"
 
 #. TRANSLATORS: IPv6 address property
 #: src/subnetcalc.cc:678
@@ -317,7 +317,7 @@ msgstr "Привремено додељена адреса"
 #: src/subnetcalc.cc:740
 #, no-c-format
 msgid "Address is solicited node multicast address for {0}"
-msgstr "Адреса је multicast адреса траженог чвора за {0}"
+msgstr "Адреса је мултикаст адреса траженог чвора за {0}"
 
 #. TRANSLATORS: Section header for link-local unicast properties
 #: src/subnetcalc.cc:747
@@ -372,7 +372,7 @@ msgstr "MAC адреса"
 #. TRANSLATORS: IPv6 unicast property label
 #: src/subnetcalc.cc:824
 msgid "Solicited Node Multicast Address"
-msgstr "Multicast адреса траженог чвора"
+msgstr "Мултикаст адреса траженог чвора"
 
 #. TRANSLATORS: 6-to-4 encapsulation address label
 #: src/subnetcalc.cc:840
@@ -464,7 +464,7 @@ msgstr "ГРЕШКА: Некомпатибилна мрежна маска {0}!"
 #: src/subnetcalc.cc:1820
 #, no-c-format
 msgid "{0} is a MULTICAST address"
-msgstr "{0} је MULTICAST адреса"
+msgstr "{0} је МУЛТИКАСТ адреса"
 
 #. TRANSLATORS: Address property: {0} = address, {1} = network, {2} = prefix
 #: src/subnetcalc.cc:1826
@@ -482,7 +482,7 @@ msgstr "{0} је МРЕЖНА адреса"
 #: src/subnetcalc.cc:1840
 #, no-c-format
 msgid "{0} is a HOST address in {1}/{2}"
-msgstr "{0} је HOST адреса у {1}/{2}"
+msgstr "{0} је ХОСТ адреса у {1}/{2}"
 
 #. TRANSLATORS: Default fallback text when GeoIP data is unavailable
 #: src/subnetcalc.cc:2145 src/subnetcalc.cc:2166 src/subnetcalc.cc:2174

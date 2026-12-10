@@ -29,8 +29,8 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: \"subnetcalc\" \"2.7.6\"\n"
-"Report-Msgid-Bugs-To: \"https://github.com/dreibh/subnetcalc/issues\"\n"
+"Project-Id-Version: subnetcalc 3.0.1\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/subnetcalc/issues\n"
 "POT-Creation-Date: 2026-11-24 18:15+0100\n"
 "PO-Revision-Date: 2026-11-24 18:15+0100\n"
 "Last-Translator: Thomas Dreibholz <dreibh@simula.no>\n"
@@ -54,7 +54,7 @@ msgstr "FEIL: En IPv6-adresse må oppgis for å generere en unik lokal adresse!"
 #: src/subnetcalc.cc:320 src/subnetcalc.cc:340
 #, no-c-format
 msgid "Generating Unique Local IPv6 address using {0} ..."
-msgstr "Genererer Unique Local IPv6-adresse med {0} ..."
+msgstr "Genererer unik lokal IPv6-adresse med {0} ..."
 
 #. TRANSLATORS: Error message when reading from random device fails:
 #. {0} = random device file path
@@ -103,7 +103,7 @@ msgstr "ikke nødvendig på punkt-til-punkt-lenker"
 #. TRANSLATORS: Output field label for the broadcast address
 #: src/subnetcalc.cc:528
 msgid "Broadcast"
-msgstr "Broadcast"
+msgstr "Kringkasting"
 
 #. TRANSLATORS: Output field label for the wildcard mask (inverted netmask)
 #: src/subnetcalc.cc:532
@@ -118,17 +118,17 @@ msgstr "Hex. adresse"
 #. TRANSLATORS: Output field label for the number of host bits in the subnet
 #: src/subnetcalc.cc:540
 msgid "Host Bits"
-msgstr "Host-bits"
+msgstr "Vertsbits"
 
 #. TRANSLATORS: Output field label for the maximum number of usable hosts
 #: src/subnetcalc.cc:544
 msgid "Max. Hosts"
-msgstr "Maks. hoster"
+msgstr "Maks. verter"
 
 #. TRANSLATORS: Output field label for the usable host address range
 #: src/subnetcalc.cc:546
 msgid "Host Range"
-msgstr "Host-område"
+msgstr "Vertsområde"
 
 #. TRANSLATORS: Output field label for IP address properties
 #: src/subnetcalc.cc:551
@@ -268,7 +268,7 @@ msgstr "Tilsvarende multicast-MAC-adresse: {0}"
 #. TRANSLATORS: Multicast property
 #: src/subnetcalc.cc:665 src/subnetcalc.cc:735
 msgid "Source-specific multicast"
-msgstr "Kildespesifikk multicast"
+msgstr "Kildespesifikk multicast (SSM)"
 
 #. TRANSLATORS: IPv6 address property
 #: src/subnetcalc.cc:678
@@ -467,7 +467,7 @@ msgstr "{0} er en MULTICAST-adresse"
 #: src/subnetcalc.cc:1826
 #, no-c-format
 msgid "{0} is the BROADCAST address of {1}/{2}"
-msgstr "{0} er BROADCAST-adressen til {1}/{2}"
+msgstr "{0} er KRINGKASTINGS-adressen til {1}/{2}"
 
 #. TRANSLATORS: Address property: {0} = address string
 #: src/subnetcalc.cc:1834
@@ -479,7 +479,7 @@ msgstr "{0} er en NETTVERKS-adresse"
 #: src/subnetcalc.cc:1840
 #, no-c-format
 msgid "{0} is a HOST address in {1}/{2}"
-msgstr "{0} er en HOST-adresse i {1}/{2}"
+msgstr "{0} er en VERTS-adresse i {1}/{2}"
 
 #. TRANSLATORS: Default fallback text when GeoIP data is unavailable
 #: src/subnetcalc.cc:2145 src/subnetcalc.cc:2166 src/subnetcalc.cc:2174

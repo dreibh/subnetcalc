@@ -31,8 +31,8 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: \"subnetcalc\" \"2.7.6\"\n"
-"Report-Msgid-Bugs-To: \"https://github.com/dreibh/subnetcalc/issues\"\n"
+"Project-Id-Version: subnetcalc 3.0.1\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/subnetcalc/issues\n"
 "POT-Creation-Date: 2026-11-24 18:15+0100\n"
 "PO-Revision-Date: 2026-11-24 18:15+0100\n"
 "Last-Translator: AI Translation <ai@noreply.localhost>\n"
@@ -91,7 +91,7 @@ msgstr "Lengt vistfang"
 #. TRANSLATORS: Output field label for the network IP address
 #: src/subnetcalc.cc:519
 msgid "Network"
-msgstr "Netkerfi"
+msgstr "Net"
 
 #. TRANSLATORS: Output field label for the subnet mask
 #: src/subnetcalc.cc:521

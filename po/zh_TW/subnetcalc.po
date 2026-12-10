@@ -31,8 +31,8 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: \"subnetcalc\" \"2.7.6\"\n"
-"Report-Msgid-Bugs-To: \"https://github.com/dreibh/subnetcalc/issues\"\n"
+"Project-Id-Version: subnetcalc 3.0.1\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/subnetcalc/issues\n"
 "POT-Creation-Date: 2026-11-24 18:15+0100\n"
 "PO-Revision-Date: 2026-11-24 18:15+0100\n"
 "Last-Translator: AI Translation <ai@noreply.localhost>\n"
@@ -101,7 +101,7 @@ msgstr "網路遮罩"
 #. TRANSLATORS: Explanation when broadcast address is not applicable
 #: src/subnetcalc.cc:526
 msgid "not needed on Point-to-Point links"
-msgstr "點對點鏈路不需要"
+msgstr "點對點連結不需要"
 
 #. TRANSLATORS: Output field label for the broadcast address
 #: src/subnetcalc.cc:528

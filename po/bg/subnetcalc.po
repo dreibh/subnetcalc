@@ -31,8 +31,8 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: \"subnetcalc\" \"2.7.6\"\n"
-"Report-Msgid-Bugs-To: \"https://github.com/dreibh/subnetcalc/issues\"\n"
+"Project-Id-Version: subnetcalc 3.0.1\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/subnetcalc/issues\n"
 "POT-Creation-Date: 2026-11-24 18:15+0100\n"
 "PO-Revision-Date: 2026-11-24 18:15+0100\n"
 "Last-Translator: AI Translation <ai@noreply.localhost>\n"
@@ -239,17 +239,17 @@ msgstr "Ограничен broadcast"
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:644 src/subnetcalc.cc:704
 msgid "link-local"
-msgstr "link-local"
+msgstr "локален за връзката"
 
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:648 src/subnetcalc.cc:712
 msgid "organization-local"
-msgstr "организационно-локален"
+msgstr "локален за организацията"
 
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:652 src/subnetcalc.cc:708
 msgid "site-local"
-msgstr "site-local"
+msgstr "локален за сайта"
 
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:656 src/subnetcalc.cc:716
@@ -301,7 +301,7 @@ msgstr "Мултикаст свойства:"
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:700
 msgid "node-local"
-msgstr "node-local"
+msgstr "локален за възела"
 
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:720

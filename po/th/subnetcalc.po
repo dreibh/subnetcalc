@@ -31,8 +31,8 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: \"subnetcalc\" \"2.7.6\"\n"
-"Report-Msgid-Bugs-To: \"https://github.com/dreibh/subnetcalc/issues\"\n"
+"Project-Id-Version: subnetcalc 3.0.1\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/subnetcalc/issues\n"
 "POT-Creation-Date: 2026-11-24 18:15+0100\n"
 "PO-Revision-Date: 2026-11-24 18:15+0100\n"
 "Last-Translator: AI Translation <ai@noreply.localhost>\n"
@@ -50,14 +50,14 @@ msgstr ""
 #. address without specifying an IPv6 target address.
 #: src/subnetcalc.cc:309
 msgid "ERROR: An IPv6 address must be given to generate a unique local address!"
-msgstr "ข้อผิดพลาด: ต้องระบุที่อยู่ IPv6 เพื่อสร้างที่อยู่ Unique Local!"
+msgstr "ข้อผิดพลาด: ต้องระบุที่อยู่ IPv6 เพื่อสร้างที่อยู่แบบเฉพาะท้องถิ่น!"
 
 #. TRANSLATORS: Status message when generating unique local address:
 #. {0} = random number generator device path (e.g. /dev/urandom)
 #: src/subnetcalc.cc:320 src/subnetcalc.cc:340
 #, no-c-format
 msgid "Generating Unique Local IPv6 address using {0} ..."
-msgstr "กำลังสร้างที่อยู่ Unique Local IPv6 โดยใช้ {0} ..."
+msgstr "กำลังสร้างที่อยู่ IPv6 แบบเฉพาะท้องถิ่นโดยใช้ {0} ..."
 
 #. TRANSLATORS: Error message when reading from random device fails:
 #. {0} = random device file path
@@ -317,7 +317,7 @@ msgstr "ที่อยู่ที่ได้รับการจัดสร
 #: src/subnetcalc.cc:740
 #, no-c-format
 msgid "Address is solicited node multicast address for {0}"
-msgstr "ที่อยู่นี้เป็นที่อยู่มัลติแคสต์ Solicited-Node สำหรับ {0}"
+msgstr "ที่อยู่นี้เป็นที่อยู่มัลติแคสต์ของโหนดที่ถูกร้องขอสำหรับ {0}"
 
 #. TRANSLATORS: Section header for link-local unicast properties
 #: src/subnetcalc.cc:747
@@ -332,7 +332,7 @@ msgstr "คุณสมบัติยูนิแคสต์ไซต์โล
 #. TRANSLATORS: Section header for unique local unicast properties
 #: src/subnetcalc.cc:755
 msgid "Unique Local Unicast Properties:"
-msgstr "คุณสมบัติยูนิแคสต์ Unique Local:"
+msgstr "คุณสมบัติยูนิแคสต์แบบเฉพาะท้องถิ่น:"
 
 #. TRANSLATORS: Unique local address allocation type
 #: src/subnetcalc.cc:758
@@ -352,17 +352,17 @@ msgstr "คุณสมบัติยูนิแคสต์โกลบอล
 #. TRANSLATORS: IPv6 unique local unicast property label
 #: src/subnetcalc.cc:784
 msgid "Global ID"
-msgstr "Global ID"
+msgstr "รหัสโกลบอล"
 
 #. TRANSLATORS: IPv6 unique local unicast property label
 #: src/subnetcalc.cc:788
 msgid "Subnet ID"
-msgstr "Subnet ID"
+msgstr "รหัสซับเน็ต"
 
 #. TRANSLATORS: IPv6 unicast property label
 #: src/subnetcalc.cc:792
 msgid "Interface ID"
-msgstr "Interface ID"
+msgstr "รหัสอินเทอร์เฟซ"
 
 #. TRANSLATORS: IPv6 unicast MAC address label derived from EUI-64
 #: src/subnetcalc.cc:810
@@ -372,7 +372,7 @@ msgstr "ที่อยู่ MAC"
 #. TRANSLATORS: IPv6 unicast property label
 #: src/subnetcalc.cc:824
 msgid "Solicited Node Multicast Address"
-msgstr "ที่อยู่มัลติแคสต์ Solicited-Node"
+msgstr "ที่อยู่มัลติแคสต์ของโหนดที่ถูกร้องขอ"
 
 #. TRANSLATORS: 6-to-4 encapsulation address label
 #: src/subnetcalc.cc:840

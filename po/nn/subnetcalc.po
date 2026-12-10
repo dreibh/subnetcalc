@@ -31,8 +31,8 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: \"subnetcalc\" \"2.7.6\"\n"
-"Report-Msgid-Bugs-To: \"https://github.com/dreibh/subnetcalc/issues\"\n"
+"Project-Id-Version: subnetcalc 3.0.1\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/subnetcalc/issues\n"
 "POT-Creation-Date: 2026-11-24 18:15+0100\n"
 "PO-Revision-Date: 2026-11-24 18:15+0100\n"
 "Last-Translator: AI Translation <ai@noreply.localhost>\n"
@@ -470,7 +470,7 @@ msgstr "{0} er ei MULTICAST-adresse"
 #: src/subnetcalc.cc:1826
 #, no-c-format
 msgid "{0} is the BROADCAST address of {1}/{2}"
-msgstr "{0} er BROADCAST-adressa til {1}/{2}"
+msgstr "{0} er KRINGKASTINGS-adressa til {1}/{2}"
 
 #. TRANSLATORS: Address property: {0} = address string
 #: src/subnetcalc.cc:1834

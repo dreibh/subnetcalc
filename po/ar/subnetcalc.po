@@ -31,8 +31,8 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: \"subnetcalc\" \"2.7.6\"\n"
-"Report-Msgid-Bugs-To: \"https://github.com/dreibh/subnetcalc/issues\"\n"
+"Project-Id-Version: subnetcalc 3.0.1\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/subnetcalc/issues\n"
 "POT-Creation-Date: 2026-11-24 18:15+0100\n"
 "PO-Revision-Date: 2026-11-24 18:15+0100\n"
 "Last-Translator: AI Translation <ai@noreply.localhost>\n"
@@ -372,7 +372,7 @@ msgstr "عنوان MAC"
 #. TRANSLATORS: IPv6 unicast property label
 #: src/subnetcalc.cc:824
 msgid "Solicited Node Multicast Address"
-msgstr "عنوان البث المجموعاتي للعقدة الملتمسة"
+msgstr "عنوان البث المجموعاتي للعقدة الملتمسة (Solicited Node)"
 
 #. TRANSLATORS: 6-to-4 encapsulation address label
 #: src/subnetcalc.cc:840
@@ -430,7 +430,7 @@ msgstr "الاستخدام:"
 #: src/subnetcalc.cc:1426
 #, no-c-format
 msgid "For further information, see the man page for {0}, read the documentation at {1}, examine the source code at {2}, or consult your favourite LLM."
-msgstr "للمزيد من المعلومات، راجع صفحة الدليل لـ {0}، واقرأ الوثائق في {1}، وافحص الشيفرة المصدرية في {2}، أو استشر نموذجك اللغوي الكبير LLM المفضل."
+msgstr "للمزيد من المعلومات، راجع صفحة الدليل لـ {0}، واقرأ الوثائق في {1}، وافحص الشيفرة المصدرية في {2}، أو استشر نموذجك اللغوي الكبير (LLM) المفضل."
 
 #. TRANSLATORS: Error message when output format is invalid:
 #. {0} = input format

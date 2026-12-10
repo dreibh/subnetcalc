@@ -31,8 +31,8 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: \"subnetcalc\" \"2.7.6\"\n"
-"Report-Msgid-Bugs-To: \"https://github.com/dreibh/subnetcalc/issues\"\n"
+"Project-Id-Version: subnetcalc 3.0.1\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/subnetcalc/issues\n"
 "POT-Creation-Date: 2026-11-24 18:15+0100\n"
 "PO-Revision-Date: 2026-11-24 18:15+0100\n"
 "Last-Translator: AI Translation <ai@noreply.localhost>\n"
@@ -167,12 +167,12 @@ msgstr "Κλάση E (Δεσμευμένη)"
 #. TRANSLATORS: IPv6 address property
 #: src/subnetcalc.cc:584 src/subnetcalc.cc:674
 msgid "Loopback address"
-msgstr "Διεύθυνση αναδίπλωσης"
+msgstr "Διεύθυνση βρόχου επιστροφής"
 
 #. TRANSLATORS: IPv4 address property
 #: src/subnetcalc.cc:588
 msgid "In loopback network"
-msgstr "Σε δίκτυο αναδίπλωσης"
+msgstr "Σε δίκτυο βρόχου επιστροφής"
 
 #. TRANSLATORS: IPv4 address property
 #: src/subnetcalc.cc:592

@@ -5,8 +5,8 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: \"subnetcalc\" \"2.7.6\"\n"
-"Report-Msgid-Bugs-To: \"https://github.com/dreibh/subnetcalc/issues\"\n"
+"Project-Id-Version: subnetcalc 3.0.1\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/subnetcalc/issues\n"
 "POT-Creation-Date: 2026-11-24 18:15+0100\n"
 "PO-Revision-Date: 2026-11-24 18:15+0100\n"
 "Last-Translator: Ekaterine Papava <papava.e@gtu.ge>\n"
@@ -245,7 +245,7 @@ msgstr "შესაბამისი ჯგუფური MAC მისამ
 #. TRANSLATORS: Multicast property
 #: src/subnetcalc.cc:665 src/subnetcalc.cc:735
 msgid "Source-specific multicast"
-msgstr "წყაროს სპეციფიკური ჯგუფური მისამართი"
+msgstr "წყაროს სპეციფიკური ჯგუფური გადაცემა (SSM)"
 
 #. TRANSLATORS: IPv6 address property
 #: src/subnetcalc.cc:678

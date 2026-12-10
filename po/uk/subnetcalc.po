@@ -31,8 +31,8 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: \"subnetcalc\" \"2.7.6\"\n"
-"Report-Msgid-Bugs-To: \"https://github.com/dreibh/subnetcalc/issues\"\n"
+"Project-Id-Version: subnetcalc 3.0.1\n"
+"Report-Msgid-Bugs-To: https://github.com/dreibh/subnetcalc/issues\n"
 "POT-Creation-Date: 2026-11-24 18:15+0100\n"
 "PO-Revision-Date: 2026-11-24 18:15+0100\n"
 "Last-Translator: AI Translation <ai@noreply.localhost>\n"
@@ -106,7 +106,7 @@ msgstr "не потрібно для з'єднань точка-точка"
 #. TRANSLATORS: Output field label for the broadcast address
 #: src/subnetcalc.cc:528
 msgid "Broadcast"
-msgstr "Broadcast"
+msgstr "Широкомовна адреса"
 
 #. TRANSLATORS: Output field label for the wildcard mask (inverted netmask)
 #: src/subnetcalc.cc:532
@@ -187,7 +187,7 @@ msgstr "Спільний адресний простір для CGN"
 #. TRANSLATORS: IPv4 address property
 #: src/subnetcalc.cc:600
 msgid "Link-local address"
-msgstr "Link-local адреса"
+msgstr "Канальна локальна адреса"
 
 #. TRANSLATORS: IPv4 address property
 #: src/subnetcalc.cc:604
@@ -234,7 +234,7 @@ msgstr "Виявлення NAT64/DNS64"
 #. TRANSLATORS: IPv4 address property
 #: src/subnetcalc.cc:636
 msgid "Limited broadcast"
-msgstr "Обмежений broadcast"
+msgstr "Обмежене широкомовлення"
 
 #. TRANSLATORS: Multicast scope level
 #: src/subnetcalc.cc:644 src/subnetcalc.cc:704
@@ -266,12 +266,12 @@ msgstr "Область дії: {0}"
 #: src/subnetcalc.cc:661 src/subnetcalc.cc:731
 #, no-c-format
 msgid "Corresponding multicast MAC address: {0}"
-msgstr "Відповідна multicast MAC-адреса: {0}"
+msgstr "Відповідна багатоадресна MAC-адреса: {0}"
 
 #. TRANSLATORS: Multicast property
 #: src/subnetcalc.cc:665 src/subnetcalc.cc:735
 msgid "Source-specific multicast"
-msgstr "Multicast із зазначенням джерела (SSM)"
+msgstr "Багатоадресне розсилання із зазначенням джерела (SSM)"
 
 #. TRANSLATORS: IPv6 address property
 #: src/subnetcalc.cc:678
@@ -317,7 +317,7 @@ msgstr "Тимчасово виділена адреса"
 #: src/subnetcalc.cc:740
 #, no-c-format
 msgid "Address is solicited node multicast address for {0}"
-msgstr "Адреса є solicited-node multicast-адресою для {0}"
+msgstr "Адреса є адресою багатоадресного розсилання запитуваного вузла для {0}"
 
 #. TRANSLATORS: Section header for link-local unicast properties
 #: src/subnetcalc.cc:747
@@ -372,7 +372,7 @@ msgstr "MAC-адреса"
 #. TRANSLATORS: IPv6 unicast property label
 #: src/subnetcalc.cc:824
 msgid "Solicited Node Multicast Address"
-msgstr "Solicited-node multicast-адреса"
+msgstr "Адреса багатоадресного розсилання запитуваного вузла"
 
 #. TRANSLATORS: 6-to-4 encapsulation address label
 #: src/subnetcalc.cc:840
