@@ -171,14 +171,6 @@ ENDIF()
 #### REQUIREMENTS                                                        ####
 #############################################################################
 
-# ====== __int128 support ===================================================
-CHECK_CXX_SOURCE_COMPILES("
-+#if !defined(__SIZEOF_INT128__)
-+#error No 128-bit integer support
-+#endif
-+int main() { unsigned __int128 x = 0; return static_cast<int>(x); }
-+" HAVE_INT128)
-
 # ====== IDN support ========================================================
 CHECK_CXX_SOURCE_COMPILES("
 #ifndef _GNU_SOURCE

@@ -127,7 +127,6 @@ struct SubnetDetails {
    std::string  hexAddress;
    unsigned int hostBits { 0 };
    bool         isMulticast { false };
-   bool         hasMaxHosts { false }; // true when decimal host count is available
    std::string  maxHostsCount;         // Pure decimal string ("1", "254") for machine formats
    std::string  maxHostsText;          // Formula string ("254   (2^8 - 2)") for Text
    std::string  hostMin;
@@ -445,23 +444,47 @@ static int getPrefixLength(const sockaddr_union& netmask)
 }
 
 
-#if defined(__SIZEOF_INT128__)
-// ###### Convert unsigned 128 bit integer to string ########################
-static std::string toString(unsigned __int128 num)
+// ###### Compute (2^hostBits - reservedHosts) as decimal string ############
+static std::string computeMaxHostsDecimal(const unsigned int hostBits,
+                                          const unsigned int reservedHosts)
 {
-   if(num == 0) {
-      return "0";
+   uint64_t hi = 0;
+   uint64_t lo = 0;
+   if(hostBits >= 128) {
+      assert(reservedHosts >= 1);
+      hi = ~uint64_t{0};
+      lo = ~uint64_t{0} - (reservedHosts - 1);
    }
+   else if(hostBits >= 64) {
+      assert(reservedHosts >= 1);
+      hi = (uint64_t{1} << (hostBits - 64)) - 1;
+      lo = ~uint64_t{0} - (reservedHosts - 1);
+   }
+   else {
+      lo = (uint64_t{1} << hostBits) - reservedHosts;
+   }
+
    std::string str;
-   while(num != 0) {
-      const int digit = static_cast<int>(num % 10);
-      str.push_back(static_cast<char>('0' + digit));
-      num /= 10;
-   }
+   do {
+      uint64_t rem = 0;
+      uint32_t limbs[4] = {
+         static_cast<uint32_t>(hi >> 32),
+         static_cast<uint32_t>(hi & 0xffffffffULL),
+         static_cast<uint32_t>(lo >> 32),
+         static_cast<uint32_t>(lo & 0xffffffffULL)
+      };
+      for(uint32_t& limb : limbs) {
+         const uint64_t cur = (rem << 32) | limb;
+         limb = static_cast<uint32_t>(cur / 10);
+         rem  = cur % 10;
+      }
+      str.push_back(static_cast<char>('0' + rem));
+      hi = (static_cast<uint64_t>(limbs[0]) << 32) | limbs[1];
+      lo = (static_cast<uint64_t>(limbs[2]) << 32) | limbs[3];
+   } while((hi != 0) || (lo != 0));
    std::reverse(str.begin(), str.end());
    return str;
 }
-#endif
 
 
 #ifdef HAVE_MAXMINDDB
@@ -978,9 +1001,7 @@ static void outputJSON(std::ostream& os, const SubnetDetails& details)
    entries.push_back(std::format("  \"host_bits\": {}", details.hostBits));
 
    if(!details.isMulticast) {
-      if(details.hasMaxHosts) {
-         entries.push_back(std::format("  \"max_hosts\": {}", details.maxHostsCount));
-      }
+      entries.push_back(std::format("  \"max_hosts\": {}", details.maxHostsCount));
 
       std::string hostRange = "  \"host_range\": {\n";
       hostRange += std::format("    \"min\": \"{}\",\n", escapeJSON(details.hostMin));
@@ -1163,9 +1184,7 @@ static void outputYAML(std::ostream& os, const SubnetDetails& details)
    os << std::format("host_bits: {}\n", details.hostBits);
 
    if(!details.isMulticast) {
-      if(details.hasMaxHosts) {
-         os << std::format("max_hosts: {}\n", details.maxHostsCount);
-      }
+      os << std::format("max_hosts: {}\n", details.maxHostsCount);
       os << "host_range:\n";
       os << std::format("  min: \"{}\"\n", escapeJSON(details.hostMin));
       os << std::format("  max: \"{}\"\n", escapeJSON(details.hostMax));
@@ -1298,9 +1317,7 @@ static void outputXML(std::ostream& os, const SubnetDetails& details)
    os << std::format("  <host_bits>{}</host_bits>\n", details.hostBits);
 
    if(!details.isMulticast) {
-      if(details.hasMaxHosts) {
-         os << std::format("  <max_hosts>{}</max_hosts>\n", details.maxHostsCount);
-      }
+      os << std::format("  <max_hosts>{}</max_hosts>\n", details.maxHostsCount);
       os << "  <host_range>\n";
       os << std::format("    <min>{}</min>\n", escapeXML(details.hostMin));
       os << std::format("    <max>{}</max>\n", escapeXML(details.hostMax));
@@ -1671,11 +1688,6 @@ int main(int argc, char** argv)
    int                prefix        = 0;
    unsigned int       hostBits      = 0;
    unsigned int       reservedHosts = 0;
-#if defined(__SIZEOF_INT128__)
-   unsigned __int128  maxHosts      = 0;
-#else
-   unsigned long long maxHosts      = 0;
-#endif
    sockaddr_union     network   { };
    sockaddr_union     address   { };
    sockaddr_union     netmask   { };
@@ -1789,23 +1801,6 @@ int main(int argc, char** argv)
       }
    }
 
-#if defined(__SIZEOF_INT128__)
-   if(hostBits >= 128) {
-      assert(reservedHosts >= 1);
-      maxHosts = ~static_cast<unsigned __int128>(0) - (reservedHosts - 1);
-   }
-   else {
-      maxHosts = (static_cast<unsigned __int128>(1) << hostBits) - reservedHosts;
-   }
-#else
-   if(hostBits < 64) {
-      maxHosts = (1ULL << hostBits) - reservedHosts;
-   }
-   else {
-      maxHosts = 0;
-   }
-#endif
-
    // =======================================================================
    // STEP 1: Collect all details of the address into variables
    // =======================================================================
@@ -1841,27 +1836,9 @@ int main(int argc, char** argv)
    if(!details.isMulticast) {
       details.hostMin = address2string(host1, false);
       details.hostMax = address2string(host2, false);
-
-#if defined(__SIZEOF_INT128__)
-      details.hasMaxHosts   = true;
-      details.maxHostsCount = toString(maxHosts);
-#else
-      if(hostBits < 64) {
-         details.hasMaxHosts   = true;
-         details.maxHostsCount = std::to_string(maxHosts);
-      }
-      else {
-         details.hasMaxHosts = false;
-      }
-#endif
-
-      if(details.hasMaxHosts) {
-         details.maxHostsText = std::format("{}   (2^{} - {})",
-                                            details.maxHostsCount, hostBits, reservedHosts);
-      }
-      else {
-         details.maxHostsText = std::format("2^{} - {}", hostBits, reservedHosts);
-      }
+      details.maxHostsCount = computeMaxHostsDecimal(hostBits, reservedHosts);
+      details.maxHostsText  = std::format("{}   (2^{} - {})",
+                                          details.maxHostsCount, hostBits, reservedHosts);
    }
 
    // ====== Collect Classification & Properties ============================
