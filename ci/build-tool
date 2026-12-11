@@ -28,13 +28,17 @@
 #
 # Contact: thomas.dreibholz@gmail.com
 
+from __future__ import annotations
+
+import functools
+import getopt
 import glob
-import http.client
+import io
 import os
-import packaging.version
 import pprint
 import random
 import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -47,7 +51,7 @@ if sys.version_info < (3, 9):
    sys.stderr.write('ERROR: ' + sys.argv[0] + ' requires Python 3.9 or later!\n')
    sys.exit(1)
 
-from typing import Any, Final, TextIO, cast
+from typing import Any, Final, Sequence, TextIO
 
 try:
    import distro
@@ -67,18 +71,30 @@ TarOptions     : Final[dict[str,str]] = {
    'gz':  'z'
 }
 
-Systems : Final[list[list[str]]] = [
+Systems : Final[list[tuple[str, str, str]]] = [
    # Prefix       System Name         Configuration File
-   [ 'cmake',    'CMake',             'cmake_lists_name'      ],
-   [ 'autoconf', 'AutoConf/AutoMake', 'autoconf_config_name'  ],
-   [ 'other',    'Version File',      'other_file_name'       ],
-   [ 'rpm',      'RPM Spec',          'rpm_spec_name'         ],
-   [ 'debian',   'Debian Changelog',  'debian_changelog_name' ],
-   [ 'port',     'Port Makefile',     'port_makefile_name'    ]
+   ( 'cmake',    'CMake',             'cmake_lists_name'      ),
+   ( 'autoconf', 'AutoConf/AutoMake', 'autoconf_config_name'  ),
+   ( 'other',    'Version File',      'other_file_name'       ),
+   ( 'rpm',      'RPM Spec',          'rpm_spec_name'         ),
+   ( 'debian',   'Debian Changelog',  'debian_changelog_name' ),
+   ( 'port',     'Port Makefile',     'port_makefile_name'    )
 ]
 
-DebianCodenames        : list[str] | None = None   # Will be initialised later!
-UbuntuCodenames        : list[str] | None = None   # Will be initialised later!
+ValidTools : Final[tuple[str, ...]] = (
+   'info',
+   'make-source-tarball',
+   'make-source-deb',
+   'build-deb',
+   'fetch-debian-changelog',
+   'fetch-debian-control',
+   'make-source-rpm',
+   'build-rpm',
+)
+
+DebianCodenames         : list[str] | None = None   # Will be initialised later!
+UbuntuCodenames         : list[str] | None = None   # Will be initialised later!
+_RecordedSummaryEntries : Final[set[str]]  = set()
 
 DebhelperLatestVersion : Final[int]           = 13
 DebhelperCompatFixes   : Final[dict[str,int]] = {
@@ -91,8 +107,79 @@ DebhelperCompatFixes   : Final[dict[str,int]] = {
 
 
 # ###########################################################################
+# #### Version and Usage                                                 ####
+# ###########################################################################
+
+# ###### Version ############################################################
+def version() -> None:
+   sys.stdout.write('build-tool @PROJECT_VERSION_MAJOR@.@PROJECT_VERSION_MINOR@.@PROJECT_VERSION_PATCH@\n')
+   sys.exit(0)
+
+
+# ------ BEGIN-OF-USAGE-BLOCK ------
+# ###### Usage ##############################################################
+def usage(program : str, exitCode : int = 0) -> None:
+   header     : Final[str]    = "\x1b[4m"
+   cmd        : Final[str]    = "\x1b[1m"
+   opt        : Final[str]    = "\x1b[1m"
+   arg        : Final[str]    = "\x1b[4m"
+   syn        : Final[str]    = "\x1b[1m"
+   reset      : Final[str]    = "\x1b[0m"
+   out        : Final[TextIO] = sys.stderr if exitCode != 0 else sys.stdout
+   manpage    : Final[str]    = f"\x1b[1m{os.path.splitext(os.path.basename(program))[0]}\x1b[0m"
+   homepage   : Final[str]    = "[\x1b[1m\x1b]8;;@PROJECT_HOMEPAGE_URL@\a@PROJECT_HOMEPAGE_URL@\a\x1b]8;;\a\x1b[0m]"
+   repository : Final[str]    = "[\x1b[1m\x1b]8;;@PROJECT_SOURCE_URL@\a@PROJECT_SOURCE_URL@\a\x1b]8;;\a\x1b[0m]"
+
+   out.write(
+      f"{header}Usage:{reset}\n"
+      f"{cmd}{program}{reset} {syn}info{reset}\n"
+      f"{cmd}{program}{reset} {syn}make-source-tarball{reset}\n"
+      f"\t{syn}[{reset}{opt}--summary{reset} {arg}file{reset}{syn}]{reset}\n"
+      f"\t{syn}[{reset}{opt}--skip-signing{reset}{syn}]{reset}\n"
+      f"{cmd}{program}{reset} {syn}make-source-deb{reset}\n"
+      f"\t{syn}[{reset}{opt}--summary{reset} {arg}file{reset}{syn}]{reset}\n"
+      f"\t{syn}[{reset}{opt}--skip-signing{reset}{syn}]{reset}\n"
+      f"\t{syn}[{reset}{arg}codename{reset} ...{syn}]{reset}\n"
+      f"{cmd}{program}{reset} {syn}build-deb{reset}\n"
+      f"\t{syn}[{reset}{opt}--summary{reset} {arg}file{reset}{syn}]{reset}\n"
+      f"\t{syn}[{reset}{opt}--skip-signing{reset}{syn}]{reset}\n"
+      f"\t{syn}[{reset}{opt}--architecture{reset} {arg}arch[,...]{reset}{syn}]{reset}\n"
+      f"\t{syn}[{reset}{opt}--twice{reset}{syn}]{reset}\n"
+      f"\t{syn}[{reset}{arg}codename{reset} ...{syn}]{reset}\n"
+      f"{cmd}{program}{reset} {syn}fetch-debian-changelog{reset}\n"
+      f"\t{syn}[{reset}{arg}codename{reset}{syn}]{reset}\n"
+      f"{cmd}{program}{reset} {syn}fetch-debian-control{reset}\n"
+      f"\t{syn}[{reset}{arg}codename{reset}{syn}]{reset}\n"
+      f"{cmd}{program}{reset} {syn}make-source-rpm{reset}\n"
+      f"\t{syn}[{reset}{opt}--summary{reset} {arg}file{reset}{syn}]{reset}\n"
+      f"\t{syn}[{reset}{opt}--skip-signing{reset}{syn}]{reset}\n"
+      f"{cmd}{program}{reset} {syn}build-rpm{reset}\n"
+      f"\t{syn}[{reset}{opt}--summary{reset} {arg}file{reset}{syn}]{reset}\n"
+      f"\t{syn}[{reset}{opt}--skip-signing{reset}{syn}]{reset}\n"
+      f"\t{syn}[{reset}{opt}--architecture{reset} {arg}arch[,...]{reset}{syn}]{reset}\n"
+      f"\t{syn}[{reset}{arg}release{reset} ...{syn}]{reset}\n"
+      f"{cmd}{program}{reset}\n"
+      f"\t{syn}[{reset}{opt}-h{reset} {syn}|{reset} {opt}--help{reset}{syn}]{reset}\n"
+      f"{cmd}{program}{reset}\n"
+      f"\t{syn}[{reset}{opt}-v{reset} {syn}|{reset} {opt}--version{reset}{syn}]{reset}\n"
+      f"\n"
+      f"{'For further information, see the man page for {0}, read the documentation at {1}, examine the source code at {2}, or consult your favourite LLM.'.format(manpage, homepage, repository)}\n"
+   )
+   sys.exit(exitCode)
+# ------ END-OF-USAGE-BLOCK ------
+
+
+# ###########################################################################
 # #### Helper Functions                                                  ####
 # ###########################################################################
+
+
+# ###### Write a deduplicated line to the summary file ######################
+def writeSummaryEntry(summaryFile : TextIO | None, line : str) -> None:
+   if (summaryFile is not None) and (line not in _RecordedSummaryEntries):
+      _RecordedSummaryEntries.add(line)
+      summaryFile.write(line)
+      summaryFile.flush()
 
 
 # ###### Print section header ###############################################
@@ -110,7 +197,12 @@ def printSubsection(title : str) -> None:
 # ###### Show difference between two files ##################################
 def showDiff(a : str, b : str) -> None:
    try:
-      subprocess.run( [ 'diff', '--color=always', a, b ] )
+      result : subprocess.CompletedProcess[bytes] = subprocess.run(
+         [ 'diff', '--color=always', a, b ],
+         check = False
+      )
+      if result.returncode > 1:
+         subprocess.run([ 'diff', a, b ], check = False)
    except Exception as e:
       sys.stderr.write('ERROR: Diff run failed: ' + str(e) + '\n')
       sys.exit(1)
@@ -118,24 +210,117 @@ def showDiff(a : str, b : str) -> None:
 
 # ###### Read file and return list of lines #################################
 def readTextFile(inputName : str) -> list[str]:
-
-   inputFile : TextIO    = open(inputName, 'r', encoding='utf-8')
-   contents  : list[str] = inputFile.readlines()
-   inputFile.close()
-
-   return contents
+   with open(inputName, 'r', encoding = 'utf-8') as inputFile:
+      return inputFile.readlines()
 
 
 # ###### Write file by list of lines ########################################
-def writeTextFile(outputName : str, contents : list[str]) -> None:
-   outputFile = open(outputName, 'w', encoding='utf-8')
-   for line in contents:
-      outputFile.write(line)
+def writeTextFile(outputName : str, contents : Sequence[str]) -> None:
+   with open(outputName, 'w', encoding = 'utf-8') as outputFile:
+      outputFile.writelines(contents)
+
+
+# ###### Hard-link file (or copy if cross-device) ###########################
+def linkOrCopyFile(sourcePath : str, targetPath : str) -> None:
+   if os.path.lexists(targetPath):
+      if os.path.exists(targetPath) and os.path.samefile(sourcePath, targetPath):
+         return
+      os.unlink(targetPath)
+   try:
+      os.link(sourcePath, targetPath)
+   except OSError:
+      shutil.copy2(sourcePath, targetPath)
 
 
 # ###### Get system architecture ############################################
 def getArchitecture() -> str:
    return os.uname().machine
+
+
+# ###### Debian Policy 5.6.12 lexical character ordering ####################
+def _debianCharOrder(ch : str) -> int:
+   if ch == '~':
+      return -2
+   if ch == '':
+      return -1
+   if ('A' <= ch <= 'Z') or ('a' <= ch <= 'z'):
+      return ord(ch)
+   return ord(ch) + 256
+
+
+# ###### Compare two Debian version components (Policy 5.6.12) ##############
+def compareDebianVersionStrings(a : str, b : str) -> int:
+   i    : int = 0
+   j    : int = 0
+   lenA : int = len(a)
+   lenB : int = len(b)
+
+   while (i < lenA) or (j < lenB):
+      while ((i < lenA) and not a[i].isdigit()) or ((j < lenB) and not b[j].isdigit()):
+         chA  : str = a[i] if ((i < lenA) and not a[i].isdigit()) else ''
+         chB  : str = b[j] if ((j < lenB) and not b[j].isdigit()) else ''
+         ordA : int = _debianCharOrder(chA)
+         ordB : int = _debianCharOrder(chB)
+         if ordA != ordB:
+            return -1 if ordA < ordB else 1
+         if chA != '':
+            i += 1
+         if chB != '':
+            j += 1
+
+      startA : int = i
+      while (i < lenA) and a[i].isdigit():
+         i += 1
+      startB : int = j
+      while (j < lenB) and b[j].isdigit():
+         j += 1
+
+      numA : int = int(a[startA:i]) if startA < i else 0
+      numB : int = int(b[startB:j]) if startB < j else 0
+      if numA != numB:
+         return -1 if numA < numB else 1
+
+   return 0
+
+
+# ###### Compare two (upstream, revision, suffix) Debian archive tuples #####
+def _compareDebianArchiveTuples(a : tuple[str, str, str],
+                                b : tuple[str, str, str]) -> int:
+   cmpUpstream : int = compareDebianVersionStrings(a[0], b[0])
+   if cmpUpstream != 0:
+      return cmpUpstream
+   cmpRevision : int = compareDebianVersionStrings(a[1], b[1])
+   if cmpRevision != 0:
+      return cmpRevision
+   if a[2] < b[2]:
+      return -1
+   if a[2] > b[2]:
+      return 1
+   return 0
+
+
+# ###### Parse RPM %package / %files target binary package name #############
+def parseRpmSubpackageTarget(argsText : str, basePackageName : str, allowBare : bool) -> str | None:
+   cleaned : str = re.sub(r'#.*$', '', argsText)
+   cleaned = cleaned.replace('%{name}', basePackageName).replace('%{NAME}', basePackageName).strip()
+   tokens  : list[str] = cleaned.split()
+   i       : int       = 0
+   while i < len(tokens):
+      token : str = tokens[i]
+      if token == '-n':
+         if i + 1 < len(tokens):
+            return tokens[i + 1]
+         return None
+      if token == '-f':
+         i += 2
+         continue
+      if token.startswith('-'):
+         i += 1
+         continue
+      return basePackageName + '-' + token
+   if allowBare:
+      return basePackageName
+   return None
 
 
 
@@ -148,7 +333,7 @@ def getArchitecture() -> str:
 def obtainDistributionCodenames() -> None:
    global DebianCodenames
    global UbuntuCodenames
-   DebianCodenames = getDistributionCodenames()
+   DebianCodenames = getDistributionCodenames('debian')
    UbuntuCodenames = getDistributionCodenames('ubuntu')
 
 
@@ -156,41 +341,40 @@ def obtainDistributionCodenames() -> None:
 def readPackagingConfiguration() -> dict[str,Any]:
 
    # ====== Initialise ======================================================
-   packageInfo : dict[str,Any] = { }
-   packageInfo['packaging_maintainer']     = None
-   packageInfo['packaging_maintainer_key'] = None
-   packageInfo['packaging_make_dist']      = None
-   packageInfo['packaging_config_name']    = 'packaging.conf'
+   packageInfo : dict[str,Any] = {
+      'packaging_maintainer':     None,
+      'packaging_maintainer_key': None,
+      'packaging_make_dist':      None,
+      'packaging_config_name':    'packaging.conf',
+   }
 
    # ====== Obtain package configuration ====================================
-   re_package_maintainer     : Final[re.Pattern[str]] = re.compile(r'^(MAINTAINER=\")(.*)(\".*$)')
-   re_package_maintainer_key : Final[re.Pattern[str]] = re.compile(r'^(MAINTAINER_KEY=\")(.*)(\".*$)')
-   re_package_makedist       : Final[re.Pattern[str]] = re.compile(r'^(MAKE_DIST=\")(.*)(\".*$)')
+   re_package_maintainer     : Final[re.Pattern[str]] = re.compile(r'^[ \t]*MAINTAINER="([^"]*)"')
+   re_package_maintainer_key : Final[re.Pattern[str]] = re.compile(r'^[ \t]*MAINTAINER_KEY="([^"]*)"')
+   re_package_makedist       : Final[re.Pattern[str]] = re.compile(r'^[ \t]*MAKE_DIST="(.*)"[ \t]*(?:#.*)?$')
    try:
-      packagingConfFile         : TextIO    = open(packageInfo['packaging_config_name'], 'r', encoding='utf-8')
-      packagingConfFileContents : list[str] = packagingConfFile.readlines()
+      packagingConfFileContents : list[str] = readTextFile(str(packageInfo['packaging_config_name']))
       for line in packagingConfFileContents:
          match : re.Match[str] | None = re_package_maintainer.match(line)
          if match is not None:
-            packageInfo['packaging_maintainer'] = match.group(2)
+            packageInfo['packaging_maintainer'] = match.group(1)
          else:
             match = re_package_maintainer_key.match(line)
             if match is not None:
-               packageInfo['packaging_maintainer_key'] = match.group(2)
+               packageInfo['packaging_maintainer_key'] = match.group(1)
             else:
                match = re_package_makedist.match(line)
                if match is not None:
-                  packageInfo['packaging_make_dist'] = match.group(2)
-      packagingConfFile.close()
+                  packageInfo['packaging_make_dist'] = match.group(1)
    except Exception as e:
-      sys.stderr.write('ERROR: Unable to read ' + packageInfo['packaging_config_name'] + ': ' + str(e) + '\n')
+      sys.stderr.write('ERROR: Unable to read ' + str(packageInfo['packaging_config_name']) + ': ' + str(e) + '\n')
       sys.exit(1)
 
    if packageInfo['packaging_maintainer'] is None:
-      sys.stderr.write('ERROR: Unable to find MAINTAINER in ' + packageInfo['packaging_config_name'] + '!\n')
+      sys.stderr.write('ERROR: Unable to find MAINTAINER in ' + str(packageInfo['packaging_config_name']) + '!\n')
       sys.exit(1)
    elif packageInfo['packaging_make_dist'] is None:
-      sys.stderr.write('ERROR: Unable to find MAKE_DIST in ' + packageInfo['packaging_config_name'] + '!\n')
+      sys.stderr.write('ERROR: Unable to find MAKE_DIST in ' + str(packageInfo['packaging_config_name']) + '!\n')
       sys.exit(1)
 
    return packageInfo
@@ -200,56 +384,72 @@ def readPackagingConfiguration() -> dict[str,Any]:
 def readCMakePackagingInformation() -> dict[str,Any]:
 
    # ====== Initialise ======================================================
-   packageInfo : dict[str,Any] = { }
+   packageInfo    : dict[str,Any] = { }
+   cmakeListsFile : Final[str]    = 'CMakeLists.txt'
 
    # ====== Obtain package configuration ====================================
-   cmakeListsFile = 'CMakeLists.txt'
    if os.path.isfile(cmakeListsFile):
-      re_cmake_project   : Final[re.Pattern[str]] = re.compile(r'[ \t]*[Pp][Rr][Oo][Jj][Ee][Cc][Tt][ \t]*\(([a-zA-Z0-9-+]+)')
-      re_cmakefile_major : Final[re.Pattern[str]] = re.compile(r'^[Ss][Ee][Tt]\((BUILD_MAJOR|PROJECT_MAJOR_VERSION)[ \t]*("|)(\d+)("|)[ \t]*\)')
-      re_cmakefile_minor : Final[re.Pattern[str]] = re.compile(r'^[Ss][Ee][Tt]\((BUILD_MINOR|PROJECT_MINOR_VERSION)[ \t]*("|)(\d+)("|)[ \t]*\)')
-      re_cmakefile_patch : Final[re.Pattern[str]] = re.compile(r'^[Ss][Ee][Tt]\((BUILD_PATCH|PROJECT_PATCH_VERSION)[ \t]*("|)(\d+)(~[a-zA-Z0-9\.+~]+|)("|)[ \t]*\)')
+      re_cmake_comment   : Final[re.Pattern[str]] = re.compile(r'^[ \t]*#')
+      re_cmake_project   : Final[re.Pattern[str]] = re.compile(
+         r'^[ \t]*[Pp][Rr][Oo][Jj][Ee][Cc][Tt][ \t]*\([ \t]*"?([a-zA-Z0-9_+-]+)"?'
+         r'(?:[ \t]+.*[Vv][Ee][Rr][Ss][Ii][Oo][Nn][ \t]+"?(\d+)\.(\d+)\.(\d+)([~+][a-zA-Z0-9.+~-]+)?"?)?'
+      )
+      re_cmakefile_major : Final[re.Pattern[str]] = re.compile(
+         r'^[ \t]*[Ss][Ee][Tt][ \t]*\([ \t]*(BUILD_MAJOR|PROJECT_MAJOR_VERSION|PROJECT_VERSION_MAJOR)[ \t]*"?(\d+)"?[ \t]*\)'
+      )
+      re_cmakefile_minor : Final[re.Pattern[str]] = re.compile(
+         r'^[ \t]*[Ss][Ee][Tt][ \t]*\([ \t]*(BUILD_MINOR|PROJECT_MINOR_VERSION|PROJECT_VERSION_MINOR)[ \t]*"?(\d+)"?[ \t]*\)'
+      )
+      re_cmakefile_patch : Final[re.Pattern[str]] = re.compile(
+         r'^[ \t]*[Ss][Ee][Tt][ \t]*\([ \t]*(BUILD_PATCH|PROJECT_PATCH_VERSION|PROJECT_VERSION_PATCH)[ \t]*"?(\d+)([~+][a-zA-Z0-9.+~-]+)?"?[ \t]*\)'
+      )
 
       packageInfo['cmake_lists_name'] = cmakeListsFile
       try:
-         cmakeFile         : TextIO           = open(packageInfo['cmake_lists_name'], 'r', encoding='utf-8')
-         cmakeFileContents : Final[list[str]] = cmakeFile.readlines()
+         cmakeFileContents : Final[list[str]] = readTextFile(cmakeListsFile)
          for line in cmakeFileContents:
+            if re_cmake_comment.match(line):
+               continue
             match : re.Match[str] | None = re_cmakefile_major.match(line)
             if match is not None:
-               packageInfo['cmake_version_major'] = int(match.group(3))
+               packageInfo['cmake_version_major'] = int(match.group(2))
             else:
                match = re_cmakefile_minor.match(line)
                if match is not None:
-                  packageInfo['cmake_version_minor'] = int(match.group(3))
+                  packageInfo['cmake_version_minor'] = int(match.group(2))
                else:
                   match = re_cmakefile_patch.match(line)
                   if match is not None:
-                     packageInfo['cmake_version_patch'] = int(match.group(3))
-                     packageInfo['cmake_version_extra'] = match.group(4)
+                     packageInfo['cmake_version_patch'] = int(match.group(2))
+                     packageInfo['cmake_version_extra'] = match.group(3) or ''
                   else:
                      match = re_cmake_project.match(line)
                      if match is not None:
                         packageInfo['cmake_package_name'] = match.group(1)
-         cmakeFile.close()
+                        if (match.group(2) is not None) and ('cmake_version_major' not in packageInfo):
+                           packageInfo['cmake_version_major'] = int(match.group(2))
+                           packageInfo['cmake_version_minor'] = int(match.group(3))
+                           packageInfo['cmake_version_patch'] = int(match.group(4))
+                           packageInfo['cmake_version_extra'] = match.group(5) or ''
 
-         if ('cmake_version_major' in packageInfo) and \
-            ('cmake_version_minor' in packageInfo) and \
-            ('cmake_version_patch' in packageInfo) and \
-            ('cmake_version_extra' in packageInfo):
-            packageInfo['cmake_version_string'] = \
-               str(packageInfo['cmake_version_major']) + '.' + \
-                  str(packageInfo['cmake_version_minor']) + '.' + \
-                  str(packageInfo['cmake_version_patch']) + packageInfo['cmake_version_extra']
+         if (('cmake_version_major' in packageInfo) and
+             ('cmake_version_minor' in packageInfo) and
+             ('cmake_version_patch' in packageInfo) and
+             ('cmake_version_extra' in packageInfo)):
+            packageInfo['cmake_version_string'] = (
+               str(packageInfo['cmake_version_major']) + '.' +
+               str(packageInfo['cmake_version_minor']) + '.' +
+               str(packageInfo['cmake_version_patch']) + str(packageInfo['cmake_version_extra'])
+            )
 
       except Exception as e:
-         sys.stderr.write('ERROR: Unable to read ' + packageInfo['cmake_lists_name'] + ': ' + str(e) + '\n')
+         sys.stderr.write('ERROR: Unable to read ' + cmakeListsFile + ': ' + str(e) + '\n')
          sys.exit(1)
 
       # ====== Check whether information is complete ========================
-      if ( ( not 'cmake_package_name' in packageInfo) or
-           ( not 'cmake_version_string' in packageInfo ) ):
-         sys.stderr.write('ERROR: Cannot find required package versioning details in ' + packageInfo['cmake_lists_name'] + '!\n')
+      if (('cmake_package_name' not in packageInfo) or
+          ('cmake_version_string' not in packageInfo)):
+         sys.stderr.write('ERROR: Cannot find required package versioning details in ' + cmakeListsFile + '!\n')
          print(packageInfo)
          sys.exit(1)
 
@@ -260,43 +460,46 @@ def readCMakePackagingInformation() -> dict[str,Any]:
 def readAutoConfPackagingInformation() -> dict[str,Any]:
 
    # ====== Initialise ======================================================
-   packageInfo : dict[str,Any] = { }
+   packageInfo        : dict[str,Any] = { }
+   autoconfConfigName : str | None    = None
 
    # ====== Obtain package configuration ====================================
-   for autoconfConfigName in [ 'configure.ac', 'configure.in' ]:
-      if os.path.isfile(autoconfConfigName):
+   for candidate in [ 'configure.ac', 'configure.in' ]:
+      if os.path.isfile(candidate):
+         autoconfConfigName = candidate
          break
-   if os.path.isfile(autoconfConfigName):
-      re_autoconffile_version : Final[re.Pattern[str]] = \
-         re.compile(r'^AC_INIT\([ \t]*\[(.*)\][ \t]*,[ \t]*\[(\d+).(\d+).(\d+)([~+][a-zA-Z0-9\.+]+|)\][ \t]*,[ \t]*\[(.*)\][ \t]*\)')
+
+   if autoconfConfigName is not None:
+      re_autoconffile_version : Final[re.Pattern[str]] = re.compile(
+         r'^[ \t]*AC_INIT\([ \t]*\[([^\]]+)\][ \t]*,[ \t]*\[(\d+)\.(\d+)\.(\d+)([~+][a-zA-Z0-9.+~-]+)?\][ \t]*(?:,[ \t]*\[([^\]]*)\][ \t]*)?.*\)'
+      )
 
       packageInfo['autoconf_config_name'] = autoconfConfigName
       try:
-         autoconfFile         : TextIO           = open(packageInfo['autoconf_config_name'], 'r', encoding='utf-8')
-         autoconfFileContents : Final[list[str]] = autoconfFile.readlines()
+         autoconfFileContents : Final[list[str]] = readTextFile(autoconfConfigName)
          for line in autoconfFileContents:
             match : re.Match[str] | None = re_autoconffile_version.match(line)
             if match is not None:
-               packageInfo['autoconf_package_name']  = match.group(1)
-               packageInfo['autoconf_version_major'] = int(match.group(2))
-               packageInfo['autoconf_version_minor'] = int(match.group(3))
-               packageInfo['autoconf_version_patch'] = int(match.group(4))
-               packageInfo['autoconf_version_extra'] = match.group(5)
-               packageInfo['autoconf_version_string'] = \
-                  str(packageInfo['autoconf_version_major']) + '.' + \
-                  str(packageInfo['autoconf_version_minor']) + '.' + \
-                  str(packageInfo['autoconf_version_patch']) + packageInfo['autoconf_version_extra']
+               packageInfo['autoconf_package_name']   = match.group(1)
+               packageInfo['autoconf_version_major']  = int(match.group(2))
+               packageInfo['autoconf_version_minor']  = int(match.group(3))
+               packageInfo['autoconf_version_patch']  = int(match.group(4))
+               packageInfo['autoconf_version_extra']  = match.group(5) or ''
+               packageInfo['autoconf_version_string'] = (
+                  str(packageInfo['autoconf_version_major']) + '.' +
+                  str(packageInfo['autoconf_version_minor']) + '.' +
+                  str(packageInfo['autoconf_version_patch']) + str(packageInfo['autoconf_version_extra'])
+               )
                break
-         autoconfFile.close()
 
       except Exception as e:
-         sys.stderr.write('ERROR: Unable to read ' + packageInfo['autoconf_config_name'] + ': ' + str(e) + '\n')
+         sys.stderr.write('ERROR: Unable to read ' + autoconfConfigName + ': ' + str(e) + '\n')
          sys.exit(1)
 
       # ====== Check whether information is complete ========================
-      if ( ( not 'autoconf_package_name'   in packageInfo) or
-           ( not 'autoconf_version_string' in packageInfo ) ):
-         sys.stderr.write('ERROR: Cannot find required package versioning details in ' + packageInfo['autoconf_config_name'] + '!\n')
+      if (('autoconf_package_name'   not in packageInfo) or
+          ('autoconf_version_string' not in packageInfo)):
+         sys.stderr.write('ERROR: Cannot find required package versioning details in ' + autoconfConfigName + '!\n')
          print(packageInfo)
          sys.exit(1)
 
@@ -313,10 +516,15 @@ def readDebianPackagingInformation() -> dict[str,Any]:
    debianRulesName     : Final[str]    = 'debian/rules'
 
    # ====== Process changelog file ==========================================
-   if ( (os.path.isfile(debianChangelogName)) and
-        (os.path.isfile(debianControlName)) and
-        (os.path.isfile(debianRulesName)) ):
-      re_debian_version : Final[re.Pattern[str]] = re.compile(r'^([a-zA-Z0-9-+]+)[ \t]*\((\d+:|)(\d+)\.(\d+)\.(\d+)([a-zA-Z0-9+~\.]*)(-|)(\d[a-zA-Z0-9-+~]*|)\)[ \t]*([a-zA-Z-+]+)[ \t]*;(.*)$')
+   if (os.path.isfile(debianChangelogName) and
+       os.path.isfile(debianControlName) and
+       os.path.isfile(debianRulesName)):
+      # Debian Policy 5.6.12: debian_revision contains no hyphens; split at the
+      # last hyphen when present, or parse as a native Debian version otherwise.
+      re_debian_version : Final[re.Pattern[str]] = re.compile(
+         r'^([a-zA-Z0-9.+-]+)[ \t]*\((\d+:|)(\d+)\.(\d+)\.(\d+)'
+         r'(?:([a-zA-Z0-9.+~-]*)-([a-zA-Z0-9.+~]+)|([a-zA-Z0-9.+~]*))\)[ \t]*([a-zA-Z0-9+-]+)[ \t]*;(.*)$'
+      )
       re_debian_itp1    : Final[re.Pattern[str]] = re.compile(r'^ * .*ITP.*Closes: #([0-9]+).*$')
       re_debian_itp2    : Final[re.Pattern[str]] = re.compile(r'^ * .*Closes: #([0-9]+).*ITP.*$')
 
@@ -331,44 +539,43 @@ def readDebianPackagingInformation() -> dict[str,Any]:
       packageInfo['debian_status']            = None
 
       try:
-         debianChangeLogFile         : TextIO           = open(debianChangelogName, 'r', encoding='utf-8')
-         debianChangeLogFileContents : Final[list[str]] = debianChangeLogFile.readlines()
-         n : int = 0
-         for line in debianChangeLogFileContents:
-            n = n + 1
+         debianChangeLogFileContents : Final[list[str]] = readTextFile(debianChangelogName)
+         for n, line in enumerate(debianChangeLogFileContents, start = 1):
             if n == 1:
                match : re.Match[str] | None = re_debian_version.match(line)
                if match is not None:
+                  versionExtra     : str = match.group(6) if (match.group(6) is not None) else (match.group(8) or '')
+                  versionPackaging : str = match.group(7) or ''
+
                   packageInfo['debian_package_name']      = match.group(1)
                   packageInfo['debian_version_prefix']    = match.group(2)
                   packageInfo['debian_version_major']     = int(match.group(3))
                   packageInfo['debian_version_minor']     = int(match.group(4))
                   packageInfo['debian_version_patch']     = int(match.group(5))
-                  packageInfo['debian_version_extra']     = match.group(6)
-                  packageInfo['debian_version_packaging'] = match.group(8)
+                  packageInfo['debian_version_extra']     = versionExtra
+                  packageInfo['debian_version_packaging'] = versionPackaging
                   packageInfo['debian_codename']          = match.group(9)
-                  packageInfo['debian_version_string']    = \
-                     str(packageInfo['debian_version_major']) + '.' + \
-                     str(packageInfo['debian_version_minor']) + '.' + \
-                     str(packageInfo['debian_version_patch']) + packageInfo['debian_version_extra']
+                  packageInfo['debian_version_string']    = (
+                     str(packageInfo['debian_version_major']) + '.' +
+                     str(packageInfo['debian_version_minor']) + '.' +
+                     str(packageInfo['debian_version_patch']) + str(packageInfo['debian_version_extra'])
+                  )
                   packageInfo['debian_urgency'] = 'low'
 
-                  options : list[str] = match.group(9).split(';')
+                  options : list[str] = re.split(r'[;,]', match.group(10))
                   for option in options:
-                     optionSplit : list[str] = option.strip().split('=')
+                     optionSplit : list[str] = option.strip().split('=', 1)
                      if len(optionSplit) == 2:
                         if optionSplit[0].strip() == 'urgency':
                            packageInfo['debian_urgency'] = optionSplit[1].strip()
 
-            elif n > 1:
+            else:
                match = re_debian_itp1.match(line)
                if match is None:
                   match = re_debian_itp2.match(line)
                if match is not None:
-                  # print('ITP: ' + line)
                   packageInfo['debian_itp'] = int(match.group(1))
                   break
-         debianChangeLogFile.close()
 
       except Exception as e:
          sys.stderr.write('ERROR: Unable to read ' + debianChangelogName + ': ' + str(e) + '\n')
@@ -378,21 +585,14 @@ def readDebianPackagingInformation() -> dict[str,Any]:
          sys.stderr.write('ERROR: Cannot find required package versioning details in ' + debianChangelogName + '!\n')
          sys.exit(1)
 
-      # ====== Check whether information is complete ========================
-      if not 'debian_package_name' in packageInfo:
-         sys.stderr.write('ERROR: Cannot find required package versioning details in ' + debianChangelogName + '!\n')
-         sys.exit(1)
-
       # ====== Process control file =========================================
-      re_debian_standards_version : Final[re.Pattern[str]] = re.compile(r'^Standards-Version:[ \t]*([0-9\.]*)[ \t]*$')
+      re_debian_standards_version : Final[re.Pattern[str]] = re.compile(r'^Standards-Version:[ \t]*([0-9.]+)[ \t]*$')
       try:
-         debianControlFile         : TextIO           = open(debianControlName, 'r', encoding='utf-8')
-         debianControlFileContents : Final[list[str]] = debianControlFile.readlines()
+         debianControlFileContents : Final[list[str]] = readTextFile(debianControlName)
          for line in debianControlFileContents:
             match = re_debian_standards_version.match(line)
             if match is not None:
                packageInfo['debian_standards_version'] = match.group(1)
-         debianControlFile.close()
       except Exception as e:
          sys.stderr.write('ERROR: Unable to read ' + debianControlName + ': ' + str(e) + '\n')
          sys.exit(1)
@@ -405,66 +605,91 @@ def readRPMPackagingInformation() -> dict[str,Any]:
 
    # ====== Initialise ======================================================
    packageInfo  : dict[str,Any]    = { }
-   rpmSpecNames : Final[list[str]] = glob.glob('packaging/*.spec')
+   rpmSpecNames : Final[list[str]] = sorted(glob.glob('packaging/*.spec'))
 
    # ====== Obtain package configuration ====================================
    if len(rpmSpecNames) == 1:
-      packageInfo['rpm_spec_name'] = rpmSpecNames[0]
-      packageInfo['rpm_packages']  = [ ]
+      rpmSpecName : Final[str] = rpmSpecNames[0]
+      packageInfo['rpm_spec_name']         = rpmSpecName
+      packageInfo['rpm_packages']          = [ ]
+      packageInfo['rpm_version_packaging'] = None
+      packageInfo['rpm_release_has_dist']  = False
 
-      re_rpm_name    : Final[re.Pattern[str]] = re.compile(r'^(Name:[ \t]*)(\S+)')
-      re_rpm_version : Final[re.Pattern[str]] = re.compile(r'^(Version:[ \t]*)(\d+)\.(\d+)\.(\d+)(.*|)')
-      re_rpm_release : Final[re.Pattern[str]] = re.compile(r'^(Release:[ \t]*)(\d+)')
-      re_rpm_package : Final[re.Pattern[str]] = re.compile(r'^(%package[ \t]+)(-[a-zA-Z]* [^ ]+ )([a-zA-Z0-9+-]+)')
+      re_rpm_name    : Final[re.Pattern[str]] = re.compile(r'^Name:[ \t]*(\S+)')
+      re_rpm_version : Final[re.Pattern[str]] = re.compile(r'^Version:[ \t]*(\d+)\.(\d+)\.(\d+)([^\s#]*)')
+      re_rpm_release : Final[re.Pattern[str]] = re.compile(r'^Release:[ \t]*(\d+)([^\s#]*)')
+      re_rpm_package : Final[re.Pattern[str]] = re.compile(r'^%package\b(.*)$')
+      re_rpm_files   : Final[re.Pattern[str]] = re.compile(r'^%files\b(.*)$')
+
+      rawPackageArgs : list[str] = [ ]
+      rawFilesArgs   : list[str] = [ ]
+
       try:
-         rpmSpecFile         : TextIO           = open(packageInfo['rpm_spec_name'], 'r', encoding='utf-8')
-         rpmSpecFileContents : Final[list[str]] = rpmSpecFile.readlines()
-         packageInfo['rpm_version_packaging'] = None
+         rpmSpecFileContents : Final[list[str]] = readTextFile(rpmSpecName)
          for line in rpmSpecFileContents:
             match : re.Match[str] | None = re_rpm_version.match(line)
             if match is not None:
-               packageInfo['rpm_version_major']  = int(match.group(2))
-               packageInfo['rpm_version_minor']  = int(match.group(3))
-               packageInfo['rpm_version_patch']  = int(match.group(4))
-               packageInfo['rpm_version_extra']  = match.group(5)
-               packageInfo['rpm_version_string'] = \
-                  str(packageInfo['rpm_version_major']) + '.' + \
-                  str(packageInfo['rpm_version_minor']) + '.' + \
-                  str(packageInfo['rpm_version_patch']) + packageInfo['rpm_version_extra']
+               packageInfo['rpm_version_major']  = int(match.group(1))
+               packageInfo['rpm_version_minor']  = int(match.group(2))
+               packageInfo['rpm_version_patch']  = int(match.group(3))
+               packageInfo['rpm_version_extra']  = match.group(4)
+               packageInfo['rpm_version_string'] = (
+                  str(packageInfo['rpm_version_major']) + '.' +
+                  str(packageInfo['rpm_version_minor']) + '.' +
+                  str(packageInfo['rpm_version_patch']) + str(packageInfo['rpm_version_extra'])
+               )
             else:
                match = re_rpm_release.match(line)
                if match is not None:
-                  packageInfo['rpm_version_packaging'] = int(match.group(2))
+                  packageInfo['rpm_version_packaging'] = int(match.group(1))
+                  releaseSuffix : str = match.group(2)
+                  packageInfo['rpm_release_has_dist']  = ('%{?dist}' in releaseSuffix) or ('%{dist}' in releaseSuffix)
                else:
                   match = re_rpm_name.match(line)
                   if match is not None:
-                     packageInfo['rpm_package_name'] = match.group(2)
+                     packageInfo['rpm_package_name'] = match.group(1)
                   else:
                      match = re_rpm_package.match(line)
                      if match is not None:
-                        packageInfo['rpm_packages'].append(
-                           packageInfo['rpm_package_name'] + '-' + \
-                           match.group(2) + '-' + \
-                           packageInfo['rpm_version_string'] + '-' + \
-                           str(packageInfo['rpm_version_packaging']))
-
-         rpmSpecFile.close()
+                        rawPackageArgs.append(match.group(1))
+                     else:
+                        match = re_rpm_files.match(line)
+                        if match is not None:
+                           rawFilesArgs.append(match.group(1))
 
       except Exception as e:
-         sys.stderr.write('ERROR: Unable to read ' + packageInfo['rpm_spec_name'] + ': ' + str(e) + '\n')
+         sys.stderr.write('ERROR: Unable to read ' + rpmSpecName + ': ' + str(e) + '\n')
          sys.exit(1)
 
       # ====== Check whether information is complete ========================
-      if ( (not 'rpm_package_name'      in packageInfo) or
-           (not 'rpm_version_packaging' in packageInfo) or
-           (not 'rpm_version_string'    in packageInfo) ):
-         sys.stderr.write('ERROR: Cannot find required package versioning details in ' + packageInfo['rpm_spec_name'] + '!\n')
+      if (('rpm_package_name' not in packageInfo) or
+          (packageInfo['rpm_version_packaging'] is None) or
+          ('rpm_version_string' not in packageInfo)):
+         sys.stderr.write('ERROR: Cannot find required package versioning details in ' + rpmSpecName + '!\n')
          sys.exit(1)
-      packageInfo['rpm_packages'].append(
-         packageInfo['rpm_package_name'] + '-' +
-         packageInfo['rpm_version_string'] + '-' +
-         str(packageInfo['rpm_version_packaging']))
-      # print(packageInfo['rpm_packages'])
+
+      basePackageName : str       = str(packageInfo['rpm_package_name'])
+      versionString   : str       = str(packageInfo['rpm_version_string'])
+      packagingRev    : str       = str(packageInfo['rpm_version_packaging'])
+      binaryPkgNames  : list[str] = [ ]
+
+      for argsText in rawFilesArgs:
+         pkgTarget : str | None = parseRpmSubpackageTarget(argsText, basePackageName, allowBare = True)
+         if (pkgTarget is not None) and (pkgTarget not in binaryPkgNames):
+            binaryPkgNames.append(pkgTarget)
+
+      if len(binaryPkgNames) == 0:
+         for argsText in rawPackageArgs:
+            pkgTarget = parseRpmSubpackageTarget(argsText, basePackageName, allowBare = False)
+            if (pkgTarget is not None) and (pkgTarget not in binaryPkgNames):
+               binaryPkgNames.append(pkgTarget)
+         if basePackageName not in binaryPkgNames:
+            binaryPkgNames.append(basePackageName)
+
+      packageInfo['rpm_packages'] = [
+         pkgName + '-' + versionString + '-' + packagingRev
+         for pkgName in binaryPkgNames
+      ]
 
    elif len(rpmSpecNames) > 1:
       sys.stderr.write('ERROR: More than one spec file found: ' + str(rpmSpecNames) + '!\n')
@@ -478,35 +703,39 @@ def readFreeBSDPackagingInformation() -> dict[str,Any]:
 
    # ====== Initialise ======================================================
    packageInfo         : dict[str,Any]    = { }
-   port_makefile_names : Final[list[str]] = glob.glob('freebsd/*/Makefile')
+   port_makefile_names : Final[list[str]] = sorted(glob.glob('packaging/freebsd/Makefile'))
 
    # ====== Obtain package configuration ====================================
    if len(port_makefile_names) > 0:
-      packageInfo['port_makefile_name'] = port_makefile_names[0]
-      re_freebsd_version : Final[re.Pattern[str]] = re.compile(r'^(DISTVERSION=[ \t]*)(\d+)\.(\d+)\.(\d+)(.*|)')
+      portMakefileName : Final[str] = port_makefile_names[0]
+      packageInfo['port_makefile_name'] = portMakefileName
+      re_freebsd_distversion : Final[re.Pattern[str]] = re.compile(r'^DISTVERSION=[ \t]*(\d+)\.(\d+)\.(\d+)([^\s#]*)')
+      re_freebsd_portversion : Final[re.Pattern[str]] = re.compile(r'^PORTVERSION=[ \t]*(\d+)\.(\d+)\.(\d+)([^\s#]*)')
       try:
-         freeBSDMakefileFile         : TextIO           = open(packageInfo['port_makefile_name'], 'r', encoding='utf-8')
-         freeBSDMakefileFileContents : Final[list[str]] = freeBSDMakefileFile.readlines()
-         for line in freeBSDMakefileFileContents:
-            match : re.Match[str] | None = re_freebsd_version.match(line)
-            if match is not None:
-               packageInfo['port_version_major']  = int(match.group(2))
-               packageInfo['port_version_minor']  = int(match.group(3))
-               packageInfo['port_version_patch']  = int(match.group(4))
-               packageInfo['port_version_extra']  = match.group(5)
-               packageInfo['port_version_string'] = \
-                  str(packageInfo['port_version_major']) + '.' + \
-                  str(packageInfo['port_version_minor']) + '.' + \
-                  str(packageInfo['port_version_patch']) + packageInfo['port_version_extra']
-         freeBSDMakefileFile.close()
+         freeBSDMakefileFileContents : Final[list[str]] = readTextFile(portMakefileName)
+         for pattern in [ re_freebsd_distversion, re_freebsd_portversion ]:
+            for line in freeBSDMakefileFileContents:
+               match : re.Match[str] | None = pattern.match(line)
+               if match is not None:
+                  packageInfo['port_version_major']  = int(match.group(1))
+                  packageInfo['port_version_minor']  = int(match.group(2))
+                  packageInfo['port_version_patch']  = int(match.group(3))
+                  packageInfo['port_version_extra']  = match.group(4)
+                  packageInfo['port_version_string'] = (
+                     str(packageInfo['port_version_major']) + '.' +
+                     str(packageInfo['port_version_minor']) + '.' +
+                     str(packageInfo['port_version_patch']) + str(packageInfo['port_version_extra'])
+                  )
+            if 'port_version_string' in packageInfo:
+               break
 
       except Exception as e:
-         sys.stderr.write('ERROR: Unable to read ' + packageInfo['port_makefile_name'] + ': ' + str(e) + '\n')
+         sys.stderr.write('ERROR: Unable to read ' + portMakefileName + ': ' + str(e) + '\n')
          sys.exit(1)
 
       # ====== Check whether information is complete ========================
-      if not 'port_version_string' in packageInfo:
-         sys.stderr.write('ERROR: Cannot find required package versioning details in ' + packageInfo['port_makefile_name'] + '!\n')
+      if 'port_version_string' not in packageInfo:
+         sys.stderr.write('ERROR: Cannot find required package versioning details in ' + portMakefileName + '!\n')
          sys.exit(1)
 
    return packageInfo
@@ -516,40 +745,43 @@ def readFreeBSDPackagingInformation() -> dict[str,Any]:
 def readOtherPackagingInformation() -> dict[str,Any]:
 
    # ====== Initialise ======================================================
-   packageInfo : dict[str,Any] = { }
+   packageInfo   : dict[str,Any] = { }
+   otherFileName : str | None    = None
 
    # ====== Obtain package configuration ====================================
-   for otherFileName in [ 'version' ]:
-      if os.path.isfile(otherFileName):
+   for candidate in [ 'version' ]:
+      if os.path.isfile(candidate):
+         otherFileName = candidate
          break
 
-   if os.path.isfile(otherFileName):
+   if otherFileName is not None:
       packageInfo['other_file_name'] = otherFileName
-      re_otherfile_version : Final[re.Pattern[str]] = \
-         re.compile(r'(\S+) (\d).(\d).(\d+)([~+][a-zA-Z0-9\.+]+|)')
+      re_otherfile_version : Final[re.Pattern[str]] = re.compile(
+         r'^(\S+)[ \t]+(\d+)\.(\d+)\.(\d+)([~+][a-zA-Z0-9.+~-]+)?[ \t]*$'
+      )
       try:
-         otherFile         : TextIO               = open(otherFileName, 'r', encoding='utf-8')
-         otherFileContents : Final[list[str]]     = otherFile.readlines()
-         line              : str                  = otherFileContents[0]
-         match             : re.Match[str] | None = re_otherfile_version.match(line)
-         if match is not None:
-            packageInfo['other_package_name']  = match.group(1)
-            packageInfo['other_version_major'] = int(match.group(2))
-            packageInfo['other_version_minor'] = int(match.group(3))
-            packageInfo['other_version_patch'] = int(match.group(4))
-            packageInfo['other_version_extra'] = match.group(5)
-            packageInfo['other_version_string'] = \
-               str(packageInfo['other_version_major']) + '.' + \
-               str(packageInfo['other_version_minor']) + '.' + \
-               str(packageInfo['other_version_patch']) + packageInfo['other_version_extra']
-         otherFile.close()
+         otherFileContents : Final[list[str]] = readTextFile(otherFileName)
+         if len(otherFileContents) > 0:
+            line  : str                  = otherFileContents[0]
+            match : re.Match[str] | None = re_otherfile_version.match(line)
+            if match is not None:
+               packageInfo['other_package_name']   = match.group(1)
+               packageInfo['other_version_major']  = int(match.group(2))
+               packageInfo['other_version_minor']  = int(match.group(3))
+               packageInfo['other_version_patch']  = int(match.group(4))
+               packageInfo['other_version_extra']  = match.group(5) or ''
+               packageInfo['other_version_string'] = (
+                  str(packageInfo['other_version_major']) + '.' +
+                  str(packageInfo['other_version_minor']) + '.' +
+                  str(packageInfo['other_version_patch']) + str(packageInfo['other_version_extra'])
+               )
 
       except Exception as e:
          sys.stderr.write('ERROR: Unable to read ' + otherFileName + ': ' + str(e) + '\n')
          sys.exit(1)
 
       # ====== Check whether information is complete ========================
-      if not 'other_package_name' in packageInfo:
+      if 'other_package_name' not in packageInfo:
          sys.stderr.write('ERROR: Cannot find required package versioning details in ' + otherFileName + '!\n')
          sys.exit(1)
 
@@ -561,40 +793,18 @@ def readPackagingInformation() -> dict[str,Any]:
 
    # ====== Read information from different packaging system files ==========
    packageInfo : dict[str,Any] = readPackagingConfiguration()
-
-   cmakePackageInfo : Final[dict[str,Any]] = readCMakePackagingInformation()
-   if cmakePackageInfo is not None:
-      packageInfo.update(cmakePackageInfo)
-
-   autoconfPackageInfo : Final[dict[str,Any]] = readAutoConfPackagingInformation()
-   if autoconfPackageInfo is not None:
-      packageInfo.update(autoconfPackageInfo)
-
-   debianPackageInfo : Final[dict[str,Any]] = readDebianPackagingInformation()
-   if debianPackageInfo is not None:
-      packageInfo.update(debianPackageInfo)
-
-   rpmPackageInfo : Final[dict[str,Any]] = readRPMPackagingInformation()
-   if rpmPackageInfo is not None:
-      packageInfo.update(rpmPackageInfo)
-
-   freeBSDPackageInfo : Final[dict[str,Any]] = readFreeBSDPackagingInformation()
-   if freeBSDPackageInfo is not None:
-      packageInfo.update(freeBSDPackageInfo)
-
-   otherPackageInfo : Final[dict[str,Any]] = readOtherPackagingInformation()
-   if otherPackageInfo is not None:
-      packageInfo.update(otherPackageInfo)
-
+   packageInfo.update(readCMakePackagingInformation())
+   packageInfo.update(readAutoConfPackagingInformation())
+   packageInfo.update(readDebianPackagingInformation())
+   packageInfo.update(readRPMPackagingInformation())
+   packageInfo.update(readFreeBSDPackagingInformation())
+   packageInfo.update(readOtherPackagingInformation())
 
    # ====== Obtain master packaging information =============================
-   for system in Systems:
-      systemPrefix : str = system[0]
+   for systemPrefix, systemName, _ in Systems:
       if hasPackagingFor(packageInfo, systemPrefix):
-         systemName       : str = system[1]
-         systemConfigFile : str = system[2]
          sys.stdout.write('Using master versioning from ' + systemName + '.\n')
-         for entry in [ 'package_name', 'version_string',  'version_major',  'version_minor',  'version_patch',  'version_extra' ]:
+         for entry in [ 'package_name', 'version_string', 'version_major', 'version_minor', 'version_patch', 'version_extra' ]:
             assert systemPrefix + '_' + entry in packageInfo
             packageInfo['master_' + entry] = packageInfo[systemPrefix + '_' + entry]
          break
@@ -602,22 +812,23 @@ def readPackagingInformation() -> dict[str,Any]:
       sys.stderr.write('ERROR: Unable to obtain master packaging information!\n')
       sys.exit(1)
 
-
    # ====== Check master packaging information ==============================
-   for system in Systems:
-      systemPrefix = system[0]
+   for systemPrefix, systemName, systemConfigFile in Systems:
       if hasPackagingFor(packageInfo, systemPrefix):
-         systemName       = system[1]
-         systemConfigFile = system[2]
-         sys.stdout.write(('Version from ' + systemName + ': ').ljust(32, ' ') + \
-                          packageInfo[systemPrefix + '_version_string'] + \
-                          ' (from ' + packageInfo[systemConfigFile] + ')\n')
-         if packageInfo[systemPrefix + '_version_string'] != packageInfo['master_version_string']:
-            sys.stderr.write('ERROR: ' + systemName + ' version ' + \
-                             packageInfo[systemPrefix + '_version_string'] + ' does not match master version ' + \
-                             packageInfo['master_version_string'] + '!\n')
+         systemVer : str = str(packageInfo[systemPrefix + '_version_string'])
+         masterVer : str = str(packageInfo['master_version_string'])
+         sys.stdout.write(
+            ('Version from ' + systemName + ': ').ljust(32, ' ') +
+            systemVer +
+            ' (from ' + str(packageInfo[systemConfigFile]) + ')\n'
+         )
+         if systemVer != masterVer:
+            sys.stderr.write(
+               'ERROR: ' + systemName + ' version ' +
+               systemVer + ' does not match master version ' +
+               masterVer + '!\n'
+            )
             sys.exit(1)
-
 
    # ====== Look for source tarball =========================================
    sourcePackageInfo : dict[str,Any] | None = findSourceTarball(packageInfo)
@@ -635,29 +846,34 @@ def findSourceTarball(packageInfo : dict[str,Any],
    sourceInfo : dict[str,Any] = { }
 
    # ====== Obtain package configuration ====================================
-   tarballPattern : Final[str] = \
-      packageInfo['master_package_name'] + '-' + \
-      packageInfo['master_version_string'] + '.tar.*'
+   tarballPattern : Final[str] = (
+      str(packageInfo['master_package_name']) + '-' +
+      str(packageInfo['master_version_string']) + '.tar.*'
+   )
    if not quiet:
       sys.stdout.write('Looking for tarball ' + tarballPattern + ' ... ')
-   tarballs : Final[list[str]] = \
+      sys.stdout.flush()
+   tarballs : Final[list[str]] = sorted(
       glob.glob(tarballPattern)   # NOTE: This will also find .tar.xz.asc, etc.!
+   )
    for tarball in tarballs:
-      extension = os.path.splitext(tarball)[1][1:]
+      extension : str = os.path.splitext(tarball)[1][1:]
       if extension in TarballFormats:
          sourceInfo['source_tarball_name']   = tarball
          sourceInfo['source_tarball_format'] = extension
 
          # ====== Check for signature file ==================================
-         signature = sourceInfo['source_tarball_name'] + '.asc'
+         signature : str = tarball + '.asc'
          if os.path.isfile(signature):
             sourceInfo['source_tarball_signature'] = signature
 
          if not quiet:
-            sys.stdout.write('Found ' + sourceInfo['source_tarball_name'] + \
-                           ' (format is ' + sourceInfo['source_tarball_format'] + ', signature in ')
+            sys.stdout.write(
+               'Found ' + tarball +
+               ' (format is ' + extension + ', signature in '
+            )
             if 'source_tarball_signature' in sourceInfo:
-               sys.stdout.write(sourceInfo['source_tarball_signature'] + ').\n')
+               sys.stdout.write(str(sourceInfo['source_tarball_signature']) + ').\n')
             else:
                sys.stdout.write('MISSING!).\n')
 
@@ -672,9 +888,7 @@ def findSourceTarball(packageInfo : dict[str,Any],
 # ###### Check whether specific packaging information is available ##########
 def hasPackagingFor(packageInfo : dict[str,Any],
                     variant     : str) -> bool:
-   if variant + '_version_string' in packageInfo:
-      return True
-   return False
+   return (variant + '_version_string') in packageInfo
 
 
 
@@ -685,7 +899,7 @@ def hasPackagingFor(packageInfo : dict[str,Any],
 
 # ###### Show package information ###########################################
 def showInformation(packageInfo : dict[str,Any]) -> None:
-   pprint.pprint(packageInfo, indent=1)
+   pprint.pprint(packageInfo, indent = 1)
 
 
 # ###### Make source tarball ################################################
@@ -696,63 +910,81 @@ def makeSourceTarball(packageInfo        : dict[str,Any],
    printSection('Creating source tarball')
 
    # ====== Make source tarball =============================================
+   sourcePackageInfo : dict[str,Any] | None
    if 'source_tarball_name' in packageInfo:
       sourcePackageInfo = findSourceTarball(packageInfo, quiet = True)
       if sourcePackageInfo is None:
          sys.stderr.write('ERROR: Unable to find source tarball!\n')
          return False
-      assert sourcePackageInfo is not None
-      sys.stdout.write('Tarball is already there: ' + sourcePackageInfo['source_tarball_name'] + \
-                       ' (format is ' + sourcePackageInfo['source_tarball_format'] + ')\n')
+      sys.stdout.write(
+         'Tarball is already there: ' + str(sourcePackageInfo['source_tarball_name']) +
+         ' (format is ' + str(sourcePackageInfo['source_tarball_format']) + ')\n'
+      )
    else:
-      print(packageInfo['packaging_make_dist'])
-      result = os.system(packageInfo['packaging_make_dist'])
-      if result != 0:
+      makeDistCommand : str = str(packageInfo['packaging_make_dist'])
+      print(makeDistCommand)
+      distResult : subprocess.CompletedProcess[bytes] = subprocess.run(
+         makeDistCommand,
+         shell = True,
+         check = False
+      )
+      if distResult.returncode != 0:
          sys.stderr.write('ERROR: Unable to create source tarball!\n')
          return False
-      sourcePackageInfo = findSourceTarball(packageInfo, quiet=(not skipPackageSigning))
+      sourcePackageInfo = findSourceTarball(packageInfo, quiet = True)
       if sourcePackageInfo is None:
          sys.stderr.write('ERROR: Unable to find source tarball!\n')
          return False
-      assert sourcePackageInfo is not None
       # The source tarball is new, i.e. an existing signature is obsolete and
-      # must be deleted.
+      # must be deleted before reporting or signing.
       try:
-         os.unlink(sourcePackageInfo['source_tarball_name'] + '.asc')
+         os.unlink(str(sourcePackageInfo['source_tarball_name']) + '.asc')
       except FileNotFoundError:
          pass
+      sourcePackageInfo.pop('source_tarball_signature', None)
+      if skipPackageSigning:
+         sourcePackageInfo = findSourceTarball(packageInfo, quiet = False)
+         if sourcePackageInfo is None:
+            sys.stderr.write('ERROR: Unable to find source tarball!\n')
+            return False
 
-   if summaryFile is not None:
-      summaryFile.write('sourceTarballFile: ' + os.path.abspath(sourcePackageInfo['source_tarball_name']) + '\n')
+   tarballName : str = str(sourcePackageInfo['source_tarball_name'])
+   writeSummaryEntry(summaryFile, 'sourceTarballFile: ' + os.path.abspath(tarballName) + '\n')
 
    # ====== Sign tarball ====================================================
-   if skipPackageSigning == False:
+   if not skipPackageSigning:
       if 'source_tarball_signature' in sourcePackageInfo:
-         sys.stdout.write('Signature is already there: ' + sourcePackageInfo['source_tarball_signature'] + '\n')
-
+         sys.stdout.write('Signature is already there: ' + str(sourcePackageInfo['source_tarball_signature']) + '\n')
       else:
-         result = os.system('gpg --sign --armor --detach-sign ' + \
-                           sourcePackageInfo['source_tarball_name'])
-         if result != 0:
+         gpgSignCommand : list[str]  = [ 'gpg', '--sign', '--armor', '--detach-sign' ]
+         maintainerKey  : str | None = packageInfo.get('packaging_maintainer_key')
+         if (maintainerKey is not None) and (maintainerKey != ''):
+            gpgSignCommand.extend([ '-u', maintainerKey ])
+         gpgSignCommand.append(tarballName)
+         signResult : subprocess.CompletedProcess[bytes] = subprocess.run(
+            gpgSignCommand,
+            check = False
+         )
+         if signResult.returncode != 0:
             sys.stderr.write('ERROR: Unable to sign source tarball!\n')
             return False
          sourcePackageInfo = findSourceTarball(packageInfo)
-         if ( (sourcePackageInfo is None) or
-            (not 'source_tarball_name' in sourcePackageInfo) ):
+         if (sourcePackageInfo is None) or ('source_tarball_signature' not in sourcePackageInfo):
             sys.stderr.write('ERROR: Unable to find signature of source tarball!\n')
-         assert sourcePackageInfo is not None
+            return False
 
-      result = os.system('gpg --verify ' + \
-                            sourcePackageInfo['source_tarball_signature'] + ' ' + \
-                            sourcePackageInfo['source_tarball_name'])
-      if result == 0:
+      signatureName : str = str(sourcePackageInfo['source_tarball_signature'])
+      verifyResult  : subprocess.CompletedProcess[bytes] = subprocess.run(
+         [ 'gpg', '--verify', signatureName, tarballName ],
+         check = False
+      )
+      if verifyResult.returncode == 0:
          sys.stderr.write('Signature verified.\n')
       else:
          sys.stderr.write('ERROR: Bad signature! Something is wrong!\n')
          return False
 
-      if summaryFile is not None:
-         summaryFile.write('sourceTarballSignatureFile: ' + os.path.abspath(sourcePackageInfo['source_tarball_signature']) + '\n')
+      writeSummaryEntry(summaryFile, 'sourceTarballSignatureFile: ' + os.path.abspath(signatureName) + '\n')
 
    packageInfo.update(sourcePackageInfo)
    return True
@@ -762,131 +994,121 @@ def makeSourceTarball(packageInfo        : dict[str,Any],
 def modifyDebianVersionPackaging(packageInfo : dict[str,Any],
                                  codename    : str) -> str:
    assert DebianCodenames is not None
+   currentPackaging : str  = str(packageInfo['debian_version_packaging'])
+   hasUbuntuPpaTag  : bool = re.search(r'(ubuntu|ppa)[0-9]+$', currentPackaging) is not None
 
    # ------- Debian ------------------------------------------------------
    if codename in DebianCodenames:
       # Update codename and package versioning:
-      # Drop Ubuntu packaging version:
-      if codename == 'unstable':
-         newSuffix : str = ''
-      else:
-         newSuffix = '~' + codename + '1'
-      newDebianVersionPackaging : str = re.sub(r'(ubuntu|ppa|)[0-9]+$', newSuffix,
-                                           packageInfo['debian_version_packaging'])
+      # Drop Ubuntu/PPA packaging version if present:
+      newSuffix : str = '' if codename in ('unstable', 'experimental') else ('~' + codename + '1')
+      if hasUbuntuPpaTag:
+         return re.sub(r'~?(ubuntu|ppa)[0-9]+$', newSuffix, currentPackaging)
+      return currentPackaging + newSuffix
 
    # ------- Ubuntu ------------------------------------------------------
-   else:
-      # Update codename and package versioning:
-      # Drop Ubuntu packaging version:
-      newDebianVersionPackaging = re.sub(r'[0-9]+$', '~' + codename + '1',
-                                         packageInfo['debian_version_packaging'])
-
-   return newDebianVersionPackaging
+   if hasUbuntuPpaTag:
+      return re.sub(r'[0-9]+$', '~' + codename + '1', currentPackaging)
+   return currentPackaging + '~' + codename + '1'
 
 
 # ###### Get Debian/Ubuntu codenames ########################################
 def getDistributionCodenames(distribution : str = 'debian') -> list[str]:
-
-   if distribution == 'debian':
-      distroInfo : str = 'debian-distro-info'
-   else:
-      distroInfo = 'ubuntu-distro-info'
+   distroInfo : str = 'debian-distro-info' if distribution == 'debian' else 'ubuntu-distro-info'
    try:
-      process : subprocess.Popen[str] = \
-         subprocess.Popen([ distroInfo, '--all'],
-                          stdout=subprocess.PIPE, universal_newlines=True)
-      assert process is not None
-      assert process.stdout is not None
-      result : Final[list[str]] = process.stdout.readlines()
+      completed : subprocess.CompletedProcess[str] = subprocess.run(
+         [ distroInfo, '--all' ],
+         capture_output = True,
+         text           = True,
+         check          = True
+      )
    except Exception as e:
-      sys.stderr.write('ERROR: Unable to obtain Debian codenames: ' + str(e) + '\n')
+      sys.stderr.write('ERROR: Unable to obtain ' + distribution + ' codenames: ' + str(e) + '\n')
       sys.exit(1)
 
-   codenames : list[str] = [ codename.strip() for codename in result ]
+   baseCodenames : list[str] = [ line.strip() for line in completed.stdout.splitlines() if line.strip() ]
+   codenames     : set[str]  = set(baseCodenames)
    if distribution == 'debian':
-      codenames += [ 'unstable', 'testing', 'stable', 'oldstable' ]
-      codenames += [ codename.strip() + '-backports'        for codename in result]
-      codenames += [ codename.strip() + '-backports-sloppy' for codename in result]
-   codenames = sorted(codenames)
+      codenames.update([ 'unstable', 'experimental', 'testing', 'stable', 'oldstable' ])
+      codenames.update([ name + '-backports'        for name in baseCodenames ])
+      codenames.update([ name + '-backports-sloppy' for name in baseCodenames ])
 
-   # pprint.pprint(codenames, indent=1)
-   return codenames
+   return sorted(codenames)
 
 
 # ###### Get Debian default architecture ####################################
 def getDebianDefaultArchitecture() -> str:
    try:
-      process : subprocess.Popen[str] = \
-         subprocess.Popen([ 'dpkg', '--print-architecture'],
-                          stdout=subprocess.PIPE, universal_newlines=True)
-      assert process is not None
-      assert process.stdout is not None
-      result : Final[str] = process.stdout.readlines()[0].strip()
+      completed : subprocess.CompletedProcess[str] = subprocess.run(
+         [ 'dpkg', '--print-architecture' ],
+         capture_output = True,
+         text           = True,
+         check          = True
+      )
+      result : str = completed.stdout.strip()
+      if not result:
+         raise RuntimeError('Empty output from dpkg --print-architecture')
+      return result
    except Exception as e:
       sys.stderr.write('ERROR: Unable to obtain Debian default architecture: ' + str(e) + '\n')
       sys.exit(1)
-   return result
 
 
 # ###### Get name of Debian DSC file name ###################################
 def getDebianDscName(packageInfo            : dict[str,Any],
                      debianVersionPackaging : str | None = None) -> str:
-
    if debianVersionPackaging is None:
-      debianVersionPackaging = packageInfo['debian_version_packaging']
-   assert debianVersionPackaging is not None
-   dscFileName : Final[str] = \
-      str(packageInfo['debian_package_name']) + '_' + \
-      str(packageInfo['debian_version_string']) + '-' + \
-      debianVersionPackaging + '.dsc'
-   return dscFileName
+      debianVersionPackaging = str(packageInfo['debian_version_packaging'])
+   revPart : str = ('-' + debianVersionPackaging) if debianVersionPackaging != '' else ''
+   return (
+      str(packageInfo['debian_package_name']) + '_' +
+      str(packageInfo['debian_version_string']) +
+      revPart + '.dsc'
+   )
 
 
 # ###### Get name of Debian source buildinfo name ###########################
 def getDebianBuildinfoName(packageInfo            : dict[str,Any],
                            debianVersionPackaging : str | None = None,
                            architecture           : str = 'source') -> str:
-
    if debianVersionPackaging is None:
-      debianVersionPackaging = packageInfo['debian_version_packaging']
-   assert debianVersionPackaging is not None
-   sourceBuildInfoFileName : Final[str] = \
-      str(packageInfo['debian_package_name']) + '_' + \
-      str(packageInfo['debian_version_string']) + '-' + \
-      debianVersionPackaging + '_' +  \
+      debianVersionPackaging = str(packageInfo['debian_version_packaging'])
+   revPart : str = ('-' + debianVersionPackaging) if debianVersionPackaging != '' else ''
+   return (
+      str(packageInfo['debian_package_name']) + '_' +
+      str(packageInfo['debian_version_string']) +
+      revPart + '_' +
       architecture + '.buildinfo'
-   return sourceBuildInfoFileName
+   )
 
 
-# ###### Get name of Debian source buildinfo name ###########################
+# ###### Get name of Debian changes file name ###############################
 def getDebianChangesName(packageInfo            : dict[str,Any],
                          debianVersionPackaging : str | None = None,
                          architecture           : str = 'source') -> str:
-
    if debianVersionPackaging is None:
-      debianVersionPackaging = packageInfo['debian_version_packaging']
-   assert debianVersionPackaging is not None
-   changesFileName : Final[str] = \
-      str(packageInfo['debian_package_name']) + '_' + \
-      str(packageInfo['debian_version_string']) + '-' + \
-      debianVersionPackaging + '_' + \
+      debianVersionPackaging = str(packageInfo['debian_version_packaging'])
+   revPart : str = ('-' + debianVersionPackaging) if debianVersionPackaging != '' else ''
+   return (
+      str(packageInfo['debian_package_name']) + '_' +
+      str(packageInfo['debian_version_string']) +
+      revPart + '_' +
       architecture + '.changes'
-   return changesFileName
+   )
 
 
 # ###### Get name of Debian control tarball name ############################
 def getDebianControlTarballName(packageInfo            : dict[str,Any],
-                                debianVersionPackaging : str | None = None) -> str:
-
+                                debianVersionPackaging : str | None = None,
+                                extension              : str = 'xz') -> str:
    if debianVersionPackaging is None:
-      debianVersionPackaging = packageInfo['debian_version_packaging']
-   assert debianVersionPackaging is not None
-   controlTarballFileName  : Final[str] =\
-      str(packageInfo['debian_package_name']) + '_' + \
-      str(packageInfo['debian_version_string']) + '-' + \
-      debianVersionPackaging + '.debian.tar.' + \
-      'xz'   # FIXME: Check packageInfo['source_tarball_format'] with ".tar.gz" package!
-   return controlTarballFileName
+      debianVersionPackaging = str(packageInfo['debian_version_packaging'])
+   revPart : str = ('-' + debianVersionPackaging) if debianVersionPackaging != '' else ''
+   return (
+      str(packageInfo['debian_package_name']) + '_' +
+      str(packageInfo['debian_version_string']) +
+      revPart + '.debian.tar.' + extension
+   )
 
 
 # ###### Fetch Debian changelog file ########################################
@@ -895,63 +1117,72 @@ def fetchDebianChangelogAndControl(packageInfo : dict[str,Any],
    if not hasPackagingFor(packageInfo, 'debian'):
       sys.stderr.write('ERROR: Cannot find required Debian packaging information!\n')
       sys.exit(1)
-   packageName = packageInfo['debian_package_name']
+   packageName : str = str(packageInfo['debian_package_name'])
+   poolPrefix  : str = packageName[0:4] if (packageName.startswith('lib') and len(packageName) >= 4) else packageName[0:1]
 
    # ====== Set download directory URL ======================================
    assert DebianCodenames is not None
    downloadDirectoryURL : str
    if codename in DebianCodenames:
-      # Debian:
-      downloadDirectoryURL = \
-         'https://ftp.debian.org/debian/pool/main/' + \
-            packageName[0:1] + '/' + packageName + '/'
+      downloadDirectoryURL = (
+         'https://ftp.debian.org/debian/pool/main/' +
+         poolPrefix + '/' + packageName + '/'
+      )
    else:
-      # Ubuntu:
-      downloadDirectoryURL = \
-         'https://archive.ubuntu.com/ubuntu/pool/universe/' + \
-            packageName[0:1] + '/' + packageName + '/'
+      downloadDirectoryURL = (
+         'https://archive.ubuntu.com/ubuntu/pool/universe/' +
+         poolPrefix + '/' + packageName + '/'
+      )
 
    # ====== Get package status ==============================================
-   maxTrials            : Final[int] = 50
-   avgWaitingTime       : Final[int] = 15
-   re_debian_tarball    : Final[re.Pattern[str]] = \
-      re.compile(r'(<tr>.*)(<a href=")(' + packageName + r')(_)([0-9+~\.a-z]+)(-)([0-9+~\.a-z]+)(\.debian\.tar\.[a-zA-Z0-9]+)(")')
-   httpHeders : Final[dict[str,str]] = {
-      'User-Agent': 'Build-Tool/0.4.0 (AmigaOS; MC680x0)',
+   maxTrials         : Final[int]             = 50
+   avgWaitingTime    : Final[int]             = 15
+   re_debian_tarball : Final[re.Pattern[str]] = re.compile(
+      r'<a href="' + re.escape(packageName) + r'_([0-9A-Za-z.+~-]+)-([0-9A-Za-z.+~]+)(\.debian\.tar\.[a-zA-Z0-9]+)"'
+   )
+   httpHeaders : Final[dict[str,str]] = {
+      'User-Agent': 'Build-Tool/@PROJECT_VERSION_MAJOR@.@PROJECT_VERSION_MINOR@.@PROJECT_VERSION_PATCH@ (AmigaOS; MC680x0)',
       'Accept':     '*/*'
    }
 
+   versions : list[tuple[str, str, str]] = [ ]
    for trial in range(0, maxTrials):
       if trial > 0:
          sys.stderr.write('\n')
-      sys.stderr.write('Looking for package status on ' + downloadDirectoryURL +
-                     ' (trial ' + str(trial + 1) + '/' + str(maxTrials) + ') ... ')
+      sys.stderr.write(
+         'Looking for package status on ' + downloadDirectoryURL +
+         ' (trial ' + str(trial + 1) + '/' + str(maxTrials) + ') ... '
+      )
       sys.stderr.flush()
 
       versions = [ ]
       try:
-         statusPageRequest : urllib.request.Request   = urllib.request.Request(downloadDirectoryURL,
-                                                                               headers = httpHeders)
-         statusPage        : http.client.HTTPResponse = urllib.request.urlopen(statusPageRequest)
-
-         for statusPageLine in statusPage:
-            line  : str                  = statusPageLine.decode('utf-8')
-            match : re.Match[str] | None = re_debian_tarball.match(line)
-            if match is not None:
-               # Break the version into Python-compatible segments:
-               version = ( packaging.version.parse(match.group(5).replace('~', '+')),
-                           packaging.version.parse(re.sub(r'(\d)([a-zA-Z])', r'\1+\2', match.group(7))),
-                           match.group(5) + match.group(6) + match.group(7) + match.group(8) )
-               versions.append(version)
-
-         statusPage.close()
+         statusPageRequest : urllib.request.Request = urllib.request.Request(
+            downloadDirectoryURL,
+            headers = httpHeaders
+         )
+         with urllib.request.urlopen(statusPageRequest, timeout = 30) as statusPage:
+            for statusPageLine in statusPage:
+               line  : str                  = statusPageLine.decode('utf-8', errors = 'replace')
+               match : re.Match[str] | None = re_debian_tarball.search(line)
+               if match is not None:
+                  versions.append((
+                     match.group(1),
+                     match.group(2),
+                     match.group(1) + '-' + match.group(2) + match.group(3)
+                  ))
          break
 
       except urllib.error.HTTPError as e:
          sys.stderr.write('not found (HTTP ' + str(e.code) + ') ... ')
+         sys.stderr.flush()
          if e.code == 404:
-            # Not found -> done!
             break
+         if trial + 1 < maxTrials:
+            time.sleep(random.uniform(0, 2 * avgWaitingTime))
+      except urllib.error.URLError as e:
+         sys.stderr.write('network error (' + str(e.reason) + ') ... ')
+         sys.stderr.flush()
          if trial + 1 < maxTrials:
             time.sleep(random.uniform(0, 2 * avgWaitingTime))
 
@@ -960,73 +1191,79 @@ def fetchDebianChangelogAndControl(packageInfo : dict[str,Any],
       return ( None, None )
 
    # ====== Obtain latest version ===========================================
-   versions = sorted(versions, reverse = True)
+   versions.sort(key = functools.cmp_to_key(_compareDebianArchiveTuples), reverse = True)
    debianVersion  : Final[str] = versions[0][2]
    debianArchive  : Final[str] = packageName + '_' + debianVersion
    archiveFileURL : Final[str] = downloadDirectoryURL + debianArchive
    sys.stderr.write('latest version is ' + debianVersion + '\n')
 
-   # ====== Determine necessary compression option =============================
-   debianArchiveFormat  = debianArchive[len(debianArchive) - 2 : len(debianArchive)]
-   tarCompressionOption = TarOptions[debianArchiveFormat]
+   # ====== Determine necessary compression option ==========================
+   debianArchiveFormat : str = os.path.splitext(debianArchive)[1].lstrip('.')
+   if debianArchiveFormat not in TarOptions:
+      sys.stderr.write('ERROR: Unsupported Debian control archive format "' + debianArchiveFormat + '"!\n')
+      sys.exit(1)
+   tarCompressionOption : str = TarOptions[debianArchiveFormat]
 
-   # ====== Fetch debian archive ===============================================
-   sys.stderr.write('Looking for \"debian\" archive at ' + archiveFileURL + ' ... ')
+   # ====== Fetch debian archive ============================================
+   sys.stderr.write('Looking for "debian" archive at ' + archiveFileURL + ' ... ')
    sys.stderr.flush()
 
-   result : tuple[list[str] | None,list[str] | None] = ( None, None )
+   result : tuple[list[str] | None, list[str] | None] = ( None, None )
+   fd, tempArchivePath = tempfile.mkstemp(prefix = 'build-tool-', suffix = '.' + debianArchiveFormat)
    try:
-      archiveFileRequest : urllib.request.Request   = urllib.request.Request(archiveFileURL,
-                                                                             headers = httpHeders)
-      archiveFile        : http.client.HTTPResponse = urllib.request.urlopen(archiveFileRequest)
-      debianArchiveFile  : tempfile._TemporaryFileWrapper[bytes] = \
-         tempfile.NamedTemporaryFile(delete = False)
-
-      shutil.copyfileobj(archiveFile, debianArchiveFile)
-      debianArchiveFile.close()
-      archiveFile.close()
+      archiveFileRequest : urllib.request.Request = urllib.request.Request(
+         archiveFileURL,
+         headers = httpHeaders
+      )
+      with urllib.request.urlopen(archiveFileRequest, timeout = 60) as archiveFile:
+         with os.fdopen(fd, 'wb') as debianArchiveFile:
+            fd = -1
+            shutil.copyfileobj(archiveFile, debianArchiveFile)
       sys.stderr.write('found!\n')
 
       # ====== Extract changelog and control ================================
-      debianChangelog : list[str] = [ ]
-      debianControl   : list[str] = [ ]
       try:
-         # ------ Extract debian/changelog ----------------------------------
-         process : subprocess.Popen[str] = \
-            subprocess.Popen([ 'tar', 'x' + tarCompressionOption + 'fO', debianArchiveFile.name, 'debian/changelog'],
-                             stdout=subprocess.PIPE, universal_newlines=True)
-         if ( (process is not None) and (process.stdout is not None) ):
-            debianChangelog = process.stdout.readlines()
-
-         # ------ Extract debian/control ------------------------------------
-         process = \
-            subprocess.Popen([ 'tar', 'x' + tarCompressionOption + 'fO', debianArchiveFile.name, 'debian/control'],
-                             stdout=subprocess.PIPE, universal_newlines=True)
-         if ( (process is not None) and (process.stdout is not None) ):
-            debianControl = process.stdout.readlines()
-
-         os.unlink(debianArchiveFile.name)
-         result = ( debianChangelog, debianControl )
-
+         changelogCompleted : subprocess.CompletedProcess[str] = subprocess.run(
+            [ 'tar', 'x' + tarCompressionOption + 'fO', tempArchivePath, 'debian/changelog' ],
+            capture_output = True,
+            text           = True,
+            check          = True
+         )
+         controlCompleted : subprocess.CompletedProcess[str] = subprocess.run(
+            [ 'tar', 'x' + tarCompressionOption + 'fO', tempArchivePath, 'debian/control' ],
+            capture_output = True,
+            text           = True,
+            check          = True
+         )
+         result = (
+            changelogCompleted.stdout.splitlines(keepends = True),
+            controlCompleted.stdout.splitlines(keepends = True),
+         )
       except Exception as e:
-         sys.stderr.write('ERROR: Failed to extract debian/changelog from ' + debianArchiveFile.name + ': ' + str(e) + '\n')
+         sys.stderr.write('ERROR: Failed to extract debian/changelog or debian/control from ' + tempArchivePath + ': ' + str(e) + '\n')
          sys.exit(1)
 
    except urllib.error.HTTPError as e:
       sys.stderr.write('not found (HTTP ' + str(e.code) + ')!\n')
+   except urllib.error.URLError as e:
+      sys.stderr.write('network error (' + str(e.reason) + ')!\n')
+   finally:
+      if fd >= 0:
+         os.close(fd)
+      if os.path.exists(tempArchivePath):
+         os.unlink(tempArchivePath)
 
    return result
 
 
 # ###### Filter Debian changelog ############################################
 # Filter Debian changelog: obtain entries until ITP entry.
-def filterDebianChangelog(changeLogContents : list[str]) -> list[str]:
+def filterDebianChangelog(changeLogContents : Sequence[str]) -> list[str]:
 
-   re_begin_of_entry  : Final[re.Pattern[str]] = re.compile(r'^[a-zA-Z].*$')
-   re_end_of_entry    : Final[re.Pattern[str]] = re.compile(r'^ --.*$')
-   re_empty           : Final[re.Pattern[str]] = re.compile(r'^$')
-   re_item            : Final[re.Pattern[str]] = re.compile(r'^ *')
-   re_item_is_itp     : Final[re.Pattern[str]] = re.compile(r'^(.*Closes:.*ITP.*|.*ITP.*Closes:.*)$')
+   re_begin_of_entry : Final[re.Pattern[str]] = re.compile(r'^[a-zA-Z].*$')
+   re_end_of_entry   : Final[re.Pattern[str]] = re.compile(r'^ --.*$')
+   re_item           : Final[re.Pattern[str]] = re.compile(r'^ *')
+   re_item_is_itp    : Final[re.Pattern[str]] = re.compile(r'^(.*Closes:.*ITP.*|.*ITP.*Closes:.*)$')
 
    resultingChangelog : list[str] = [ ]
    entries            : int       = 0
@@ -1039,10 +1276,7 @@ def filterDebianChangelog(changeLogContents : list[str]) -> list[str]:
       # ====== Begin of entry ===============================================
       if entryContentLines == 0:
          if re_begin_of_entry.match(line):
-            if entries == 0:
-               entryContent = line
-            else:
-               entryContent = '\n' + line
+            entryContent      = line if entries == 0 else ('\n' + line)
             entryContentLines = 1
 
       # ====== Within entry =================================================
@@ -1061,10 +1295,8 @@ def filterDebianChangelog(changeLogContents : list[str]) -> list[str]:
                # Special case: The ITP package for Debian must only contain the
                #               ITP entry with ITP item and nothing else!
                else:
-                  splittedITPEntry = entryContent.splitlines()
-                  i = 0
-                  for itpLine in splittedITPEntry:
-                     i = i + 1
+                  splittedITPEntry : list[str] = entryContent.splitlines()
+                  for i, itpLine in enumerate(splittedITPEntry, start = 1):
                      if (i <= 2) or (i >= len(splittedITPEntry) - 1):
                         resultingChangelog.append(itpLine + '\n')
                      elif re_item_is_itp.match(itpLine) is not None:
@@ -1092,11 +1324,11 @@ def filterDebianChangelog(changeLogContents : list[str]) -> list[str]:
 # 1. Import old entries from distributor's changelog
 # 2a. Get all newer entries from PPA changelog
 # 2b. Merge newer entries into a single entry
-def mergeDebianChangelogs(ppaChangelogContents         : list[str],
-                          distributorChangelogContents : list[str]) -> list[str]:
+def mergeDebianChangelogs(ppaChangelogContents         : Sequence[str],
+                          distributorChangelogContents : Sequence[str]) -> list[str]:
 
    # ====== Merge changelogs ================================================
-   re_entry_header : Final[re.Pattern[str]] = re.compile(r'^([a-zA-Z0-9-]+ \([0-9a-zA-Z\.~+]+-)')
+   re_entry_header : Final[re.Pattern[str]] = re.compile(r'^([a-zA-Z0-9.+-]+ \([0-9a-zA-Z.:~+-]+-)')
    re_entry_footer : Final[re.Pattern[str]] = re.compile(r'^ -- .*')
    re_empty        : Final[re.Pattern[str]] = re.compile(r'^\S*$')
 
@@ -1107,18 +1339,17 @@ def mergeDebianChangelogs(ppaChangelogContents         : list[str],
    ]
 
    # ------ Get latest entry from distribution changelog --------------------
-   latestDistributionEntry : str                  = distributorChangelogContents[0]
-   match                   : re.Match[str] | None = re_entry_header.match(latestDistributionEntry)
+   latestDistributionLine : str                  = distributorChangelogContents[0]
+   match                  : re.Match[str] | None = re_entry_header.match(latestDistributionLine)
    if match is None:
       sys.stderr.write('ERROR: Bad distributor changelog header!\n')
-      sys.stderr.write('First distributor entry: "' + latestDistributionEntry.strip() + '"\n')
+      sys.stderr.write('First distributor entry: "' + latestDistributionLine.strip() + '"\n')
       sys.exit(1)
-   latestDistributionEntry = match.group(1)
+   latestDistributionEntry : str = match.group(1)
 
    # ------ Join all new entries from PPA changelog -------------------------
    resultingChangelogContents        : list[str]  = [ ]
    entries                           : int        = 0
-   insideEntry                       : bool       = False
    foundLatestDistributionEntryInPPA : bool       = False
    firstFooter                       : str | None = None
 
@@ -1142,27 +1373,25 @@ def mergeDebianChangelogs(ppaChangelogContents         : list[str],
          continue
 
       # ------ Empty line ---------------------------------------------------
-      match = re_empty.match(line)
-      if match is not None:
+      if re_empty.match(line) is not None:
          continue
 
       # ------ End of an entry ----------------------------------------------
-      match = re_entry_footer.match(line)
-      if match is not None:
+      if re_entry_footer.match(line) is not None:
          if entries == 1:
             firstFooter = line
          continue
 
       # ------ Topics -------------------------------------------------------
-      skip = False
+      skip : bool = False
       for topic in topics:
-         match = topic['regexp'].match(line)
-         if match is not None:
-            topic['count'] = topic['count'] + 1
-            if topic['count'] > topic['max']:
+         topicRegex : re.Pattern[str] = topic['regexp']
+         if topicRegex.match(line) is not None:
+            topic['count'] = int(topic['count']) + 1
+            if int(topic['count']) > int(topic['max']):
                skip = True
                break
-      if skip == True:
+      if skip:
          continue
 
       # ------ Add line to output -------------------------------------------
@@ -1174,15 +1403,13 @@ def mergeDebianChangelogs(ppaChangelogContents         : list[str],
       sys.stderr.write('ERROR: Unexpected line: ' + line + '!\n')
       sys.exit(1)
 
-
    if entries > 0:
       resultingChangelogContents.append('\n')
    if firstFooter is not None:
       resultingChangelogContents.append(firstFooter)
 
-   if foundLatestDistributionEntryInPPA == False:
-      # Distributor changelog is equal to PPA changelog?
-      if ppaChangelogContents[0] != latestDistributionEntry:
+   if not foundLatestDistributionEntryInPPA:
+      if ppaChangelogContents[0] != distributorChangelogContents[0]:
          sys.stderr.write('ERROR: Did not find the latest distribution entry in the PPA changelog!\n')
          sys.stderr.write('Latest distributor entry: "' + latestDistributionEntry.strip() + '"\n')
          sys.stderr.write('First PPA entry:          "' + ppaChangelogContents[0].strip() + '"\n')
@@ -1192,12 +1419,7 @@ def mergeDebianChangelogs(ppaChangelogContents         : list[str],
       resultingChangelogContents.append(line)
    resultingChangelogContents[0] = ppaChangelogContents[0]
 
-   # for line in resultingChangelogContents:
-   #    sys.stdout.write(line)
-   # sys.exit(2)
-
    return resultingChangelogContents
-
 
 
 # ###### Make Debian source package #########################################
@@ -1207,116 +1429,104 @@ def makeSourceDeb(packageInfo        : dict[str,Any],
                   summaryFile        : TextIO | None) -> bool:
 
    assert DebianCodenames is not None
+   if not hasPackagingFor(packageInfo, 'debian'):
+      sys.stderr.write('ERROR: Cannot find required Debian packaging information!\n')
+      return False
 
    # ====== Make sure that the source tarball is available ==================
-   if makeSourceTarball(packageInfo, skipPackageSigning, summaryFile) == False:
+   if not makeSourceTarball(packageInfo, skipPackageSigning, summaryFile):
       return False
    if len(codenames) == 0:
-      codenames = [ packageInfo['debian_codename'] ]
-
+      codenames = [ str(packageInfo['debian_codename']) ]
 
    # ====== Build for each distribution codename ============================
-   changesFiles : dict[str,str]     = { }
-   dscFiles     : dict[str,str]     = { }
+   changesFiles : dict[str,str]         = { }
+   dscFiles     : dict[str,str]         = { }
    re_launchpad : Final[re.Pattern[str]] = re.compile(r'^.*\(LP: #[0-9]+')
    re_dhcompat  : Final[re.Pattern[str]] = re.compile(r'^(Build-Depends:[ \t]*|[ \t]*)(debhelper-compat \(= [0-9]+\))(.*)$')
-   re_parallel  : Final[re.Pattern[str]] = re.compile(r' --parallel')
-   re_vcs       : Final[re.Pattern[str]] = re.compile(r'^(Vcs-[a-zA-Z]+)(:[ t]*)(.*)$')
+   re_vcs       : Final[re.Pattern[str]] = re.compile(r'^(Vcs-[a-zA-Z]+)(:[ \t]*)(.*)$')
 
    printSection('Creating source Debian packages')
 
+   debianPkgName : Final[str] = str(packageInfo['debian_package_name'])
+   debianVerStr  : Final[str] = str(packageInfo['debian_version_string'])
+   debianPkgRev  : Final[str] = str(packageInfo['debian_version_packaging'])
+   tarballFmt    : Final[str] = str(packageInfo['source_tarball_format'])
+
    # Make sure to have the original packages with their Debian names:
-   originalTarball   : Final[str] = packageInfo['debian_package_name'] + '_' + \
-                                       packageInfo['debian_version_string'] + '.orig.tar.' + \
-                                       packageInfo['source_tarball_format']
+   originalTarball   : Final[str] = debianPkgName + '_' + debianVerStr + '.orig.tar.' + tarballFmt
    originalSignature : Final[str] = originalTarball + '.asc'
-   try:
-      os.link(packageInfo['source_tarball_name'], originalTarball)
-   except FileExistsError:
-      pass
-   if skipPackageSigning == False:
-      try:
-         os.link(packageInfo['source_tarball_signature'], originalSignature)
-      except FileExistsError:
-         pass
+   linkOrCopyFile(str(packageInfo['source_tarball_name']), originalTarball)
+   if not skipPackageSigning:
+      linkOrCopyFile(str(packageInfo['source_tarball_signature']), originalSignature)
 
-   defaultArchitecture : Final[str] = getDebianDefaultArchitecture()
    for codename in codenames:
-      updatedDebhelperVersion : int = 0
-
       printSubsection('Creating source Debian package for ' + codename)
 
       # ====== Prepare work directory =======================================
-      workdir : str = '/tmp/packaging-' + \
-         codename + '-' + \
-         packageInfo['debian_package_name'] + '-' + \
-         packageInfo['debian_version_string'] + '-' + \
-         packageInfo['debian_version_packaging']
+      revLabel : str = ('-' + debianPkgRev) if debianPkgRev != '' else ''
+      workdir  : str = (
+         '/tmp/packaging-' +
+         codename + '-' +
+         debianPkgName + '-' +
+         debianVerStr +
+         revLabel
+      )
       sys.stdout.write('Preparing work directory ' + workdir + ' ...\n')
 
       shutil.rmtree(workdir, ignore_errors = True)
       os.makedirs(workdir, exist_ok = True)
 
-      # !!! Using *symlink* below! !!!
-      # shutil.copyfile(originalTarball, workdir + '/' + originalTarball)
-      # if skipPackageSigning == False:
-          #shutil.copyfile(originalSignature, workdir + '/' + originalSignature)
-      os.symlink(os.path.abspath(packageInfo['source_tarball_name']), workdir + '/' + originalTarball)
-      if skipPackageSigning == False:
-         os.symlink(os.path.abspath(packageInfo['source_tarball_signature']), workdir + '/' + originalSignature)
-
+      os.symlink(os.path.abspath(str(packageInfo['source_tarball_name'])), workdir + '/' + originalTarball)
+      if not skipPackageSigning:
+         os.symlink(os.path.abspath(str(packageInfo['source_tarball_signature'])), workdir + '/' + originalSignature)
 
       # ====== Unpack the sources ===========================================
-      compressionOption : str = TarOptions[packageInfo['source_tarball_format']]
+      compressionOption : str = TarOptions[tarballFmt]
       try:
          subprocess.run([ 'tar', 'x' + compressionOption + 'f', originalTarball ], cwd = workdir, check = True)
       except Exception as e:
          sys.stderr.write('ERROR: Unable to uncompress upstream source tarball ' + originalTarball + ': ' + str(e) + '\n')
          sys.exit(1)
 
-      upstreamSourceDir : str = workdir + '/' + packageInfo['debian_package_name'] + '-' + packageInfo['debian_version_string']
+      upstreamSourceDir : str = workdir + '/' + debianPkgName + '-' + debianVerStr
       if not os.path.isdir(upstreamSourceDir):
-         # Sources not found in expected directory!
-         sys.stderr.write('ERROR: Sources are not in the expected directory ' + upstreamSourceDir + '!\n')
-         # Check for package-*/debian/.. as new path:
-         found = glob.glob(workdir + '/' + packageInfo['debian_package_name'] + '-*/debian/..')
+         sys.stderr.write('WARNING: Sources are not in the expected directory ' + upstreamSourceDir + '!\n')
+         found : list[str] = glob.glob(workdir + '/' + debianPkgName + '-*/debian/..')
          if len(found) == 1:
-            # Found -> set new upstream source path
-            sys.stderr.write('WARNING: Sources are not in the expected directory ' + upstreamSourceDir)
             upstreamSourceDir = os.path.realpath(found[0])
-            sys.stderr.write(' => using ' + upstreamSourceDir + '!\n')
+            sys.stderr.write('WARNING: Using ' + upstreamSourceDir + ' instead!\n')
          else:
-            # Not found -> abort with error.
             sys.stderr.write('ERROR: Sources are not in the expected directory ' + upstreamSourceDir + '!\n')
             sys.exit(1)
 
-
       # ====== Adapt packaging ==============================================
-      changeLogContents       : list[str] = readTextFile(packageInfo['debian_changelog_name'])
-      controlContents         : list[str] = readTextFile(packageInfo['debian_control_name'])
-      rulesContents           : list[str] = readTextFile(packageInfo['debian_rules_name'])
-      upstreamControlContents : list[str] | None = None
+      changeLogContents : list[str] = readTextFile(str(packageInfo['debian_changelog_name']))
+      controlContents   : list[str] = readTextFile(str(packageInfo['debian_control_name']))
+      rulesContents     : list[str] = readTextFile(str(packageInfo['debian_rules_name']))
 
       newDebianVersionPackaging : str = modifyDebianVersionPackaging(packageInfo, codename)
-      sys.stdout.write('Modifying packaging version from ' + \
-                       packageInfo['debian_version_packaging'] + \
-                       ' to ' + newDebianVersionPackaging + '!\n')
-
+      sys.stdout.write(
+         'Modifying packaging version from ' +
+         debianPkgRev +
+         ' to ' + newDebianVersionPackaging + '!\n'
+      )
 
       # ====== Update changelog =============================================
-      changeLogContents[0] = \
-         packageInfo['debian_package_name'] + \
-         ' (' + packageInfo['debian_version_prefix'] + packageInfo['debian_version_string'] + '-' + newDebianVersionPackaging + ') ' + \
-         codename + '; ' + \
-         'urgency=' + packageInfo['debian_urgency'] + \
+      changelogRevPart : str = ('-' + newDebianVersionPackaging) if newDebianVersionPackaging != '' else ''
+      changeLogContents[0] = (
+         debianPkgName +
+         ' (' + str(packageInfo['debian_version_prefix']) + debianVerStr + changelogRevPart + ') ' +
+         codename + '; ' +
+         'urgency=' + str(packageInfo['debian_urgency']) +
          '\n'
+      )
       sys.stdout.write('Updating changelog header: ' + changeLogContents[0])
 
       # ------- Debian ------------------------------------------------------
       if codename in DebianCodenames:
          # Remove Launchpad entries:
-         changeLogContents = \
-            [ line for line in changeLogContents if not re_launchpad.match(line) ]
+         changeLogContents = [ line for line in changeLogContents if not re_launchpad.match(line) ]
 
          # ------ Fetch distributor's latest changelog and control file -----
          distributorChangelogContents, distributorControlContents = \
@@ -1324,110 +1534,82 @@ def makeSourceDeb(packageInfo        : dict[str,Any],
 
          # ------ Update debian/changelog -----------------------------------
          if distributorChangelogContents is not None:
-            # Merge new entries from changelog into a single entry, and append
-            # the distributor's changelog with the rest:
-            changeLogContents = \
-               mergeDebianChangelogs(changeLogContents, distributorChangelogContents)
+            changeLogContents = mergeDebianChangelogs(changeLogContents, distributorChangelogContents)
 
          changeLogContents = filterDebianChangelog(changeLogContents)
 
          # ------ Update debian/control -------------------------------------
+         distributorVcs : dict[str, str] = { }
          if distributorControlContents is not None:
-            # Find Vcs-* defined by distributor:
-            vcsGit     : str | None = None
-            vcsBrowser : str | None = None
             for line in distributorControlContents:
                match : re.Match[str] | None = re_vcs.match(line)
-               if match:
-                  if match.group(1) == 'Vcs-Git':
-                     vcsGit = match.group(3)
-                  elif match.group(1) == 'Vcs-Browser':
-                     vcsBrowser = match.group(3)
+               if match is not None:
+                  distributorVcs[match.group(1)] = match.group(3)
 
-            # Replace Vcs-* with versions from distributor:
-            if ( (vcsGit is not None) or (vcsBrowser is not None) ):
-               for i in range(0, len(controlContents)):
-                  match = re_vcs.match(controlContents[i])
-                  if match:
-                     if vcsGit is not None:
-                        controlContents[i] = re.sub(r'^Vcs-Git:.*$', 'Vcs-Git: ' + vcsGit, controlContents[i])
-                     if vcsBrowser is not None:
-                        controlContents[i] = re.sub(r'^Vcs-Browser:.*$', 'Vcs-Browser: ' + vcsBrowser, controlContents[i])
+         updatedControlContents : list[str] = [ ]
+         for line in controlContents:
+            match = re_vcs.match(line)
+            if match is not None:
+               vcsKey : str = match.group(1)
+               if vcsKey in distributorVcs:
+                  updatedControlContents.append(vcsKey + ': ' + distributorVcs[vcsKey] + '\n')
             else:
-               # No distributor Vcs-* fields -> remove them!
-               controlContents = \
-                  [ line for line in controlContents if not re_vcs.match(line) ]
-         else:
-            controlContents = \
-               [ line for line in controlContents if not re_vcs.match(line) ]
+               updatedControlContents.append(line)
+         controlContents = updatedControlContents
 
       # ------- Ubuntu ------------------------------------------------------
       else:
          # ------ Translate Debian debhelper configuration to Ubuntu --------
-         # Debian insists on the latest version of Debhelper,
-         # Ubuntu in older versions does not provide the up-to-date Debhelper.
-         # => Translate to older Debhelper versions, if necessary.
          if codename in DebhelperCompatFixes:
             dhcompatVersion : int = DebhelperCompatFixes[codename]
             for i in range(0, len(controlContents)):
                match = re_dhcompat.match(controlContents[i])
-               if match:
-                  controlContents[i] = match.group(1) +  \
-                                         'debhelper (>= ' + str(dhcompatVersion) + ')' + \
-                                          match.group(3) + '\n'
+               if match is not None:
+                  controlContents[i] = (
+                     match.group(1) +
+                     'debhelper (>= ' + str(dhcompatVersion) + ')' +
+                     match.group(3) + '\n'
+                  )
 
-                  # Write debian/compat file:
                   writeTextFile(upstreamSourceDir + '/debian/compat', [ str(dhcompatVersion) + '\n' ])
 
-                  # Replace "${DEB_HOST_MULTIARCH}" -> "*" in *.install:
-                  installFiles : list[str] = glob.glob(upstreamSourceDir + '/debian/*.install')
+                  installFiles : list[str] = sorted(glob.glob(upstreamSourceDir + '/debian/*.install'))
                   if len(installFiles) > 0:
-                     sedCommand = [ 'sed', '-e', 's#${DEB_HOST_MULTIARCH}#*#', '-i' ] + installFiles
+                     sedCommand : list[str] = [ 'sed', '-e', 's#${DEB_HOST_MULTIARCH}#*#', '-i' ] + installFiles
                      try:
-                        subprocess.run(sedCommand, check=True)
+                        subprocess.run(sedCommand, check = True)
                      except Exception as e:
-                        sys.stderr.write('ERROR: PBuilder run failed: ' + str(e) + '\n')
+                        sys.stderr.write('ERROR: Updating multiarch paths in *.install failed: ' + str(e) + '\n')
                         sys.exit(1)
-
-                  updatedDebhelperVersion = dhcompatVersion
                   break
 
-
-      # ====== Clean up empty lines =========================================
+      # ====== Write updated packaging files ================================
       writeTextFile(upstreamSourceDir + '/debian/changelog', changeLogContents)
       writeTextFile(upstreamSourceDir + '/debian/control',   controlContents)
       writeTextFile(upstreamSourceDir + '/debian/rules',     rulesContents)
 
-      # print(upstreamSourceDir + '/debian/changelog')
-      # print(upstreamSourceDir + '/debian/control')
-      # sys.exit(2)
-
       sys.stdout.write('Updated Debian changelog:\n')
-      showDiff(packageInfo['debian_changelog_name'], upstreamSourceDir + '/debian/changelog')
+      showDiff(str(packageInfo['debian_changelog_name']), upstreamSourceDir + '/debian/changelog')
       sys.stdout.write('Updated Debian control:\n')
-      showDiff(packageInfo['debian_control_name'], upstreamSourceDir + '/debian/control')
+      showDiff(str(packageInfo['debian_control_name']), upstreamSourceDir + '/debian/control')
       sys.stdout.write('Updated Debian rules:\n')
-      showDiff(packageInfo['debian_rules_name'], upstreamSourceDir + '/debian/rules')
-
+      showDiff(str(packageInfo['debian_rules_name']), upstreamSourceDir + '/debian/rules')
 
       # ====== Build source Debian package ==================================
-      if skipPackageSigning == False:
-         # Build source package including signature:
-         if packageInfo['packaging_maintainer_key'] is None:
-            sys.stderr.write('ERROR: No MAINTAINER_KEY in ' + packageInfo['packaging_config_name'] + '\n')
+      debuild : list[str]
+      if not skipPackageSigning:
+         maintainerKey : str | None = packageInfo['packaging_maintainer_key']
+         if maintainerKey is None:
+            sys.stderr.write('ERROR: No MAINTAINER_KEY in ' + str(packageInfo['packaging_config_name']) + '\n')
             sys.exit(1)
-         debuild = [ 'debuild', '--no-check-builddeps', '-sa', '-S', '-k' + packageInfo['packaging_maintainer_key'], '-i' ]
+         debuild = [ 'debuild', '--no-check-builddeps', '-sa', '-S', '-k' + maintainerKey, '-i' ]
       else:
-         # Build source package without signature:
          debuild = [ 'debuild', '--no-check-builddeps', '-us', '-uc', '-S', '-i' ]
-      if updatedDebhelperVersion != 0:
-         debuild.append('--no-check-builddeps')
       try:
          subprocess.run(debuild, cwd = upstreamSourceDir, check = True)
       except Exception as e:
          sys.stderr.write('ERROR: Debuild run failed: ' + str(e) + '\n')
          sys.exit(1)
-
 
       # ====== Check results ================================================
       sys.stdout.write('Checking results:\n')
@@ -1435,6 +1617,14 @@ def makeSourceDeb(packageInfo        : dict[str,Any],
       buildinfoName      : str = getDebianBuildinfoName(packageInfo,      newDebianVersionPackaging)
       changesName        : str = getDebianChangesName(packageInfo,        newDebianVersionPackaging)
       controlTarballName : str = getDebianControlTarballName(packageInfo, newDebianVersionPackaging)
+
+      if not os.path.isfile(workdir + '/' + controlTarballName):
+         for altExt in TarballFormats:
+            candidateTarball : str = getDebianControlTarballName(packageInfo, newDebianVersionPackaging, altExt)
+            if os.path.isfile(workdir + '/' + candidateTarball):
+               controlTarballName = candidateTarball
+               break
+
       if os.path.isfile(workdir + '/' + dscFileName):
          sys.stdout.write('* DSC file is ' + dscFileName + '.\n')
          dscFiles[codename] = dscFileName
@@ -1460,48 +1650,39 @@ def makeSourceDeb(packageInfo        : dict[str,Any],
          sys.exit(1)
 
       # Copy results to main directory.
-      # NOTE: The original tarball and signature are already there (symlinked)!
-      for fileName in [ dscFileName, buildinfoName, changesName, controlTarballName ] :
+      for fileName in [ dscFileName, buildinfoName, changesName, controlTarballName ]:
          shutil.copyfile(workdir + '/' + fileName, fileName)
 
       # ====== Add files to summary =========================================
-      if summaryFile is not None:
-         summaryFile.write('debSourceDscFile: '            + workdir + '/' + dscFileName        + ' ' + codename + '\n')
-         summaryFile.write('debSourceBuildinfoFile: '      + workdir + '/' + buildinfoName      + ' ' + codename + '\n')
-         summaryFile.write('debSourceChangesFile: '        + workdir + '/' + changesName        + ' ' + codename + '\n')
-         summaryFile.write('debSourceControlTarballFile: ' + workdir + '/' + controlTarballName + ' ' + codename + '\n')
+      writeSummaryEntry(summaryFile, 'debSourceDscFile: '            + workdir + '/' + dscFileName        + ' ' + codename + '\n')
+      writeSummaryEntry(summaryFile, 'debSourceBuildinfoFile: '      + workdir + '/' + buildinfoName      + ' ' + codename + '\n')
+      writeSummaryEntry(summaryFile, 'debSourceChangesFile: '        + workdir + '/' + changesName        + ' ' + codename + '\n')
+      writeSummaryEntry(summaryFile, 'debSourceControlTarballFile: ' + workdir + '/' + controlTarballName + ' ' + codename + '\n')
 
    # ====== Print overview ==================================================
    printSection('Debian source package overview')
 
    sys.stdout.write('\x1b[34mUpload to PPA:\x1b[0m\n')
    for codename in sorted(changesFiles.keys()):
-      if codename in DebianCodenames:
-         ppa = 'mentors'
-      else:
-         ppa = 'ppa'
+      ppa : str = 'mentors' if codename in DebianCodenames else 'ppa'
       sys.stdout.write('\x1b[34m   dput ' + ppa + ' ' + changesFiles[codename] + '\x1b[0m\n')
    sys.stdout.write('\n')
 
+   buildArchitecture : Final[str] = getDebianDefaultArchitecture()
    sys.stdout.write('\x1b[34mBuild Test Commands:\x1b[0m\n')
    for codename in sorted(dscFiles.keys()):
+      buildSystem    : str = 'debian' if codename in DebianCodenames else 'ubuntu'
+      lintianProfile : str = buildSystem
+      basetgz        : str = '/var/cache/pbuilder/' + buildSystem + '-' + codename + '-' + buildArchitecture + '-base.tgz'
 
-      buildArchitecture = getDebianDefaultArchitecture()
-      buildDistribution = codename
-      if codename in DebianCodenames:
-         buildSystem    = 'debian'
-         lintianProfile = 'debian'
-      else:
-         buildSystem    = 'ubuntu'
-         lintianProfile = 'ubuntu'
-      basetgz = '/var/cache/pbuilder/' + buildSystem + '-' + codename + '-' + buildArchitecture + '-base.tgz'
-
-      sys.stdout.write('\x1b[34m   ' + \
-                       'sudo pbuilder build --basetgz ' + basetgz + ' ' + \
-                       dscFiles[codename] + ' && ' + \
-                       'lintian -iIEv --profile ' + lintianProfile + '  --pedantic ' + \
-                        '/var/cache/pbuilder/result/*/' +  changesFiles[codename] + \
-                       '\x1b[0m\n')
+      sys.stdout.write(
+         '\x1b[34m   ' +
+         'sudo pbuilder build --basetgz ' + basetgz + ' ' +
+         dscFiles[codename] + ' && ' +
+         'lintian -iIEv --profile ' + lintianProfile + ' --pedantic ' +
+         '/var/cache/pbuilder/result/*/' + changesFiles[codename] +
+         '\x1b[0m\n'
+      )
    sys.stdout.write('\n')
 
    return True
@@ -1516,120 +1697,130 @@ def buildDeb(packageInfo        : dict[str,Any],
              twice              : bool) -> bool:
 
    assert DebianCodenames is not None
+   if not hasPackagingFor(packageInfo, 'debian'):
+      sys.stderr.write('ERROR: Cannot find required Debian packaging information!\n')
+      return False
 
    # ====== Build for each distribution codename ============================
    printSection('Creating binary Debian packages')
 
    if len(codenames) == 0:
-      codenames = [ packageInfo['debian_codename'] ]
+      codenames = [ str(packageInfo['debian_codename']) ]
    if len(architectures) == 0:
       architectures = [ getDebianDefaultArchitecture() ]
+
    for codename in codenames:
 
-      # ====== Make sure that the source Debian files are available ============
-      makeSourceDeb(packageInfo, [ codename ], skipPackageSigning, summaryFile)
+      # ====== Make sure that the source Debian files are available =========
+      if not makeSourceDeb(packageInfo, [ codename ], skipPackageSigning, summaryFile):
+         return False
 
       for buildArchitecture in architectures:
-         newDebianVersionPackaging = modifyDebianVersionPackaging(packageInfo, codename)
+         newDebianVersionPackaging : str = modifyDebianVersionPackaging(packageInfo, codename)
 
          printSubsection('Creating binary Debian package for ' + codename + '/' + buildArchitecture)
 
-         dscFileName = getDebianDscName(packageInfo, newDebianVersionPackaging)
+         dscFileName : str = getDebianDscName(packageInfo, newDebianVersionPackaging)
          if not os.path.isfile(dscFileName):
             sys.stderr.write('ERROR: DSC file ' + dscFileName + ' does not exist!\n')
             sys.exit(1)
 
-         buildDistribution : str = codename
-         if codename in DebianCodenames:
-            buildSystem    : str = 'debian'
-            lintianProfile : str = 'debian'
-         else:
-            buildSystem    = 'ubuntu'
-            lintianProfile = 'ubuntu'
-         basetgz : str = '/var/cache/pbuilder/' + buildSystem + '-' + codename + '-' + buildArchitecture + '-base.tgz'
+         buildSystem    : str = 'debian' if codename in DebianCodenames else 'ubuntu'
+         lintianProfile : str = buildSystem
+         basetgz        : str = '/var/cache/pbuilder/' + buildSystem + '-' + codename + '-' + buildArchitecture + '-base.tgz'
          if not os.path.isfile(basetgz):
             sys.stderr.write('ERROR: Base tgz ' + basetgz + ' for pbuilder is not available!\nCheck pbuilder installation and configuration!\n')
             sys.exit(1)
          buildlog : str = 'build-' + buildSystem + '-' + codename + '-' + buildArchitecture + '.log'
 
          # ====== Run pbuilder ==============================================
-         pbuilderCommand : list[str] = [ 'sudo',
-                                            'OS='   + buildSystem,
-                                            'ARCH=' + buildArchitecture,
-                                            'DIST=' + codename,
-                                         'pbuilder',
-                                            'build',
-                                            '--basetgz', basetgz,
-                                            '--logfile', buildlog ]
+         pbuilderCommand : list[str] = [
+            'sudo',
+            'OS='   + buildSystem,
+            'ARCH=' + buildArchitecture,
+            'DIST=' + codename,
+            'pbuilder',
+            'build',
+            '--basetgz', basetgz,
+            '--logfile', buildlog,
+         ]
          if twice:
             pbuilderCommand.append('--twice')
          pbuilderCommand.append(dscFileName)
          print(pbuilderCommand)
          try:
-            subprocess.run(pbuilderCommand, check=True)
+            subprocess.run(pbuilderCommand, check = True)
          except Exception as e:
             sys.stderr.write('ERROR: PBuilder run failed: ' + str(e) + '\n')
             sys.exit(1)
 
          # ====== Check for changes file ====================================
-         changesFileName : str = getDebianChangesName(packageInfo,
-                                                      newDebianVersionPackaging,
-                                                      buildArchitecture)
+         changesFileName : str = getDebianChangesName(
+            packageInfo,
+            newDebianVersionPackaging,
+            buildArchitecture
+         )
          changesFileGlobs : list[str] = [
             '/var/cache/pbuilder/result/' + buildSystem + '-' + codename + '-' + buildArchitecture + '/' + changesFileName,
             '/var/cache/pbuilder/result/' + changesFileName,
             '/var/cache/pbuilder/result/*/' + changesFileName
          ]
+         foundChangesFiles : list[str] = [ ]
          for changesFileGlob in changesFileGlobs:
-            foundChangesFiles : list[str] = glob.glob(changesFileGlob)
+            foundChangesFiles = glob.glob(changesFileGlob)
             if len(foundChangesFiles) != 0:
                break
          if len(foundChangesFiles) < 1:
             sys.stderr.write('ERROR: Unable to locate the changes file!\n')
-            sys.stderr.write('Search locations for changes file: ' + str(changesFileGlobs) + '!')
+            sys.stderr.write('Search locations for changes file: ' + str(changesFileGlobs) + '!\n')
             sys.exit(1)
          elif len(foundChangesFiles) > 1:
             sys.stderr.write('ERROR: Multiple changes files have been found! PBuilder configuration problem?\n')
             sys.stderr.write('Found changes files: ' + str(foundChangesFiles) + '\n')
             sys.exit(1)
 
-         # ====== Run BLHC ==================================================
-         # FIXME: BLHC < 0.14 does not properly handle D_FORTIFY_SOURCE=3!
+         # ====== Run BLHC (informational) ==================================
          if shutil.which('blhc') is not None:
-            blhcCommand : str = 'blhc ' + buildlog + ' | grep -v "^CPPFLAGS missing (-D_FORTIFY_SOURCE=2).*-D_FORTIFY_SOURCE=3.*"  | grep -v "^NONVERBOSE BUILD:"'
+            blhcCommand : str = (
+               'blhc ' + shlex.quote(buildlog) +
+               ' | grep -v "^CPPFLAGS missing (-D_FORTIFY_SOURCE=2).*-D_FORTIFY_SOURCE=3.*"'
+               ' | grep -v "^NONVERBOSE BUILD:"'
+            )
             printSubsection('Running BLHC')
             print('=> ' + blhcCommand)
             try:
-               subprocess.run(blhcCommand, check=False, shell=True)
+               subprocess.run(blhcCommand, check = False, shell = True)
             except Exception as e:
                sys.stderr.write('ERROR: BLHC run failed: ' + str(e) + '\n')
                sys.exit(1)
          else:
             sys.stderr.write('NOTE: BLHC is not installed -> checks skipped!\n')
 
-         # ====== Run Lintian ===============================================
+         # ====== Run Lintian (informational) ===============================
          if shutil.which('lintian') is not None:
-            lintianCommand : str = 'lintian -v -i -I -E --pedantic' + \
-                                   ' --profile ' + lintianProfile + \
-                                   ' --suppress-tags malformed-deb-archive,bad-distribution-in-changes-file' + \
-                                   ' ' + foundChangesFiles[0]
+            lintianArgs : list[str] = [
+               'lintian', '-v', '-i', '-I', '-E', '--pedantic',
+               '--profile', lintianProfile,
+               '--suppress-tags', 'malformed-deb-archive,bad-distribution-in-changes-file',
+               foundChangesFiles[0],
+            ]
             printSubsection('Running Lintian')
-            print('=> ' + lintianCommand)
+            print('=> ' + ' '.join(shlex.quote(arg) for arg in lintianArgs))
             try:
-               subprocess.run(lintianCommand, check=False, shell=True)
+               subprocess.run(lintianArgs, check = False)
             except Exception as e:
                sys.stderr.write('ERROR: Lintian run failed: ' + str(e) + '\n')
                sys.exit(1)
          else:
             sys.stderr.write('NOTE: Lintian is not installed -> checks skipped!\n')
 
-         # ====== Run LRC ===================================================
+         # ====== Run LRC (informational) ===================================
          if shutil.which('lrc') is not None:
-            lrcCommand : str = 'lrc -t'
+            lrcArgs : list[str] = [ 'lrc', '-t' ]
             printSubsection('Running LRC')
-            print('=> ' + lrcCommand)
+            print('=> ' + ' '.join(lrcArgs))
             try:
-               subprocess.run(lrcCommand, check=False, shell=True)
+               subprocess.run(lrcArgs, check = False)
             except Exception as e:
                sys.stderr.write('ERROR: LRC run failed: ' + str(e) + '\n')
                sys.exit(1)
@@ -1637,10 +1828,27 @@ def buildDeb(packageInfo        : dict[str,Any],
             sys.stderr.write('NOTE: LRC is not installed -> checks skipped!\n')
 
          # ====== Add Changes file to summary ===============================
-         if summaryFile is not None:
-            summaryFile.write('debBuildChangesFile: ' + foundChangesFiles[0] + ' ' + codename + ' ' + buildArchitecture + '\n')
+         writeSummaryEntry(summaryFile, 'debBuildChangesFile: ' + foundChangesFiles[0] + ' ' + codename + ' ' + buildArchitecture + '\n')
 
    return True
+
+
+# ###### Locate SRPM file in ~/rpmbuild/SRPMS ###############################
+def locateSrpmFile(rpmbuildDir : str, packageInfo : dict[str,Any]) -> str | None:
+   basePrefix : str = (
+      rpmbuildDir + '/SRPMS/' +
+      str(packageInfo['rpm_package_name']) + '-' +
+      str(packageInfo['rpm_version_string']) + '-' +
+      str(packageInfo['rpm_version_packaging'])
+   )
+   exactPath : str = basePrefix + '.src.rpm'
+   if os.path.isfile(exactPath):
+      return exactPath
+   if bool(packageInfo.get('rpm_release_has_dist', False)):
+      matches : list[str] = sorted(glob.glob(basePrefix + '.*.src.rpm'))
+      if len(matches) == 1:
+         return matches[0]
+   return None
 
 
 # ###### Make SRPM source package ###########################################
@@ -1648,42 +1856,53 @@ def makeSourceRPM(packageInfo        : dict[str,Any],
                   skipPackageSigning : bool,
                   summaryFile        : TextIO | None) -> bool:
 
+   if not hasPackagingFor(packageInfo, 'rpm'):
+      sys.stderr.write('ERROR: Cannot find required RPM spec packaging information!\n')
+      return False
+
    # ====== Make sure that the source tarball is available ==================
-   if makeSourceTarball(packageInfo, skipPackageSigning, summaryFile) == False:
+   if not makeSourceTarball(packageInfo, skipPackageSigning, summaryFile):
       return False
 
    printSection('Creating SRPM source packages')
 
    # ====== Initialise RPM build directories ================================
-   homeDir     : Final[str | None] = os.environ.get('HOME')
-   assert homeDir is not None
-   rpmbuildDir : Final[str]        = os.path.join(homeDir, 'rpmbuild')
+   homeDir : str = os.path.expanduser('~')
+   if not homeDir or homeDir == '~':
+      sys.stderr.write('ERROR: Unable to determine HOME directory!\n')
+      return False
+   rpmbuildDir : Final[str] = os.path.join(homeDir, 'rpmbuild')
    for subdir in [ 'BUILD', 'BUILDROOT', 'RPMS', 'SOURCES', 'SPECS', 'SRPMS' ]:
       os.makedirs(rpmbuildDir + '/' + subdir, exist_ok = True)
 
    # ====== Copy source tarball =============================================
-   if skipPackageSigning == False:
-      result = os.system('gpg --verify ' + \
-                        packageInfo['source_tarball_signature'] + ' ' + \
-                        packageInfo['source_tarball_name'])
-      if result == 0:
+   tarballName : str = str(packageInfo['source_tarball_name'])
+   if not skipPackageSigning:
+      signatureName : str = str(packageInfo['source_tarball_signature'])
+      verifyResult  : subprocess.CompletedProcess[bytes] = subprocess.run(
+         [ 'gpg', '--verify', signatureName, tarballName ],
+         check = False
+      )
+      if verifyResult.returncode == 0:
          sys.stderr.write('Signature verified.\n')
       else:
          sys.stderr.write('ERROR: Bad signature! Something is wrong!\n')
          return False
 
+   targetSourcePath : str = rpmbuildDir + '/SOURCES/' + tarballName
    try:
-      os.unlink(rpmbuildDir + '/SOURCES/' + packageInfo['source_tarball_name'])
+      os.unlink(targetSourcePath)
    except FileNotFoundError:
       pass
-   shutil.copyfile(os.path.abspath(packageInfo['source_tarball_name']),
-                   rpmbuildDir + '/SOURCES/' + packageInfo['source_tarball_name'])
+   shutil.copyfile(os.path.abspath(tarballName), targetSourcePath)
 
-   rpmSpecNames : Final[list[str]] = glob.glob('packaging/*.spec')
+   rpmSpecNames : Final[list[str]] = sorted(glob.glob('packaging/*.spec'))
    if len(rpmSpecNames) == 1:
       packageInfo['rpm_spec_name'] = rpmSpecNames[0]
-      shutil.copyfile(packageInfo['rpm_spec_name'],
-                      rpmbuildDir + '/SPECS/' + packageInfo['rpm_package_name'] + '.spec')
+      shutil.copyfile(
+         rpmSpecNames[0],
+         rpmbuildDir + '/SPECS/' + str(packageInfo['rpm_package_name']) + '.spec'
+      )
    elif len(rpmSpecNames) > 1:
       sys.stderr.write('ERROR: More than one spec file found: ' + str(rpmSpecNames) + '!\n')
       sys.exit(1)
@@ -1691,8 +1910,21 @@ def makeSourceRPM(packageInfo        : dict[str,Any],
       sys.stderr.write('ERROR: No spec file found!\n')
       sys.exit(1)
 
+   # Remove stale SRPMs for this version before building:
+   srpmBasePrefix : str = (
+      rpmbuildDir + '/SRPMS/' +
+      str(packageInfo['rpm_package_name']) + '-' +
+      str(packageInfo['rpm_version_string']) + '-' +
+      str(packageInfo['rpm_version_packaging'])
+   )
+   for staleSrpm in glob.glob(srpmBasePrefix + '*.src.rpm'):
+      try:
+         os.unlink(staleSrpm)
+      except FileNotFoundError:
+         pass
+
    # ====== Create SRPM =====================================================
-   rpmbuild : Final[list[str]] = [ 'rpmbuild', '-bs', packageInfo['rpm_spec_name'] ]
+   rpmbuild : Final[list[str]] = [ 'rpmbuild', '-bs', str(packageInfo['rpm_spec_name']) ]
    print(rpmbuild)
    try:
       subprocess.run(rpmbuild, check = True)
@@ -1700,19 +1932,22 @@ def makeSourceRPM(packageInfo        : dict[str,Any],
       sys.stderr.write('ERROR: RPMBuild run failed: ' + str(e) + '\n')
       sys.exit(1)
 
-   srpmFile = rpmbuildDir + '/SRPMS/' + \
-                 packageInfo['rpm_package_name'] + '-' + \
-                 packageInfo['rpm_version_string'] + '-' + str(packageInfo['rpm_version_packaging']) + \
-                 '.src.rpm'
-   if not os.path.isfile(srpmFile):
-      sys.stderr.write('ERROR: SRPM ' + srpmFile + ' not found!\n')
+   srpmFile : str | None = locateSrpmFile(rpmbuildDir, packageInfo)
+   if srpmFile is None:
+      sys.stderr.write('ERROR: SRPM ' + srpmBasePrefix + '.src.rpm not found!\n')
       sys.exit(1)
 
    # ====== Sign SRPM =======================================================
-   if skipPackageSigning == False:
-      rpmsign = [ 'rpmsign',
-                  '--define', '_gpg_name ' + packageInfo['packaging_maintainer_key'],
-                  '--addsign', srpmFile ]
+   if not skipPackageSigning:
+      maintainerKey : str | None = packageInfo['packaging_maintainer_key']
+      if maintainerKey is None:
+         sys.stderr.write('ERROR: No MAINTAINER_KEY in ' + str(packageInfo['packaging_config_name']) + '\n')
+         sys.exit(1)
+      rpmsign : list[str] = [
+         'rpmsign',
+         '--define', '_gpg_name ' + maintainerKey,
+         '--addsign', srpmFile,
+      ]
       print(rpmsign)
       try:
          subprocess.run(rpmsign, check = True)
@@ -1720,13 +1955,13 @@ def makeSourceRPM(packageInfo        : dict[str,Any],
          sys.stderr.write('ERROR: RPMSign run failed: ' + str(e) + '\n')
          sys.exit(1)
 
-   # ====== Run RPM Lint ====================================================
+   # ====== Run RPM Lint (informational) ====================================
    if shutil.which('rpmlint') is not None:
-      rpmlintCommand = 'rpmlint -P ' + srpmFile
+      rpmlintArgs : list[str] = [ 'rpmlint', '-P', srpmFile ]
       printSubsection('Running RPM Lint')
-      print('=> ' + rpmlintCommand)
+      print('=> ' + ' '.join(shlex.quote(arg) for arg in rpmlintArgs))
       try:
-         subprocess.run(rpmlintCommand, check=False, shell=True)
+         subprocess.run(rpmlintArgs, check = False)
       except Exception as e:
          sys.stderr.write('ERROR: RPM Lint run failed: ' + str(e) + '\n')
          sys.exit(1)
@@ -1734,8 +1969,7 @@ def makeSourceRPM(packageInfo        : dict[str,Any],
       sys.stderr.write('NOTE: RPM Lint is not installed -> checks skipped!\n')
 
    # ====== Add SRPM file to summary ========================================
-   if summaryFile is not None:
-      summaryFile.write('rpmSourceFile: ' + srpmFile + '\n')
+   writeSummaryEntry(summaryFile, 'rpmSourceFile: ' + srpmFile + '\n')
 
    return True
 
@@ -1747,74 +1981,89 @@ def buildRPM(packageInfo        : dict[str,Any],
              skipPackageSigning : bool,
              summaryFile        : TextIO | None) -> bool:
 
-   # ====== Make sure that the source Debian files are available ============
+   if not hasPackagingFor(packageInfo, 'rpm'):
+      sys.stderr.write('ERROR: Cannot find required RPM spec packaging information!\n')
+      return False
+
+   # ====== Determine target releases and architectures =====================
    if len(releases) == 0:
-      if distro.id() == 'fedora':
-         releases = [ 'fedora-' + distro.major_version() ]
+      if str(distro.id()) == 'fedora':
+         releases = [ 'fedora-' + str(distro.major_version()) ]
       else:
          releases = [ 'rawhide' ]
    if len(architectures) == 0:
       architectures = [ getArchitecture() ]
-   makeSourceRPM(packageInfo, skipPackageSigning, summaryFile)
+   if not makeSourceRPM(packageInfo, skipPackageSigning, summaryFile):
+      return False
 
-   # ====== Build for each distribution codename ============================
+   # ====== Build for each release ==========================================
    printSection('Creating binary RPM packages')
 
    # ====== Check SRPM ======================================================
-   homeDir     : Final[str | None] = os.environ.get('HOME')
-   assert homeDir is not None
-   rpmbuildDir : Final[str]        = os.path.join(homeDir, 'rpmbuild')
-   srpmFile = rpmbuildDir + '/SRPMS/' + \
-                 packageInfo['rpm_package_name'] + '-' + \
-                 packageInfo['rpm_version_string'] + '-' + str(packageInfo['rpm_version_packaging']) + \
-                 '.src.rpm'
-   if not os.path.isfile(srpmFile):
-      sys.stderr.write('ERROR: SRPM ' + srpmFile + ' not found!\n')
+   homeDir     : Final[str] = os.path.expanduser('~')
+   rpmbuildDir : Final[str] = os.path.join(homeDir, 'rpmbuild')
+   srpmFile    : str | None = locateSrpmFile(rpmbuildDir, packageInfo)
+   if srpmFile is None:
+      sys.stderr.write('ERROR: SRPM not found in ' + rpmbuildDir + '/SRPMS/!\n')
       sys.exit(1)
 
-   if skipPackageSigning == False:
-      rpm = [ 'rpm',
-            '--define', '_gpg_name ' + packageInfo['packaging_maintainer_key'],
-            '--checksig', srpmFile ]
-      print(rpm)
+   maintainerKey : str | None = packageInfo['packaging_maintainer_key']
+   if not skipPackageSigning:
+      if maintainerKey is None:
+         sys.stderr.write('ERROR: No MAINTAINER_KEY in ' + str(packageInfo['packaging_config_name']) + '\n')
+         sys.exit(1)
+      rpmCheck : list[str] = [
+         'rpm',
+         '--define', '_gpg_name ' + maintainerKey,
+         '--checksig', srpmFile,
+      ]
+      print(rpmCheck)
       try:
-         subprocess.run(rpm, check = True)
+         subprocess.run(rpmCheck, check = True)
       except Exception as e:
-         sys.stderr.write('ERROR: RPMSign run failed: ' + str(e) + '\n')
+         sys.stderr.write('ERROR: RPMSign check failed: ' + str(e) + '\n')
          sys.exit(1)
 
-   # ====== Build for each release ==========================================
+   rpmPackages    : list[str] = [ str(p) for p in packageInfo['rpm_packages'] ]
+   releaseHasDist : bool      = bool(packageInfo.get('rpm_release_has_dist', False))
+
    for buildArchitecture in architectures:
       for release in releases:
 
          printSubsection('Creating binary RPM package(s) for ' + release + '/' + buildArchitecture)
 
          # ====== Check for mock configuration file =========================
-         configuration = release + '-' + buildArchitecture
-         if not os.path.isfile('/etc/mock/' + configuration + '.cfg'):
-            sys.stderr.write('ERROR: Configuration ' + '/etc/mock/' + configuration + '.cfg does not exist!\n')
+         configuration : str = release + '-' + buildArchitecture
+         mockCfgPath   : str = '/etc/mock/' + configuration + '.cfg'
+         if not os.path.isfile(mockCfgPath):
+            sys.stderr.write('ERROR: Configuration ' + mockCfgPath + ' does not exist!\n')
             sys.exit(1)
 
+         mockResultDir : str = '/var/lib/mock/' + configuration + '/result/'
+
          # ====== Delete old RPMs ===========================================
-         for rpmFilePrefix in packageInfo['rpm_packages']:
+         for rpmFilePrefix in rpmPackages:
             for architecture in [ 'noarch', buildArchitecture ]:
-               rpmFile = '/var/lib/mock/' + configuration + '/result/' + \
-                            rpmFilePrefix + '.' + \
-                            architecture + '.rpm'
-         try:
-            os.unlink(rpmFile)
-         except FileNotFoundError:
-            pass
+               candidatesToDelete : list[str] = [ mockResultDir + rpmFilePrefix + '.' + architecture + '.rpm' ]
+               if releaseHasDist:
+                  candidatesToDelete.extend(glob.glob(mockResultDir + rpmFilePrefix + '.*.' + architecture + '.rpm'))
+               for oldRpm in candidatesToDelete:
+                  try:
+                     os.unlink(oldRpm)
+                  except FileNotFoundError:
+                     pass
 
          # ====== Run mock ==================================================
          try:
-            # NOTE: using old chroot instead of container, to allow running
-            #       mock inside a container!
+            # NOTE:
+            # - --isolation=auto allows running mock inside a container.
+            # - --config-opts=print_main_output=True streams build status/logs
+            #   even when stderr is piped or redirected (non-TTY).
             commands : list[list[str]] = [
-                  [ 'mock', '-r', configuration, '--isolation=auto', '--init' ],
-                  [ 'mock', '-r', configuration, '--isolation=auto', '--installdeps', srpmFile ],
-                  [ 'mock', '-r', configuration, '--isolation=auto', '--rebuild', '--no-clean', srpmFile ]
-               ]
+               [ 'mock', '-r', configuration, '--isolation=auto', '--config-opts=print_main_output=True', '--init' ],
+               [ 'mock', '-r', configuration, '--isolation=auto', '--config-opts=print_main_output=True', '--installdeps', srpmFile ],
+               [ 'mock', '-r', configuration, '--isolation=auto', '--config-opts=print_main_output=True', '--rebuild', '--no-clean', srpmFile ]
+            ]
             for command in commands:
                print(command)
                subprocess.run(command, check = True)
@@ -1822,29 +2071,36 @@ def buildRPM(packageInfo        : dict[str,Any],
             sys.stderr.write('ERROR: Mock run failed: ' + str(e) + '\n')
             sys.exit(1)
 
-         # ------ Check resulting RPM =======================================
-         for rpmFilePrefix in packageInfo['rpm_packages']:
+         # ====== Check resulting RPMs ======================================
+         for rpmFilePrefix in rpmPackages:
             rpmArchitecture : str | None = None
-            found           : bool       = False
+            rpmFile         : str        = ''
             for architecture in [ 'noarch', buildArchitecture ]:
-               rpmFile = \
-                  '/var/lib/mock/' + configuration + '/result/' + \
-                  rpmFilePrefix + '.' + \
-                  architecture + '.rpm'
-               if os.path.isfile(rpmFile):
+               candidateRpm : str = mockResultDir + rpmFilePrefix + '.' + architecture + '.rpm'
+               if os.path.isfile(candidateRpm):
+                  rpmFile         = candidateRpm
                   rpmArchitecture = architecture
-                  found           = True
                   break
-            if not found:
+               if releaseHasDist:
+                  distMatches : list[str] = sorted(glob.glob(mockResultDir + rpmFilePrefix + '.*.' + architecture + '.rpm'))
+                  if len(distMatches) == 1:
+                     rpmFile         = distMatches[0]
+                     rpmArchitecture = architecture
+                     break
+               rpmFile = candidateRpm
+
+            if rpmArchitecture is None:
                sys.stderr.write('ERROR: RPM ' + rpmFile + ' not found!\n')
                sys.exit(1)
 
-            # ====== Sign SRPM ==============================================
-            if skipPackageSigning == False:
-               rpmsign : list[str] = \
-                  [ 'rpmsign',
-                    '--define', '_gpg_name ' + packageInfo['packaging_maintainer_key'],
-                    '--addsign', rpmFile ]
+            # ====== Sign binary RPM ========================================
+            if not skipPackageSigning:
+               assert maintainerKey is not None
+               rpmsign : list[str] = [
+                  'rpmsign',
+                  '--define', '_gpg_name ' + maintainerKey,
+                  '--addsign', rpmFile,
+               ]
                print(rpmsign)
                try:
                   subprocess.run(rpmsign, check = True)
@@ -1852,13 +2108,13 @@ def buildRPM(packageInfo        : dict[str,Any],
                   sys.stderr.write('ERROR: RPMSign run failed: ' + str(e) + '\n')
                   sys.exit(1)
 
-            # ====== Run RPM Lint ===========================================
+            # ====== Run RPM Lint (informational) ===========================
             if shutil.which('rpmlint') is not None:
-               rpmlintCommand = 'rpmlint -P ' + rpmFile
+               rpmlintArgs : list[str] = [ 'rpmlint', '-P', rpmFile ]
                printSubsection('Running RPM Lint')
-               print('=> ' + rpmlintCommand)
+               print('=> ' + ' '.join(shlex.quote(arg) for arg in rpmlintArgs))
                try:
-                  subprocess.run(rpmlintCommand, check=False, shell=True)
+                  subprocess.run(rpmlintArgs, check = False)
                except Exception as e:
                   sys.stderr.write('ERROR: RPM Lint run failed: ' + str(e) + '\n')
                   sys.exit(1)
@@ -1866,8 +2122,7 @@ def buildRPM(packageInfo        : dict[str,Any],
                sys.stderr.write('NOTE: RPM Lint is not installed -> checks skipped!\n')
 
             # ====== Add RPM file to summary ================================
-            if summaryFile is not None:
-               summaryFile.write('rpmFile: ' + rpmFile + ' ' + release + ' ' + rpmArchitecture + '\n')
+            writeSummaryEntry(summaryFile, 'rpmFile: ' + rpmFile + ' ' + release + ' ' + rpmArchitecture + '\n')
 
    return True
 
@@ -1877,162 +2132,135 @@ def buildRPM(packageInfo        : dict[str,Any],
 # #### Main Program                                                      ####
 # ###########################################################################
 
-# ====== Check arguments ====================================================
-if len(sys.argv) < 2:
-   sys.stderr.write('Usage: ' + sys.argv[0] + ' tool [options ...]\n')
-   sys.stderr.write('\n* ' + sys.argv[0] + ' info\n')
-   sys.stderr.write('\n* ' + sys.argv[0] + ' make-source-tarball [--skip-signing]\n')
-   sys.stderr.write('\n* ' + sys.argv[0] + ' make-source-deb [--summary=file] [codename ...] [--skip-signing]\n')
-   sys.stderr.write('  ' + sys.argv[0] + ' build-deb [--summary=file]  [codename ...] [--skip-signing] [--architecture=arch[,...]] [--twice]\n')
-   sys.stderr.write('  ' + sys.argv[0] + ' fetch-debian-changelog [codename]\n')
-   sys.stderr.write('  ' + sys.argv[0] + ' fetch-debian-control [codename]\n')
-   sys.stderr.write('\n* ' + sys.argv[0] + ' make-source-rpm [--summary=file]  [release ...] [--skip-signing]\n')
-   sys.stderr.write('  ' + sys.argv[0] + ' build-rpm [--summary=file] [release ...] [--skip-signing] [--architecture=[,...]]\n')
-   sys.exit(1)
+# ###### Main ###############################################################
+def main() -> int:
+   if isinstance(sys.stdout, io.TextIOWrapper):
+      sys.stdout.reconfigure(line_buffering = True)
+   if isinstance(sys.stderr, io.TextIOWrapper):
+      sys.stderr.reconfigure(line_buffering = True)
 
+   if len(sys.argv) < 2:
+      usage(sys.argv[0], 1)
+      return 1
 
-packageInfo        : dict[str,Any] = readPackagingInformation()
-tool               : Final[str]    = sys.argv[1]
-summaryFile        : TextIO | None = None
-skipPackageSigning : bool          = False
-codenames          : list[str]     = [ ]
-releases           : list[str]     = [ ]
-architectures      : list[str]     = [ ]
+   tool : Final[str] = sys.argv[1]
+   if tool in ('-h', '--help'):
+      usage(sys.argv[0], 0)
+      return 0
+   if tool in ('-v', '--version'):
+      version()
+      return 0
+   if tool not in ValidTools:
+      sys.stderr.write('ERROR: Invalid tool "' + tool + '"!\n\n')
+      usage(sys.argv[0], 1)
+      return 1
 
-# ====== Print information ==================================================
-if tool == 'info':
-   showInformation(packageInfo)
+   # ====== Parse subcommand options before reading packaging.conf ==========
+   longOptsMap : Final[dict[str, list[str]]] = {
+      'info':                   [ 'help' ],
+      'make-source-tarball':    [ 'help', 'skip-signing', 'summary=' ],
+      'make-source-deb':        [ 'help', 'skip-signing', 'summary=' ],
+      'build-deb':              [ 'help', 'skip-signing', 'summary=', 'architecture=', 'twice' ],
+      'make-source-rpm':        [ 'help', 'skip-signing', 'summary=' ],
+      'build-rpm':              [ 'help', 'skip-signing', 'summary=', 'architecture=' ],
+      'fetch-debian-changelog': [ 'help' ],
+      'fetch-debian-control':   [ 'help' ],
+   }
 
-# ====== Make source tarball ================================================
-elif tool == 'make-source-tarball':
-   for i in range(2, len(sys.argv)):
-      if sys.argv[i] == '--skip-signing':
+   try:
+      opts, positionalArgs = getopt.gnu_getopt(sys.argv[2:], 'h', longOptsMap[tool])
+   except getopt.GetoptError as err:
+      sys.stderr.write('ERROR: Bad ' + tool + ' parameter: ' + str(err) + '!\n')
+      return 1
+
+   skipPackageSigning : bool       = False
+   twice              : bool       = False
+   summaryFileName    : str | None = None
+   architectures      : list[str]  = [ ]
+
+   for opt, val in opts:
+      if opt in ('-h', '--help'):
+         usage(sys.argv[0], 0)
+         return 0
+      elif opt == '--skip-signing':
          skipPackageSigning = True
-      elif sys.argv[i][0:10] == '--summary=':
-         summaryFileName = sys.argv[i][10:]
-         try:
-            summaryFile = open(summaryFileName, 'w', encoding='utf-8')
-         except:
-            sys.stderr.write('ERROR: Unable to create summary file ' + summaryFileName + '!\n')
-            sys.exit(1)
-      else:
-         sys.stderr.write('ERROR: Bad make-source-tarball parameter ' + sys.argv[i] + '!\n')
-         sys.exit(1)
-   if makeSourceTarball(packageInfo, skipPackageSigning, summaryFile) == False:
-      sys.exit(1)
-
-# ====== Make source deb file ===============================================
-elif tool == 'make-source-deb':
-   obtainDistributionCodenames()
-   for i in range(2, len(sys.argv)):
-      if sys.argv[i][0] != '-':
-         codenames.append(sys.argv[i])
-      elif sys.argv[i] == '--skip-signing':
-         skipPackageSigning = True
-      elif sys.argv[i][0:10] == '--summary=':
-         summaryFileName = sys.argv[i][10:]
-         try:
-            summaryFile = open(summaryFileName, 'w', encoding='utf-8')
-         except:
-            sys.stderr.write('ERROR: Unable to create summary file ' + summaryFileName + '!\n')
-            sys.exit(1)
-      else:
-         sys.stderr.write('ERROR: Bad make-source-debparameter ' + sys.argv[i] + '!\n')
-         sys.exit(1)
-   makeSourceDeb(packageInfo, codenames, skipPackageSigning, summaryFile)
-
-# ====== Build deb file =====================================================
-elif tool == 'build-deb':
-   obtainDistributionCodenames()
-   twice : bool = False
-   for i in range(2, len(sys.argv)):
-      if sys.argv[i][0] != '-':
-         codenames.append(sys.argv[i])
-      elif sys.argv[i] == '--skip-signing':
-         skipPackageSigning = True
-      elif sys.argv[i][0:10] == '--summary=':
-         summaryFileName = sys.argv[i][10:]
-         try:
-            summaryFile = open(summaryFileName, 'w', encoding='utf-8')
-         except:
-            sys.stderr.write('ERROR: Unable to create summary file ' + summaryFileName + '!\n')
-            sys.exit(1)
-      elif sys.argv[i][0:15] == '--architecture=':
-         for architecture in sys.argv[i][15:].split(','):
-            architectures.append(architecture)
-      elif sys.argv[i] == '--twice':
+      elif opt == '--summary':
+         summaryFileName = val
+      elif opt == '--architecture':
+         for architecture in val.split(','):
+            if architecture.strip():
+               architectures.append(architecture.strip())
+      elif opt == '--twice':
          twice = True
-      else:
-         sys.stderr.write('ERROR: Bad build-deb parameter ' + sys.argv[i] + '!\n')
-         sys.exit(1)
-   buildDeb(packageInfo, codenames, architectures, skipPackageSigning, summaryFile, twice)
 
-# ====== Make source deb file ===============================================
-elif tool == 'make-source-rpm':
-   for i in range(2, len(sys.argv)):
-      if sys.argv[i] == '--skip-signing':
-         skipPackageSigning = True
-      elif sys.argv[i][0:10] == '--summary=':
-         summaryFileName = sys.argv[i][10:]
-         try:
-            summaryFile = open(summaryFileName, 'w', encoding='utf-8')
-         except:
-            sys.stderr.write('ERROR: Unable to create summary file ' + summaryFileName + '!\n')
-            sys.exit(1)
-      else:
-         sys.stderr.write('ERROR: Bad make-source-rpm parameter ' + sys.argv[i] + '!\n')
-         sys.exit(1)
-   makeSourceRPM(packageInfo, skipPackageSigning, summaryFile)
+   if (tool in ('info', 'make-source-tarball', 'make-source-rpm')) and (len(positionalArgs) > 0):
+      sys.stderr.write('ERROR: Unexpected ' + tool + ' argument "' + positionalArgs[0] + '"!\n')
+      return 1
+   if (tool in ('fetch-debian-changelog', 'fetch-debian-control')) and (len(positionalArgs) > 1):
+      sys.stderr.write('ERROR: Unexpected ' + tool + ' argument "' + positionalArgs[1] + '"!\n')
+      return 1
 
-# ====== Build deb file =====================================================
-elif tool == 'build-rpm':
-   for i in range(2, len(sys.argv)):
-      if sys.argv[i][0] != '-':
-         releases.append(sys.argv[i])
-      elif sys.argv[i] == '--skip-signing':
-         skipPackageSigning = True
-      elif sys.argv[i][0:10] == '--summary=':
-         summaryFileName = sys.argv[i][10:]
-         try:
-            summaryFile = open(summaryFileName, 'w', encoding='utf-8')
-         except:
-            sys.stderr.write('ERROR: Unable to create summary file ' + summaryFileName + '!\n')
-            sys.exit(1)
-      elif sys.argv[i][0:15] == '--architecture=':
-         for architecture in sys.argv[i][15:].split(','):
-            architectures.append(architecture)
-      else:
-         sys.stderr.write('ERROR: Bad build-rpm parameter ' + sys.argv[i] + '!\n')
-         sys.exit(1)
-   buildRPM(packageInfo, releases, architectures, skipPackageSigning, summaryFile)
+   # ====== Read packaging metadata and open summary file ===================
+   _RecordedSummaryEntries.clear()
+   packageInfo : dict[str,Any] = readPackagingInformation()
+   summaryFile : TextIO | None = None
+   if summaryFileName is not None:
+      try:
+         summaryFile = open(summaryFileName, 'w', encoding = 'utf-8')
+      except OSError as err:
+         sys.stderr.write('ERROR: Unable to create summary file ' + summaryFileName + ': ' + str(err) + '!\n')
+         return 1
 
-# ====== Fetch Debian changelog file ========================================
-elif tool == 'fetch-debian-changelog':
-   obtainDistributionCodenames()
-   codename : str = 'unstable'
-   if len(sys.argv) >= 3:
-      codename = sys.argv[2]
-   changelogContents, controlContents = \
-      fetchDebianChangelogAndControl(packageInfo, codename)
-   if changelogContents is not None:
-      sys.stdout.write('\n')
-      for line in changelogContents:
-         sys.stdout.write(line)
+   try:
+      if tool == 'info':
+         showInformation(packageInfo)
 
-# ====== Fetch Debian control file ==========================================
-elif tool == 'fetch-debian-control':
-   obtainDistributionCodenames()
-   codename = 'unstable'
-   if len(sys.argv) >= 3:
-      codename = sys.argv[2]
-   changelogContents, controlContents = \
-      fetchDebianChangelogAndControl(packageInfo, codename)
-   if controlContents is not None:
-      sys.stdout.write('\n')
-      for line in controlContents:
-         sys.stdout.write(line)
+      elif tool == 'make-source-tarball':
+         if not makeSourceTarball(packageInfo, skipPackageSigning, summaryFile):
+            return 1
 
-# ====== Invalid tool =======================================================
-else:
-   sys.stderr.write('ERROR: Invalid tool "' + tool + '"\n')
-   sys.exit(1)
+      elif tool == 'make-source-deb':
+         obtainDistributionCodenames()
+         if not makeSourceDeb(packageInfo, list(positionalArgs), skipPackageSigning, summaryFile):
+            return 1
+
+      elif tool == 'build-deb':
+         obtainDistributionCodenames()
+         if not buildDeb(packageInfo, list(positionalArgs), architectures, skipPackageSigning, summaryFile, twice):
+            return 1
+
+      elif tool == 'make-source-rpm':
+         if not makeSourceRPM(packageInfo, skipPackageSigning, summaryFile):
+            return 1
+
+      elif tool == 'build-rpm':
+         if not buildRPM(packageInfo, list(positionalArgs), architectures, skipPackageSigning, summaryFile):
+            return 1
+
+      elif tool == 'fetch-debian-changelog':
+         obtainDistributionCodenames()
+         codename : str = positionalArgs[0] if len(positionalArgs) >= 1 else 'unstable'
+         changelogContents, _ = fetchDebianChangelogAndControl(packageInfo, codename)
+         if changelogContents is not None:
+            sys.stdout.write('\n')
+            for line in changelogContents:
+               sys.stdout.write(line)
+
+      elif tool == 'fetch-debian-control':
+         obtainDistributionCodenames()
+         codename = positionalArgs[0] if len(positionalArgs) >= 1 else 'unstable'
+         _, controlContents = fetchDebianChangelogAndControl(packageInfo, codename)
+         if controlContents is not None:
+            sys.stdout.write('\n')
+            for line in controlContents:
+               sys.stdout.write(line)
+
+   finally:
+      if summaryFile is not None:
+         summaryFile.close()
+
+   return 0
+
+
+if __name__ == '__main__':
+   sys.exit(main())
