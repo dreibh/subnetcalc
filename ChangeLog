@@ -1,3 +1,135 @@
+commit 47d78eb555ab5f2f225622363072700a60bb86c3
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Dec 11 12:41:24 2026 +0100
+
+    Updated CI configuration
+
+commit b3557cab0fa511e970f91b67c94c0160b4f16466
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Fri Dec 11 12:33:06 2026 +0100
+
+    Updated CI scripts
+
+commit e51ae7fff226f6e03ff9f1181d95ac1f612b493a
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Dec 10 20:35:31 2026 +0100
+
+    Further clean-ups and packaging updates.
+
+commit 25901965d6c429d6fb82e4e7c6f8ab6f890c5f47
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Dec 10 19:14:07 2026 +0100
+
+    Further clean-ups.
+
+commit 5c923b0a65f53cdc6737e668fad60b6a8da6d4b8
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Dec 10 16:59:08 2026 +0100
+
+    Yet another set of PO file updates.
+
+commit e04af0361227b3406280bc6d855f7a03dd8558f7
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Dec 10 16:30:31 2026 +0100
+
+    Further clean-ups.
+
+commit 0adcd732a30ae5af326bf0fa767b8ea12c9204ba
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Dec 10 11:32:38 2026 +0100
+
+    Dropped usage of __int128. Now, the output is the same on 64- and 32-bit systems.
+
+commit 4106c3362fb5b53a69b2dbb5ddfbd3c4be37e8ad
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Dec 10 10:55:16 2026 +0100
+
+    Some fixes and test improvements.
+
+commit e4456a6f203c14f0c8ab853da8efbbf3359509ac
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Thu Dec 10 10:01:53 2026 +0100
+
+    PO file updates.
+
+commit fdae8d8e385e5105cab6de814c77827785a8ae2c
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Dec 9 20:36:25 2026 +0100
+
+    Updated CI scripts
+
+commit 45dd6ef83b04d4c25a4ff0dc1cbfe535cdc15137
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Dec 9 20:27:14 2026 +0100
+
+    Header updates.
+
+commit c193b5ed6d755f2400814372defc5594c7e3fd58
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Dec 9 16:21:26 2026 +0100
+
+    Moved packaging files.
+
+commit 633abdb3ce7edb0e95624055b42d2148c0d6a1a8
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Dec 9 13:25:52 2026 +0100
+
+    Updated CI scripts
+
+commit 7b38bff3827667158e3a2ddadc7858ccfd34f71b
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Dec 9 11:43:43 2026 +0100
+
+    Updated CI scripts
+
+commit 5eb1713d2b240b43eaebed1cdc855c99682e22c6
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Wed Dec 9 10:37:53 2026 +0100
+
+    Packaging improvements.
+
+commit ce273bc94beed753b5a93beb5f6a90bd3039d2ea
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Dec 8 22:37:38 2026 +0100
+
+    Fixed small RTL layout issues.
+
+commit 252c37d7cb61870b98f5c9a45db32059f02341e7
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Dec 8 21:46:40 2026 +0100
+
+    I18N improvements.
+
+commit 7bbf3d8d65cbe93dc10732aa86c5207ed4d65c27
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Dec 8 20:45:04 2026 +0100
+
+    Further I18N updates.
+
+commit 0973dff4118dc93af4636cd035afd4c853755f4c
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Tue Dec 8 20:33:32 2026 +0100
+
+    Some clean-ups.
+
+commit c35c68dbce03d76d2440c00c3774c0c8eb0334dd
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Mon Dec 7 22:28:02 2026 +0100
+
+    I18N improvements.
+
+commit 7bfa04fb6780fa36375b269cab989df04a374af9
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Mon Dec 7 14:15:19 2026 +0100
+
+    Packaging update.
+
+commit ab7a3870d327b3b2ac51a4dcce6ce0f3612f60ef
+Author: Thomas Dreibholz <dreibh@simula.no>
+Date:   Mon Dec 7 14:04:04 2026 +0100
+
+    New release subnetcalc-3.0.1.
+
 commit a1701f3e89b64e0b3e5fec4b4c0dbb78cbe8dc56
 Author: Thomas Dreibholz <dreibh@simula.no>
 Date:   Sun Dec 6 22:49:22 2026 +0100

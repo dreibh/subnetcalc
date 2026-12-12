@@ -1,6 +1,6 @@
 # Maintainer: Thomas Dreibholz <thomas.dreibholz@gmail.com>
 pkgname=subnetcalc
-pkgver=3.0.1
+pkgver=3.0.2
 pkgrel=1
 pkgdesc="IPv4/IPv6 Subnet Calculator"
 url="https://www.nntb.no/~dreibh/subnetcalc/"
