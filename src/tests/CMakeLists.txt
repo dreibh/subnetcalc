@@ -2893,6 +2893,93 @@ ADD_SUBNETCALC_MATRIX_TEST(
    SNMC                 ff02::1:ff00:0001
 )
 
+# RFC 3849: 2001:db8::/32 Documentation
+ADD_SUBNETCALC_MATRIX_TEST(
+   NAME                 ipv6_documentation
+   ARGS                 2001:db8:1:2::1 64 -c -n -g
+   ADDRESS              2001:db8:1:2::1
+   EXPANDED_ADDRESS     2001:0db8:0001:0002:0000:0000:0000:0001
+   FAMILY               IPv6
+   NETWORK              2001:db8:1:2::
+   PREFIX               64
+   NETMASK              ffff:ffff:ffff:ffff::
+   WILDCARD             ::ffff:ffff:ffff:ffff
+   HOST_BITS            64
+   MAX_HOSTS            18446744073709551615
+   HOST_MIN             2001:db8:1:2::1
+   HOST_MAX             2001:db8:1:2:ffff:ffff:ffff:ffff
+   TYPE                 host
+   UNICAST_TYPE         "Global Unicast"
+   FLAG                 "Documentation"
+   INTERFACE_ID         0000:0000:0000:0001
+)
+
+# RFC 9637: 3fff::/20 Documentation
+ADD_SUBNETCALC_MATRIX_TEST(
+   NAME                 ipv6_documentation_3fff
+   ARGS                 3fff:fff:1:2::1 64 -c -n -g
+   ADDRESS              3fff:fff:1:2::1
+   EXPANDED_ADDRESS     3fff:0fff:0001:0002:0000:0000:0000:0001
+   FAMILY               IPv6
+   NETWORK              3fff:fff:1:2::
+   PREFIX               64
+   NETMASK              ffff:ffff:ffff:ffff::
+   WILDCARD             ::ffff:ffff:ffff:ffff
+   HOST_BITS            64
+   MAX_HOSTS            18446744073709551615
+   HOST_MIN             3fff:fff:1:2::1
+   HOST_MAX             3fff:fff:1:2:ffff:ffff:ffff:ffff
+   TYPE                 host
+   UNICAST_TYPE         "Global Unicast"
+   FLAG                 "Documentation"
+   INTERFACE_ID         0000:0000:0000:0001
+)
+
+# Just outside of the documentation prefixes
+ADD_SUBNETCALC_MATRIX_TEST(
+   NAME                 ipv6_documentation_boundary
+   ARGS                 2001:db9::1 64 -c -n -g
+   ADDRESS              2001:db9::1
+   EXPANDED_ADDRESS     2001:0db9:0000:0000:0000:0000:0000:0001
+   FAMILY               IPv6
+   NETWORK              2001:db9::
+   PREFIX               64
+   NETMASK              ffff:ffff:ffff:ffff::
+   WILDCARD             ::ffff:ffff:ffff:ffff
+   HOST_BITS            64
+   MAX_HOSTS            18446744073709551615
+   HOST_MIN             2001:db9::1
+   HOST_MAX             2001:db9::ffff:ffff:ffff:ffff
+   TYPE                 host
+   UNICAST_TYPE         "Global Unicast"
+   INTERFACE_ID         0000:0000:0000:0001
+)
+ADD_SUBNETCALC_MATRIX_TEST(
+   NAME                 ipv6_documentation_3fff_boundary
+   ARGS                 3fff:1000::1 64 -c -n -g
+   ADDRESS              3fff:1000::1
+   EXPANDED_ADDRESS     3fff:1000:0000:0000:0000:0000:0000:0001
+   FAMILY               IPv6
+   NETWORK              3fff:1000::
+   PREFIX               64
+   NETMASK              ffff:ffff:ffff:ffff::
+   WILDCARD             ::ffff:ffff:ffff:ffff
+   HOST_BITS            64
+   MAX_HOSTS            18446744073709551615
+   HOST_MIN             3fff:1000::1
+   HOST_MAX             3fff:1000::ffff:ffff:ffff:ffff
+   TYPE                 host
+   UNICAST_TYPE         "Global Unicast"
+   INTERFACE_ID         0000:0000:0000:0001
+)
+SET_TESTS_PROPERTIES(
+   ipv6_documentation_boundary_text ipv6_documentation_boundary_json
+   ipv6_documentation_boundary_yaml ipv6_documentation_boundary_xml
+   ipv6_documentation_3fff_boundary_text ipv6_documentation_3fff_boundary_json
+   ipv6_documentation_3fff_boundary_yaml ipv6_documentation_3fff_boundary_xml
+   PROPERTIES FAIL_REGULAR_EXPRESSION "INTERNAL ERROR;ERROR:;: null;<null>;Documentation"
+)
+
 ADD_SUBNETCALC_MATRIX_TEST(
    NAME                 ipv6_benchmarking_boundary
    ARGS                 2001:2:1::1 48 -c -n -g

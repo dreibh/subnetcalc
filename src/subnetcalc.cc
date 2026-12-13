@@ -814,6 +814,10 @@ static void outputPlainText(std::ostream&          os,
                // TRANSLATORS: IPv6 address property
                formatter.addLine(2, gettext("Benchmarking"));
             }
+            else if(flag == "Documentation") {
+               // TRANSLATORS: IPv6 address property
+               formatter.addLine(2, gettext("Documentation"));
+            }
          }
 
          // Aligned Key-Value Unicast Properties at Level 2
@@ -2143,6 +2147,11 @@ int main(int argc, char** argv)
                   // RFC 5180 / RFC 6890: 2001:2::/48 Benchmarking
                   details.ipv6Flags.push_back("Benchmarking");
                }
+            }
+            else if(((word0 == 0x2001) && (word1 == 0x0db8)) ||
+                    ((word0 == 0x3fff) && ((word1 & 0xf000) == 0x0000))) {
+               // RFC 3849: 2001:db8::/32, RFC 9637: 3fff::/20 Documentation
+               details.ipv6Flags.push_back("Documentation");
             }
             else if(word0 == 0x2002) {
                details.hasSixToFour = true;
