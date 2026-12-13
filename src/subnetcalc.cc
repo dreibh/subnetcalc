@@ -42,6 +42,7 @@
 #include <clocale>
 #include <cmath>
 #include <cstdint>
+#include <cstdio>
 #include <cstdlib>
 #include <cstring>
 #include <filesystem>
@@ -1456,6 +1457,20 @@ static void outputXML(std::ostream& os, const SubnetDetails& details)
 }
 
 
+// ###### Does an address string contain a port number? #####################
+static bool hasPort(const std::string_view string)
+{
+   // Same rules as string2address(): "[address]:port" or "address:port",
+   // where an address without brackets must not contain another colon.
+   if(!string.empty() && (string.front() == '[')) {
+      const auto closeBracket = string.find(']');
+      return (closeBracket != std::string_view::npos) && (closeBracket + 1 < string.size());
+   }
+   const auto firstColon = string.find(':');
+   return (firstColon != std::string_view::npos) && (firstColon == string.rfind(':'));
+}
+
+
 // ###### Should ANSI escape sequences be written to the given stream? ######
 static bool useColour(FILE* stream)
 {
@@ -1774,6 +1789,11 @@ int main(int argc, char** argv)
          std::cerr << formatText(gettext("ERROR: Invalid address {0}!"), addressPart) << '\n';
          return 1;
       }
+      if(hasPort(addressPart)) {
+         // TRANSLATORS: Warning message when the address contains a port number:
+         // {0} = input address
+         std::cerr << formatText(gettext("WARNING: Ignoring port number in {0}!"), addressPart) << '\n';
+      }
       if(readPrefix(netmaskPart, address, netmask) < 0) {
          if(!string2address(netmaskPart, &netmask, false, addressFamily)) {
             // TRANSLATORS: Error message when netmask string is invalid:
@@ -1789,6 +1809,11 @@ int main(int argc, char** argv)
          // {0} = input address
          std::cerr << formatText(gettext("ERROR: Invalid address {0}!"), firstArg) << '\n';
          return 1;
+      }
+      if(hasPort(firstArg)) {
+         // TRANSLATORS: Warning message when the address contains a port number:
+         // {0} = input address
+         std::cerr << formatText(gettext("WARNING: Ignoring port number in {0}!"), firstArg) << '\n';
       }
       if(optind + 1 < argc) {
          const std::string_view secondArg = argv[optind + 1];

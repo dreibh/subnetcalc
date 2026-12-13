@@ -3775,6 +3775,35 @@ SET_TESTS_PROPERTIES(cli_p2p_127_first_is_host PROPERTIES
    LABELS "cli;ipv6"
 )
 
+# A port number in the address is accepted, but ignored with a warning
+ADD_SUBNETCALC_TEST(cli_port_warning_ipv4          192.168.1.1:8080/24 -c -n -g)
+ADD_SUBNETCALC_TEST(cli_port_warning_ipv4_zero     192.168.1.1:0 24 -c -n -g)
+ADD_SUBNETCALC_TEST(cli_port_warning_ipv6          "[2001:db8::1]:443/64" -c -n -g)
+ADD_SUBNETCALC_TEST(cli_port_warning_json          192.168.1.1:8080/24 -n -g -F json)
+ADD_SUBNETCALC_TEST(cli_no_port_no_warning_ipv4    192.168.1.1/24 -c -n -g)
+ADD_SUBNETCALC_TEST(cli_no_port_no_warning_ipv6    2001:db8::1/64 -c -n -g)
+ADD_SUBNETCALC_TEST(cli_no_port_no_warning_bracket "[2001:db8::1]/64" -c -n -g)
+SET_TESTS_PROPERTIES(cli_port_warning_ipv4 PROPERTIES
+   PASS_REGULAR_EXPRESSION "WARNING: Ignoring port number in 192\\.168\\.1\\.1:8080!"
+   LABELS "cli;ipv4"
+)
+SET_TESTS_PROPERTIES(cli_port_warning_ipv4_zero PROPERTIES
+   PASS_REGULAR_EXPRESSION "WARNING: Ignoring port number in 192\\.168\\.1\\.1:0!"
+   LABELS "cli;ipv4"
+)
+SET_TESTS_PROPERTIES(cli_port_warning_ipv6 PROPERTIES
+   PASS_REGULAR_EXPRESSION "WARNING: Ignoring port number in \\[2001:db8::1\\]:443!"
+   LABELS "cli;ipv6"
+)
+SET_TESTS_PROPERTIES(cli_port_warning_json PROPERTIES
+   PASS_REGULAR_EXPRESSION "WARNING: Ignoring port number in 192\\.168\\.1\\.1:8080!"
+   LABELS "cli;ipv4;json"
+)
+SET_TESTS_PROPERTIES(
+   cli_no_port_no_warning_ipv4 cli_no_port_no_warning_ipv6 cli_no_port_no_warning_bracket
+   PROPERTIES FAIL_REGULAR_EXPRESSION "INTERNAL ERROR;ERROR:;WARNING:"
+)
+
 STRING(ASCII 27 ESC)
 
 ADD_SUBNETCALC_TEST(cli_nocolour_ipv4_binary       10.1.1.1/24 -c -n -g)
