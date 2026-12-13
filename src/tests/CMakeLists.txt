@@ -2566,6 +2566,13 @@ ADD_SUBNETCALC_MATRIX_TEST(
    SNMC                 ff02::1:ff00:0001
 )
 
+# Unicast addresses without a specific type still get a section header
+ADD_SUBNETCALC_TEST(cli_ipv6_other_unicast_header 100::1 64 -c -n -g)
+SET_TESTS_PROPERTIES(cli_ipv6_other_unicast_header PROPERTIES
+   PASS_REGULAR_EXPRESSION "- Unicast Properties:\n[ ]+\\+ Subnet ID"
+   LABELS "cli;ipv6"
+)
+
 # --- Unicast: Link-Local, Site-Local, ULA, Global --------------------------
 ADD_SUBNETCALC_MATRIX_TEST(
    NAME                 ipv6_link_local_eui64

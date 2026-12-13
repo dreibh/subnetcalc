@@ -804,6 +804,12 @@ static void outputPlainText(std::ostream&          os,
             // TRANSLATORS: Section header for global unicast properties
             formatter.addLine(1, gettext("Global Unicast Properties:"));
          }
+         else {
+            // Unicast address outside of the ranges above, e.g. 100::/64:
+            // the properties below still need a section header.
+            // TRANSLATORS: Section header for other unicast properties
+            formatter.addLine(1, gettext("Unicast Properties:"));
+         }
 
          for(const auto& flag : details.ipv6Flags) {
             if(flag == "IETF Protocol Assignments") {
