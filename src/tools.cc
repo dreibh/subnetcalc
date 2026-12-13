@@ -258,9 +258,10 @@ static bool formatEmbeddedAddress(const struct sockaddr_in6* ipv6address,
 
 // ###### Format an IPv6 address ############################################
 static bool formatIPv6Address(const struct sockaddr_in6* ipv6address,
-                              std::string&               out)
+                              std::string&               out,
+                              const bool                 embeddedIPv4)
 {
-   if(hasTranslationPrefix(ipv6address)) {
+   if(embeddedIPv4 && hasTranslationPrefix(ipv6address)) {
       return formatEmbeddedAddress(ipv6address, out);
    }
    char str[INET6_ADDRSTRLEN];
@@ -275,7 +276,8 @@ static bool formatIPv6Address(const struct sockaddr_in6* ipv6address,
 // ###### Convert address to string #########################################
 std::string address2string(const sockaddr_union& address,
                            const bool            port,
-                           const bool            hideScope)
+                           const bool            hideScope,
+                           const bool            embeddedIPv4)
 {
    switch(address.sa.sa_family) {
       case AF_INET: {
@@ -299,7 +301,7 @@ std::string address2string(const sockaddr_union& address,
             }
          }
          std::string addrStr;
-         if(formatIPv6Address(&address.in6, addrStr)) {
+         if(formatIPv6Address(&address.in6, addrStr, embeddedIPv4)) {
             return port ? std::format("[{}{}]:{}", addrStr, scope, ntohs(address.in6.sin6_port))
                         : std::format("{}{}", addrStr, scope);
          }

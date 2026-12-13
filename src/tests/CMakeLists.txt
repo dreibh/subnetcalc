@@ -2486,16 +2486,31 @@ ADD_SUBNETCALC_MATRIX_TEST(
    ADDRESS              64:ff9b:1::0\\.0\\.0\\.1
    EXPANDED_ADDRESS     0064:ff9b:0001:0000:0000:0000:0000:0001
    FAMILY               IPv6
-   NETWORK              64:ff9b:1::0\\.0\\.0\\.0
+   NETWORK              64:ff9b:1::
    PREFIX               48
    NETMASK              ffff:ffff:ffff::
    WILDCARD             ::ffff:ffff:ffff:ffff:ffff
    HOST_BITS            80
    MAX_HOSTS            1208925819614629174706175
-   HOST_MIN             64:ff9b:1::0\\.0\\.0\\.1
-   HOST_MAX             64:ff9b:1:ffff:ffff:ffff:255\\.255\\.255\\.255
+   HOST_MIN             64:ff9b:1::1
+   HOST_MAX             64:ff9b:1:ffff:ffff:ffff:ffff:ffff
    TYPE                 host
    SPECIAL              "IPv4-embedded IPv6 address"
+)
+
+# The dotted-quad notation is not used for network and host range when
+# the last 32 bits are not completely within the host part
+ADD_SUBNETCALC_TEST(cli_nat64_48_network_plain    64:ff9b:1::192.0.2.1 48 -c -n -g)
+ADD_SUBNETCALC_TEST(cli_nat64_96_network_embedded 64:ff9b:1::192.0.2.1 96 -c -n -g)
+SET_TESTS_PROPERTIES(cli_nat64_48_network_plain PROPERTIES
+   PASS_REGULAR_EXPRESSION "Address[ ]+= 64:ff9b:1::192\\.0\\.2\\.1\n.*Network[ ]+= 64:ff9b:1:: / 48\n.*Host Range[ ]+= { 64:ff9b:1::1 - 64:ff9b:1:ffff:ffff:ffff:ffff:ffff }"
+   FAIL_REGULAR_EXPRESSION "INTERNAL ERROR;ERROR:;0\\.0\\.0\\.0;255\\.255\\.255\\.255"
+   LABELS "cli;ipv6"
+)
+SET_TESTS_PROPERTIES(cli_nat64_96_network_embedded PROPERTIES
+   PASS_REGULAR_EXPRESSION "Network[ ]+= 64:ff9b:1::0\\.0\\.0\\.0 / 96\n.*Host Range[ ]+= { 64:ff9b:1::0\\.0\\.0\\.1 - 64:ff9b:1::255\\.255\\.255\\.255 }"
+   LABELS "cli;ipv6"
+
 )
 
 ADD_SUBNETCALC_MATRIX_TEST(

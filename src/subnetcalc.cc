@@ -1868,10 +1868,17 @@ int main(int argc, char** argv)
    // =======================================================================
    // STEP 1: Collect all details of the address into variables
    // =======================================================================
+   // The dotted-quad notation for IPv4-embedded IPv6 addresses (RFC 6052,
+   // Section 2.4) covers the last 32 bits. For the network and the host
+   // range, it is therefore only useful when these bits are completely
+   // within the host part. Otherwise, e.g. for 64:ff9b:1::/48, the usual
+   // IPv6 notation is used.
+   const bool embeddedIPv4 = (prefix >= 96);
+
    SubnetDetails details;
    details.address     = address2string(address, false);
    details.family      = isIPv4(address) ? "IPv4" : "IPv6";
-   details.network     = address2string(network, false);
+   details.network     = address2string(network, false, true, embeddedIPv4);
    details.prefix      = prefix;
    details.netmask     = address2string(netmask, false);
    details.wildcard    = mask2string(wildcard);
@@ -1898,8 +1905,8 @@ int main(int argc, char** argv)
    }
 
    if(!details.isMulticast) {
-      details.hostMin = address2string(host1, false);
-      details.hostMax = address2string(host2, false);
+      details.hostMin = address2string(host1, false, true, embeddedIPv4);
+      details.hostMax = address2string(host2, false, true, embeddedIPv4);
       details.maxHostsCount = computeMaxHostsDecimal(hostBits, reservedHosts);
       details.maxHostsText  = std::format("{}   (2^{} - {})",
                                           details.maxHostsCount, hostBits, reservedHosts);

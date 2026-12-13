@@ -107,8 +107,9 @@ bool hasTranslationPrefix(const sockaddr_in6* address);
 size_t getSocklen(const struct sockaddr* address);
 
 std::string address2string(const sockaddr_union& address,
-                           bool                  port      = false,
-                           bool                  hideScope = true);
+                           bool                  port         = false,
+                           bool                  hideScope    = true,
+                           bool                  embeddedIPv4 = true);
 std::string mask2string(const sockaddr_union& mask);
 
 bool string2address(std::string_view      string,
