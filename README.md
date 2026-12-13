@@ -216,7 +216,7 @@ Address parsing, subnet calculation, property classification, and generation fea
     "wildcard": "0.0.0.255",
     "hex": "C0A80101",
     "host_bits": 8,
-    "max_hosts": 254,
+    "max_hosts": "254",
     "host_range": {
       "min": "192.168.1.1",
       "max": "192.168.1.254"
@@ -244,7 +244,7 @@ Address parsing, subnet calculation, property classification, and generation fea
     "netmask": "ffff:ffff:ffff:ffff::",
     "wildcard": "::ffff:ffff:ffff:ffff",
     "host_bits": 64,
-    "max_hosts": 18446744073709551615,
+    "max_hosts": "18446744073709551615",
     "host_range": {
       "min": "2a02:2e0:3fe:1001::1",
       "max": "2a02:2e0:3fe:1001:ffff:ffff:ffff:ffff"
@@ -285,7 +285,7 @@ Address parsing, subnet calculation, property classification, and generation fea
   netmask: "ffff:ffff:ffff:ffff::"
   wildcard: "::ffff:ffff:ffff:ffff"
   host_bits: 64
-  max_hosts: 18446744073709551615
+  max_hosts: "18446744073709551615"
   host_range:
     min: "2001:db8::1"
     max: "2001:db8::ffff:ffff:ffff:ffff"

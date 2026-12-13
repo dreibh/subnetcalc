@@ -1001,7 +1001,10 @@ static void outputJSON(std::ostream& os, const SubnetDetails& details)
    entries.push_back(std::format("  \"host_bits\": {}", details.hostBits));
 
    if(!details.isMulticast) {
-      entries.push_back(std::format("  \"max_hosts\": {}", details.maxHostsCount));
+      // NOTE: The number of hosts is up to 2^128 - 1. It is therefore written
+      //       as string: JSON parsers using IEEE 754 doubles (ECMAScript, jq,
+      //       etc.) silently round integers larger than 2^53.
+      entries.push_back(std::format("  \"max_hosts\": \"{}\"", details.maxHostsCount));
 
       std::string hostRange = "  \"host_range\": {\n";
       hostRange += std::format("    \"min\": \"{}\",\n", escapeJSON(details.hostMin));
@@ -1184,7 +1187,8 @@ static void outputYAML(std::ostream& os, const SubnetDetails& details)
    os << std::format("host_bits: {}\n", details.hostBits);
 
    if(!details.isMulticast) {
-      os << std::format("max_hosts: {}\n", details.maxHostsCount);
+      // NOTE: Written as string, for the same reason as in JSON output.
+      os << std::format("max_hosts: \"{}\"\n", details.maxHostsCount);
       os << "host_range:\n";
       os << std::format("  min: \"{}\"\n", escapeJSON(details.hostMin));
       os << std::format("  max: \"{}\"\n", escapeJSON(details.hostMax));
