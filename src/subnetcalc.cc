@@ -877,7 +877,7 @@ static void outputPlainText(std::ostream&          os,
                word[i] = static_cast<uint16_t>((ipv6address.s6_addr[i * 2] << 8) | ipv6address.s6_addr[i * 2 + 1]);
             }
             formatter.add(2, snmcLabel,
-               std::format("\x1b[32mff02::1:ff\x1b[38m{:02x}:{:04x}\x1b[0m", word[6] & 0xff, word[7]));
+               std::format("\x1b[32mff02::1:ff\x1b[38m{:02x}:{:x}\x1b[0m", word[6] & 0xff, word[7]));
          }
          else {
             formatter.add(2, snmcLabel, details.solicitedNodeMulticast);
@@ -2195,7 +2195,8 @@ int main(int argc, char** argv)
                                                 ipv6address.s6_addr[13], ipv6address.s6_addr[14], ipv6address.s6_addr[15]);
          }
 
-         details.solicitedNodeMulticast = std::format("ff02::1:ff{:02x}:{:04x}", word[6] & 0xff, word[7]);
+         // RFC 5952, Section 4.1: no leading zeros in the last group
+         details.solicitedNodeMulticast = std::format("ff02::1:ff{:02x}:{:x}", word[6] & 0xff, word[7]);
       }
    }
 

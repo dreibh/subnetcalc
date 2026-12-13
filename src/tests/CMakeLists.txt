@@ -2515,7 +2515,7 @@ ADD_SUBNETCALC_MATRIX_TEST(
    TYPE                 host
    SUBNET_ID            0000
    INTERFACE_ID         0000:0000:0000:0001
-   SNMC                 ff02::1:ff00:0001
+   SNMC                 ff02::1:ff00:1
 )
 
 ADD_SUBNETCALC_MATRIX_TEST(
@@ -2535,7 +2535,7 @@ ADD_SUBNETCALC_MATRIX_TEST(
    TYPE                 host
    SUBNET_ID            0000
    INTERFACE_ID         0000:0000:0102:0304
-   SNMC                 ff02::1:ff02:0304
+   SNMC                 ff02::1:ff02:304
 )
 
 SET_TESTS_PROPERTIES(
@@ -2563,7 +2563,7 @@ ADD_SUBNETCALC_MATRIX_TEST(
    TYPE                 host
    SUBNET_ID            0000
    INTERFACE_ID         0000:0000:0000:0001
-   SNMC                 ff02::1:ff00:0001
+   SNMC                 ff02::1:ff00:1
 )
 
 # Unicast addresses without a specific type still get a section header
@@ -2633,7 +2633,7 @@ ADD_SUBNETCALC_MATRIX_TEST(
    TYPE                 host
    UNICAST_TYPE         "Link-Local Unicast"
    INTERFACE_ID         0000:0000:0000:0001
-   SNMC                 ff02::1:ff00:0001
+   SNMC                 ff02::1:ff00:1
 )
 
 ADD_SUBNETCALC_MATRIX_TEST(
@@ -2654,7 +2654,7 @@ ADD_SUBNETCALC_MATRIX_TEST(
    UNICAST_TYPE         "Site-Local Unicast"
    SUBNET_ID            0000
    INTERFACE_ID         0000:0000:0000:0001
-   SNMC                 ff02::1:ff00:0001
+   SNMC                 ff02::1:ff00:1
 )
 
 ADD_SUBNETCALC_MATRIX_TEST(
@@ -2674,7 +2674,7 @@ ADD_SUBNETCALC_MATRIX_TEST(
    TYPE                 host
    SUBNET_ID            0000
    INTERFACE_ID         0000:0000:0000:0001
-   SNMC                 ff02::1:ff00:0001
+   SNMC                 ff02::1:ff00:1
 )
 
 SET_TESTS_PROPERTIES(
@@ -2703,7 +2703,7 @@ ADD_SUBNETCALC_MATRIX_TEST(
    GLOBAL_ID            0000000000
    SUBNET_ID            0000
    INTERFACE_ID         0000:0000:0000:0001
-   SNMC                 ff02::1:ff00:0001
+   SNMC                 ff02::1:ff00:1
 )
 
 ADD_SUBNETCALC_MATRIX_TEST(
@@ -2723,7 +2723,7 @@ ADD_SUBNETCALC_MATRIX_TEST(
    TYPE                 host
    SUBNET_ID            0000
    INTERFACE_ID         0000:0000:0000:0001
-   SNMC                 ff02::1:ff00:0001
+   SNMC                 ff02::1:ff00:1
 )
 
 SET_TESTS_PROPERTIES(
@@ -2753,7 +2753,7 @@ ADD_SUBNETCALC_MATRIX_TEST(
    SUBNET_ID            affe
    INTERFACE_ID         0102:03ff:fe04:0506
    MAC_ADDRESS          03:02:03:04:05:06
-   SNMC                 ff02::1:ff04:0506
+   SNMC                 ff02::1:ff04:506
 )
 
 SET_TESTS_PROPERTIES(
@@ -2782,7 +2782,7 @@ ADD_SUBNETCALC_MATRIX_TEST(
    GLOBAL_ID            0000000000
    SUBNET_ID            0000
    INTERFACE_ID         0000:0000:0000:0001
-   SNMC                 ff02::1:ff00:0001
+   SNMC                 ff02::1:ff00:1
 )
 
 ADD_SUBNETCALC_MATRIX_TEST(
@@ -2805,7 +2805,7 @@ ADD_SUBNETCALC_MATRIX_TEST(
    GLOBAL_ID            0011223344
    SUBNET_ID            affe
    INTERFACE_ID         0000:0000:0000:0001
-   SNMC                 ff02::1:ff00:0001
+   SNMC                 ff02::1:ff00:1
 )
 
 SET_TESTS_PROPERTIES(
@@ -2834,7 +2834,7 @@ ADD_SUBNETCALC_MATRIX_TEST(
    GLOBAL_ID            0000000000
    SUBNET_ID            0000
    INTERFACE_ID         0000:0000:0000:0001
-   SNMC                 ff02::1:ff00:0001
+   SNMC                 ff02::1:ff00:1
 )
 
 ADD_SUBNETCALC_MATRIX_TEST(
@@ -2855,7 +2855,7 @@ ADD_SUBNETCALC_MATRIX_TEST(
    UNICAST_TYPE         "Global Unicast"
    FLAG                 "IETF Protocol Assignments"
    INTERFACE_ID         0000:0000:0000:0001
-   SNMC                 ff02::1:ff00:0001
+   SNMC                 ff02::1:ff00:1
 )
 
 ADD_SUBNETCALC_MATRIX_TEST(
@@ -2876,7 +2876,7 @@ ADD_SUBNETCALC_MATRIX_TEST(
    UNICAST_TYPE         "Global Unicast"
    FLAG                 "IETF Protocol Assignments"
    INTERFACE_ID         0000:0000:0000:0001
-   SNMC                 ff02::1:ff00:0001
+   SNMC                 ff02::1:ff00:1
 )
 
 ADD_SUBNETCALC_MATRIX_TEST(
@@ -2897,7 +2897,7 @@ ADD_SUBNETCALC_MATRIX_TEST(
    UNICAST_TYPE         "Global Unicast"
    FLAG                 "IETF Protocol Assignments"
    INTERFACE_ID         0000:0000:0000:0001
-   SNMC                 ff02::1:ff00:0001
+   SNMC                 ff02::1:ff00:1
 )
 
 # RFC 3849: 2001:db8::/32 Documentation
@@ -3005,7 +3005,7 @@ ADD_SUBNETCALC_MATRIX_TEST(
    UNICAST_TYPE         "Global Unicast"
    FLAG                 "IETF Protocol Assignments"
    INTERFACE_ID         0000:0000:0000:0001
-   SNMC                 ff02::1:ff00:0001
+   SNMC                 ff02::1:ff00:1
 )
 
 SET_TESTS_PROPERTIES(
@@ -3039,7 +3039,7 @@ ADD_SUBNETCALC_MATRIX_TEST(
    FLAG                 "IETF Protocol Assignments"
    FLAG2                "Benchmarking"
    INTERFACE_ID         0000:0000:0000:0001
-   SNMC                 ff02::1:ff00:0001
+   SNMC                 ff02::1:ff00:1
 )
 
 ADD_SUBNETCALC_MATRIX_TEST(
@@ -3059,7 +3059,7 @@ ADD_SUBNETCALC_MATRIX_TEST(
    TYPE                 host
    UNICAST_TYPE         "Global Unicast"
    INTERFACE_ID         0000:0000:0000:0001
-   SNMC                 ff02::1:ff00:0001
+   SNMC                 ff02::1:ff00:1
 )
 
 SET_TESTS_PROPERTIES(
@@ -3085,7 +3085,7 @@ ADD_SUBNETCALC_MATRIX_TEST(
    TYPE                 host
    UNICAST_TYPE         "Global Unicast"
    INTERFACE_ID         0000:0000:0000:0001
-   SNMC                 ff02::1:ff00:0001
+   SNMC                 ff02::1:ff00:1
    SIX_TO_FOUR          10.1.1.1
 )
 
@@ -3106,7 +3106,7 @@ ADD_SUBNETCALC_MATRIX_TEST(
    TYPE                 network
    UNICAST_TYPE         "Global Unicast"
    INTERFACE_ID         0000:0000:0000:0000
-   SNMC                 ff02::1:ff00:0000
+   SNMC                 ff02::1:ff00:0
    SIX_TO_FOUR          10.1.1.1
 )
 
@@ -3127,7 +3127,7 @@ ADD_SUBNETCALC_MATRIX_TEST(
    TYPE                 host
    UNICAST_TYPE         "Global Unicast"
    INTERFACE_ID         0000:0000:0000:0001
-   SNMC                 ff02::1:ff00:0001
+   SNMC                 ff02::1:ff00:1
 )
 
 SET_TESTS_PROPERTIES(
@@ -3153,7 +3153,7 @@ ADD_SUBNETCALC_MATRIX_TEST(
    TYPE                 host
    UNICAST_TYPE         "Global Unicast"
    INTERFACE_ID         0000:0000:0000:0001
-   SNMC                 ff02::1:ff00:0001
+   SNMC                 ff02::1:ff00:1
 )
 
 ADD_SUBNETCALC_MATRIX_TEST(
@@ -3199,7 +3199,7 @@ ADD_SUBNETCALC_MATRIX_TEST(
    TYPE                 host
    UNICAST_TYPE         "Global Unicast"
    INTERFACE_ID         0000:0000:0000:0001
-   SNMC                 ff02::1:ff00:0001
+   SNMC                 ff02::1:ff00:1
 )
 
 ADD_SUBNETCALC_MATRIX_TEST(
@@ -3219,7 +3219,7 @@ ADD_SUBNETCALC_MATRIX_TEST(
    TYPE                 network
    UNICAST_TYPE         "Global Unicast"
    INTERFACE_ID         0000:0000:0000:0000
-   SNMC                 ff02::1:ff00:0000
+   SNMC                 ff02::1:ff00:0
 )
 
 # Ensure IPv6 output never emits Broadcast / broadcast
@@ -3513,7 +3513,7 @@ ADD_SUBNETCALC_MATRIX_TEST(
    TYPE                 host
    UNICAST_TYPE         "Global Unicast"
    INTERFACE_ID         0000:0000:0000:0000
-   SNMC                 ff02::1:ff00:0000
+   SNMC                 ff02::1:ff00:0
 )
 
 

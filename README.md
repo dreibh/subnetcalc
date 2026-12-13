@@ -108,7 +108,7 @@ Address parsing, subnet calculation, property classification, and generation fea
      - 2a02:2e0:3fe:1001:7777:772e:2:85 is a HOST address in 2a02:2e0:3fe:1001::/64
      - Global Unicast Properties:
         + Interface ID                     = 7777:772e:0002:0085
-        + Solicited Node Multicast Address = <span style="color: green">ff02::1:ff</span>02:0085
+        + Solicited Node Multicast Address = <span style="color: green">ff02::1:ff</span>02:85
   GeoIP AS Info  = Plus.line AG (AS12306)
   GeoIP Country  = Germany (DE)
   DNS Hostname   = www.heise.de
@@ -141,7 +141,7 @@ Address parsing, subnet calculation, property classification, and generation fea
         + Global ID                        = <strong>2268921a2d</strong>
         + Subnet ID                        = 1234
         + Interface ID                     = 0000:0000:0000:0100
-        + Solicited Node Multicast Address = <span style="color: green">ff02::1:ff</span>00:0100
+        + Solicited Node Multicast Address = <span style="color: green">ff02::1:ff</span>00:100
   GeoIP Country  = Unknown (??)
   DNS Hostname   = (Name or service not known)
   </code></pre>
@@ -169,7 +169,7 @@ Address parsing, subnet calculation, property classification, and generation fea
      - 2401:3800:c001::68 is a HOST address in 2401:3800:c001::68/128
      - Global Unicast Properties:
         + Interface ID                     = 0000:0000:0000:0068
-        + Solicited Node Multicast Address = ff02::1:ff00:0068
+        + Solicited Node Multicast Address = ff02::1:ff00:68
   GeoIP Country  = <strong>China (CN)</strong>
   DNS Hostname   = <strong>bg-in-x68.1e100.net</strong>
   </code></pre>
@@ -254,7 +254,7 @@ Address parsing, subnet calculation, property classification, and generation fea
       "description": "2a02:2e0:3fe:1001:7777:772e:2:85 is a HOST address in 2a02:2e0:3fe:1001::/64",
       "unicast_type": "Global Unicast",
       "interface_id": "7777:772e:0002:0085",
-      "solicited_node_multicast": "ff02::1:ff02:0085"
+      "solicited_node_multicast": "ff02::1:ff02:85"
     },
     "geoip": {
       "asn": 12306,
@@ -294,7 +294,7 @@ Address parsing, subnet calculation, property classification, and generation fea
     description: "2001:db8::1 is a HOST address in 2001:db8::/64"
     unicast_type: "Global Unicast"
     interface_id: "0000:0000:0000:0001"
-    solicited_node_multicast: "ff02::1:ff00:0001"
+    solicited_node_multicast: "ff02::1:ff00:1"
   </code></pre>
 
   <pre><code><span style="color:green;">user@host</span><span style="color:blue;">:~</span><span style="color:gray;">$</span> <strong><span class="fu">subnetcalc</span> 2001:db8::1/64 -F xml -n -g</strong>
@@ -318,7 +318,7 @@ Address parsing, subnet calculation, property classification, and generation fea
       &lt;description&gt;2001:db8::1 is a HOST address in 2001:db8::/64&lt;/description&gt;
       &lt;unicast_type&gt;Global Unicast&lt;/unicast_type&gt;
       &lt;interface_id&gt;0000:0000:0000:0001&lt;/interface_id&gt;
-      &lt;solicited_node_multicast&gt;ff02::1:ff00:0001&lt;/solicited_node_multicast&gt;
+      &lt;solicited_node_multicast&gt;ff02::1:ff00:1&lt;/solicited_node_multicast&gt;
     &lt;/properties&gt;
   &lt;/subnetcalc&gt;
   </code></pre>
