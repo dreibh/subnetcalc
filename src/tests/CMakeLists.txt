@@ -1883,13 +1883,13 @@ ADD_SUBNETCALC_MATRIX_TEST(
    MAX_HOSTS            2
    HOST_MIN             10.1.1.0
    HOST_MAX             10.1.1.1
-   TYPE                 broadcast
+   TYPE                 host
    CLASS                "Class A"
    FLAG                 "Private"
 )
 
 ADD_SUBNETCALC_MATRIX_TEST(
-   NAME                 ipv4_p2p_31_network
+   NAME                 ipv4_p2p_31_first
    ARGS                 10.1.1.0 31 -c -n -g
    ADDRESS              10.1.1.0
    FAMILY               IPv4
@@ -1902,7 +1902,7 @@ ADD_SUBNETCALC_MATRIX_TEST(
    MAX_HOSTS            2
    HOST_MIN             10.1.1.0
    HOST_MAX             10.1.1.1
-   TYPE                 network
+   TYPE                 host
    CLASS                "Class A"
    FLAG                 "Private"
 )
@@ -3501,7 +3501,7 @@ ADD_SUBNETCALC_MATRIX_TEST(
 )
 
 ADD_SUBNETCALC_MATRIX_TEST(
-   NAME                 boundary_ipv6_p127_network
+   NAME                 boundary_ipv6_p127_first
    ARGS                 2001:db8:abcd:1234:5678:9abc:def0:0 127 -c -n -g
    ADDRESS              2001:db8:abcd:1234:5678:9abc:def0:0
    EXPANDED_ADDRESS     2001:0db8:abcd:1234:5678:9abc:def0:0000
@@ -3514,7 +3514,7 @@ ADD_SUBNETCALC_MATRIX_TEST(
    MAX_HOSTS            2
    HOST_MIN             2001:db8:abcd:1234:5678:9abc:def0:0
    HOST_MAX             2001:db8:abcd:1234:5678:9abc:def0:1
-   TYPE                 network
+   TYPE                 host
    UNICAST_TYPE         "Global Unicast"
 )
 
@@ -3644,6 +3644,26 @@ SET_TESTS_PROPERTIES(cli_ipv6_bracket_with_port PROPERTIES
 SET_TESTS_PROPERTIES(cli_p2p_31_broadcast_text PROPERTIES
    PASS_REGULAR_EXPRESSION "Broadcast[ ]+= not needed on Point-to-Point links"
    LABELS "cli;ipv4"
+)
+
+# RFC 3021 / RFC 6164: both addresses of a point-to-point link are hosts
+ADD_SUBNETCALC_TEST(cli_p2p_31_first_is_host      10.1.1.0 31 -c -n -g)
+ADD_SUBNETCALC_TEST(cli_p2p_31_last_is_host       10.1.1.1 31 -c -n -g)
+ADD_SUBNETCALC_TEST(cli_p2p_127_first_is_host     2001:db8::0 127 -c -n -g)
+SET_TESTS_PROPERTIES(cli_p2p_31_first_is_host PROPERTIES
+   PASS_REGULAR_EXPRESSION "10\\.1\\.1\\.0 is a HOST address in 10\\.1\\.1\\.0/31"
+   FAIL_REGULAR_EXPRESSION "NETWORK address;BROADCAST address"
+   LABELS "cli;ipv4"
+)
+SET_TESTS_PROPERTIES(cli_p2p_31_last_is_host PROPERTIES
+   PASS_REGULAR_EXPRESSION "10\\.1\\.1\\.1 is a HOST address in 10\\.1\\.1\\.0/31"
+   FAIL_REGULAR_EXPRESSION "NETWORK address;BROADCAST address"
+   LABELS "cli;ipv4"
+)
+SET_TESTS_PROPERTIES(cli_p2p_127_first_is_host PROPERTIES
+   PASS_REGULAR_EXPRESSION "2001:db8:: is a HOST address in 2001:db8::/127"
+   FAIL_REGULAR_EXPRESSION "NETWORK address"
+   LABELS "cli;ipv6"
 )
 
 STRING(ASCII 27 ESC)

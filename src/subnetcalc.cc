@@ -1858,15 +1858,17 @@ int main(int argc, char** argv)
          // TRANSLATORS: Address property: {0} = address string
          formatText(gettext("{0} is a MULTICAST address"), addrText);
    }
-   else if(isIPv4(address) && (prefix < 32) && (address == broadcast)) {
+   else if(isIPv4(address) && (reservedHosts == 2) && (address == broadcast)) {
       details.addressType = "broadcast";
       details.addressTypeDescription =
          // TRANSLATORS: Address property: {0} = address, {1} = network, {2} = prefix
          formatText(gettext("{0} is the BROADCAST address of {1}/{2}"),
                     addrText, netText, pfxText);
    }
-   else if((address == network) &&
-           ((isIPv4(address) && (prefix < 32)) || (!isIPv4(address) && (prefix < 128)))) {
+   else if((reservedHosts > 0) && (address == network)) {
+      // NOTE: On point-to-point links (/31: RFC 3021, /127: RFC 6164) and for
+      //       host routes (/32, /128), there is no reserved network or
+      //       broadcast address. All addresses are usable host addresses.
       details.addressType = "network";
       details.addressTypeDescription =
          // TRANSLATORS: Address property: {0} = address string
