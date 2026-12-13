@@ -49,6 +49,7 @@
 #include <fstream>
 #include <iostream>
 #include <random>
+#include <sstream>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -97,6 +98,7 @@ int getopt_long_only(int argc, char* const* argv, const char* optstring,
 #define ngettext(singular, plural, n)   (((n) == 1) ? (singular) : (plural))
 #endif
 
+#include "displaywidth.h"
 #include "propertyformatter.h"
 #include "tools.h"
 #include "package-version.h"
@@ -1444,6 +1446,43 @@ static void outputXML(std::ostream& os, const SubnetDetails& details)
 }
 
 
+// ###### Should ANSI escape sequences be written to the given stream? ######
+static bool useColour(FILE* stream)
+{
+   // NO_COLOR (https://no-color.org/): set and not empty => no colour
+   const char* noColour = std::getenv("NO_COLOR");
+   if((noColour != nullptr) && (noColour[0] != 0x00)) {
+      return false;
+   }
+   // CLICOLOR_FORCE (https://bixense.com/clicolors/): colour without terminal
+   const char* forceColour = std::getenv("CLICOLOR_FORCE");
+   if((forceColour != nullptr) && (forceColour[0] != 0x00) &&
+      (std::string_view(forceColour) != "0")) {
+      return true;
+   }
+   // Default: colour only when writing to a terminal
+   return isatty(fileno(stream)) != 0;
+}
+
+
+// ###### Remove ANSI escape sequences from a string ########################
+static std::string stripAnsiSequences(const std::string_view text)
+{
+   std::string output;
+   output.reserve(text.size());
+   size_t offset = 0;
+   while(offset < text.size()) {
+      if(text[offset] == '\x1b') {
+         offset = skipAnsiSequence(text, offset);
+      }
+      else {
+         output += text[offset++];
+      }
+   }
+   return output;
+}
+
+
 // ------ BEGIN-OF-USAGE-BLOCK ------
 // ###### Usage #############################################################
 #define HEADER(s)    "\x1b[4m" << (s) << "\x1b[0m"
@@ -1455,8 +1494,14 @@ static void outputXML(std::ostream& os, const SubnetDetails& details)
 #define ENTRY(s)     "\t" SYN("[") s SYN("]\n")
 
 [[ noreturn ]]
-static void usage(const char* program, const int exitCode)
+static void usage(const char* program, const int exitCode, const bool allowColour)
 {
+   // Help on request (exit code 0) is regular output and goes to stdout,
+   // usage information after an error goes to stderr:
+   std::ostream& os         = (exitCode == 0) ? std::cout : std::cerr;
+   const bool    colourMode = allowColour && useColour((exitCode == 0) ? stdout : stderr);
+   std::ostringstream ss;
+
    // TRANSLATORS: Text direction: LTR (Left-to-Right) or RTL (Right-to-Left)
    const bool rtl = (std::string(gettext("LTR")) == "RTL");
    const std::string manpage(std::string("\x1b[1m") +
@@ -1465,19 +1510,19 @@ static void usage(const char* program, const int exitCode)
    const std::string homepage((rtl ? std::string("\xe2\x80\x8e") : std::string("")) +
                               std::string("[\x1b[1m\x1b]8;;") +
                               std::string(PROJECT_HOMEPAGE_URL) +
-                              "\a" + std::string(PROJECT_HOMEPAGE_URL) + "\a" +
+                              "\a" + std::string(PROJECT_HOMEPAGE_URL) +
                               std::string("\x1b]8;;\a\x1b[0m]") +
                               (rtl ? std::string("\xe2\x80\x8f") : std::string("")));
    const std::string repository((rtl ? std::string("\xe2\x80\x8e") : std::string("")) +
                                 std::string("[\x1b[1m\x1b]8;;") +
                                 std::string(PROJECT_SOURCE_URL) +
-                                "\a" + std::string(PROJECT_SOURCE_URL) + "\a" +
+                                "\a" + std::string(PROJECT_SOURCE_URL) +
                                 std::string("\x1b]8;;\a\x1b[0m]") +
                                 (rtl ? std::string("\xe2\x80\x8f") : std::string("")));
 
    // TRANSLATORS: Command-line syntax message prefix:
    // "Usage: <program> [options]".
-   std::cerr << HEADER(gettext("Usage:")) << "\n"
+   ss << HEADER(gettext("Usage:")) << "\n"
              << CMD(program) << " "
                 SYN("{") ARG("address/prefix") PIPE ARG("address/netmask") PIPE ARG("address") " " ARG("prefix") PIPE ARG("address") " " ARG("netmask") SYN("}") "\n"
                    ENTRY(OPT("-F") " " SYN("{") SYN("text") PIPE SYN("json") PIPE SYN("yaml") PIPE SYN("xml") SYN("}") PIPE OPT("--format") " " SYN("{") SYN("text") PIPE SYN("json") PIPE SYN("yaml") PIPE SYN("xml") SYN("}"))
@@ -1497,6 +1542,9 @@ static void usage(const char* program, const int exitCode)
              // {0} = manpage name, {1} = documentation URL, {2} = repository URL
              << formatText(gettext("For further information, see the man page for {0}, read the documentation at {1}, examine the source code at {2}, or consult your favourite LLM."),
                            manpage, homepage, repository) << "\n";
+
+   os << (colourMode ? ss.str() : stripAnsiSequences(ss.str()));
+   os.flush();
    std::exit(exitCode);
 }
 // ------ END-OF-USAGE-BLOCK ------
@@ -1609,7 +1657,8 @@ int main(int argc, char** argv)
 
    OutputFormat outputFormat    = OutputFormat::Text;
    int          addressFamily   = AF_UNSPEC;
-   bool         colourMode      = true;
+   bool         colourMode      = useColour(stdout);
+   bool         colourOption    = true;
    bool         noReverseLookup = false;
    bool         noGeoIPLookup   = false;
    unsigned int uniqueLocal     = 0;
@@ -1631,7 +1680,8 @@ int main(int argc, char** argv)
             noGeoIPLookup = true;
             break;
          case 'c':
-            colourMode = false;
+            colourMode   = false;
+            colourOption = false;
             break;
          case 'u':
             uniqueLocal = 1;
@@ -1666,7 +1716,7 @@ int main(int argc, char** argv)
             break;
          case 'h':
          case '?':
-            usage(argv[0], (option == 'h') ? 0 : 1);
+            usage(argv[0], (option == 'h') ? 0 : 1, colourOption);
             break;
          default:
             std::cerr << "INTERNAL ERROR: Unhandled option!\n";
@@ -1674,7 +1724,7 @@ int main(int argc, char** argv)
       }
    }
    if((optind + 1 != argc) && (optind + 2 != argc)) {
-      usage(argv[0], 1);
+      usage(argv[0], 1, colourOption);
    }
 
 #if defined(_WIN32)

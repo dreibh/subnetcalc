@@ -107,6 +107,15 @@ Turns reverse DNS lookup off.
 Turns GeoIP lookup off.
 .It Fl c | Fl \-nocolour | Fl \-nocolor
 Turns colourised output off.
+By default, colourised output is only used when writing to a terminal.
+It is also turned off when the environment variable
+.Ev NO_COLOR
+is set to a non\-empty value.
+To get colourised output when writing into a pipe or file, e.g.\& for
+.Xr less 1 ,
+set the environment variable
+.Ev CLICOLOR_FORCE
+to 1.
 .It Fl 4 | Fl \-ipv4
 Forces hostname resolution to IPv4 addresses.
 .It Fl 6 | Fl \-ipv6

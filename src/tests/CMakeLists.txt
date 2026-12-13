@@ -3675,6 +3675,12 @@ SET_TESTS_PROPERTIES(cli_nocolour_ipv4_binary PROPERTIES
    LABELS "cli;ipv4"
 )
 
+# Colourised output is only the default when writing to a terminal. The test
+# output is not a terminal, so colour has to be forced for the colour tests:
+SET_TESTS_PROPERTIES(cli_colour_ipv4 cli_colour_ipv6_eui64 PROPERTIES
+   ENVIRONMENT "LC_ALL=C.UTF-8;TEXTDOMAINDIR=${TEST_LOCALE_DIR};CLICOLOR_FORCE=1"
+)
+
 SET_TESTS_PROPERTIES(cli_colour_ipv4 PROPERTIES
    PASS_REGULAR_EXPRESSION "${ESC}\\[34m1${ESC}\\[0m.*${ESC}\\[33m1${ESC}\\[0m"
    LABELS "cli;ipv4"
@@ -3689,6 +3695,52 @@ SET_TESTS_PROPERTIES(cli_nocolour_ipv6_eui64 PROPERTIES
    PASS_REGULAR_EXPRESSION "Interface ID[ ]+= 0211:22ff:fe33:4455.*MAC Address[ ]+= 00:11:22:33:44:55"
    FAIL_REGULAR_EXPRESSION "INTERNAL ERROR;ERROR:;${ESC}"
    LABELS "cli;ipv6"
+)
+
+STRING(ASCII 7 BEL)
+
+# No escape sequences by default when the output is not a terminal
+ADD_SUBNETCALC_TEST(cli_notty_ipv4_plain           192.168.1.1/24 -n -g)
+ADD_SUBNETCALC_TEST(cli_notty_ipv6_plain           fe80::0211:22ff:fe33:4455/64 -n -g)
+ADD_SUBNETCALC_TEST(cli_notty_help_plain           -h)
+SET_TESTS_PROPERTIES(cli_notty_ipv4_plain PROPERTIES
+   PASS_REGULAR_EXPRESSION "11000000 \\. 10101000 \\. 00000001 \\. 00000001"
+   FAIL_REGULAR_EXPRESSION "INTERNAL ERROR;ERROR:;${ESC}"
+   LABELS "cli;ipv4"
+)
+SET_TESTS_PROPERTIES(cli_notty_ipv6_plain PROPERTIES
+   PASS_REGULAR_EXPRESSION "Interface ID[ ]+= 0211:22ff:fe33:4455.*MAC Address[ ]+= 00:11:22:33:44:55"
+   FAIL_REGULAR_EXPRESSION "INTERNAL ERROR;ERROR:;${ESC}"
+   LABELS "cli;ipv6"
+)
+SET_TESTS_PROPERTIES(cli_notty_help_plain PROPERTIES
+   PASS_REGULAR_EXPRESSION "Usage:"
+   FAIL_REGULAR_EXPRESSION "INTERNAL ERROR;ERROR:;${ESC};${BEL}"
+   LABELS "cli"
+)
+
+# NO_COLOR (https://no-color.org/) wins over CLICOLOR_FORCE
+ADD_SUBNETCALC_TEST(cli_no_color_env               192.168.1.1/24 -n -g)
+SET_TESTS_PROPERTIES(cli_no_color_env PROPERTIES
+   ENVIRONMENT "LC_ALL=C.UTF-8;TEXTDOMAINDIR=${TEST_LOCALE_DIR};NO_COLOR=1;CLICOLOR_FORCE=1"
+   PASS_REGULAR_EXPRESSION "11000000 \\. 10101000 \\. 00000001 \\. 00000001"
+   FAIL_REGULAR_EXPRESSION "INTERNAL ERROR;ERROR:;${ESC}"
+   LABELS "cli;ipv4"
+)
+
+# An empty NO_COLOR is ignored, and -c wins over CLICOLOR_FORCE
+ADD_SUBNETCALC_TEST(cli_no_color_env_empty         192.168.1.1/24 -n -g)
+ADD_SUBNETCALC_TEST(cli_nocolour_option_wins       192.168.1.1/24 -c -n -g)
+SET_TESTS_PROPERTIES(cli_no_color_env_empty PROPERTIES
+   ENVIRONMENT "LC_ALL=C.UTF-8;TEXTDOMAINDIR=${TEST_LOCALE_DIR};NO_COLOR=;CLICOLOR_FORCE=1"
+   PASS_REGULAR_EXPRESSION "${ESC}\\[34m1${ESC}\\[0m"
+   LABELS "cli;ipv4"
+)
+SET_TESTS_PROPERTIES(cli_nocolour_option_wins PROPERTIES
+   ENVIRONMENT "LC_ALL=C.UTF-8;TEXTDOMAINDIR=${TEST_LOCALE_DIR};CLICOLOR_FORCE=1"
+   PASS_REGULAR_EXPRESSION "11000000 \\. 10101000 \\. 00000001 \\. 00000001"
+   FAIL_REGULAR_EXPRESSION "INTERNAL ERROR;ERROR:;${ESC}"
+   LABELS "cli;ipv4"
 )
 
 
