@@ -469,6 +469,10 @@ Then, install SubNetCalc:
 brew install dreibh/tap/subnetcalc
 ```
 
+## Windows
+
+SubNetCalc supports Windows&nbsp;11. However, there is no Windows packaging yet. Just build from sources!
+
 
 # 💾 Build from Sources
 
