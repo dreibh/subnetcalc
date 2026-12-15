@@ -11,7 +11,9 @@ COMMENT=	IPv4/IPv6 subnet calculator
 LICENSE=	gnu-gpl-v3
 
 USE_LANGUAGES=		c c++
-USE_CXX_FEATURES+=	c++20
+USE_CXX_FEATURES+=	c++20 charconv filesystem
+# C++20 <format> (std::format) requires GCC 13+; target GCC 14
+GCC_REQD+=		14
 
 .include "../../mk/bsd.prefs.mk"
 
@@ -22,7 +24,8 @@ USE_CXX_FEATURES+=	c++20
 .include "options.mk"
 
 do-test:
-	cd ${WRKSRC}/${CMAKE_BUILD_DIR} && ctest -LE network --output-on-failure
+	cd ${WRKSRC}/${CMAKE_BUILD_DIR} && \
+		${PREFIX}/bin/ctest -LE network --output-on-failure
 
 .include "../../devel/cmake/build.mk"
 .include "../../devel/libidn2/buildlink3.mk"
